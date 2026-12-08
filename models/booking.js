@@ -18,6 +18,12 @@ const bookingSchema = new mongoose.Schema({
   addons: [String],
   fullName: String,
   paymentMethod: String,
+  amount: Number, // paise, fixed when creating the order
+  orderId: { type: String, unique: true, sparse: true },
+  paymentId: { type: String, unique: true, sparse: true },
+  paidAt: Date,
+  testMode: Boolean,
+  listingTitle: String,
   totalPrice: Number,
   status: {
     type: String,

@@ -28,6 +28,8 @@ const bookingRoutes = require("./routes/booking.js");
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 app.use(express.static(path.join(__dirname, "public")));
+// Verify the original webhook bytes before parsing JSON or starting a session.
+app.post("/bookings/webhook", express.raw({ type: "application/json" }), require("./controllers/booking").webhook);
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(methodOverride("_method"));

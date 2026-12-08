@@ -8,11 +8,11 @@ const wrapAsync = require("../utils/wrapAsync");
 router.get("/new/:listingId", isLogedIn, wrapAsync(bookingController.checkout));
 
 // Handle form submission
-router.post("/checkout", isLogedIn, wrapAsync( bookingController.createBooking));
+router.post("/checkout", isLogedIn, wrapAsync(bookingController.createBooking));
 
 // Booking confirmation
 router.get("/confirmation/:bookingId", isLogedIn, wrapAsync(bookingController.confirmbooking));
 
-// router.post('/checkout', bookingController.createBooking);
-router.delete('/:id', isLogedIn, bookingController.cancelBooking);
+router.post("/verify", isLogedIn, wrapAsync(bookingController.verify));
+router.delete('/:id', isLogedIn, wrapAsync(bookingController.cancelBooking));
 module.exports = router;
