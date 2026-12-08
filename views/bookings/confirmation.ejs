@@ -1,7 +1,9 @@
 <% layout('/layouts/boilerplate') %>
 <div class="container py-5 text-center">
-  <h1 class="text-success mb-3">✅ Booking Confirmed!</h1>
-  <p class="lead">Thank you for booking <strong><%= booking.listing.title %></strong>.</p>
-  <p>We’ve sent a confirmation to <strong><%= booking.user.email %></strong>.</p>
-  <a href="/" class="btn btn-outline-primary mt-4">Back to Home</a>
+  <h1><%= booking.testMode ? "Test complete · No real reservation" : "Booking confirmed" %></h1>
+  <p class="lead"><%= booking.listingTitle %></p>
+  <p><%= booking.startDate.toISOString().slice(0,10) %> to <%= booking.endDate.toISOString().slice(0,10) %></p>
+  <p>₹<%= booking.totalPrice.toFixed(2) %> · <%= booking.paymentMethod %></p>
+  <p>Payment reference <%= booking.paymentId %></p>
+  <a href="/listing/mybookings" class="btn btn-outline-primary">My Bookings</a>
 </div>

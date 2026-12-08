@@ -8,126 +8,126 @@ module.exports.checkout = async (req, res) => {
     if (!listing) {
       return res.status(404).send("Listing not found");
     }
-    res.render("bookings/checkout", { listing, error: null });
+    res.render("bookings/checkout", { listing, error: null, testMode: process.env.RAZORPAY_LIVE !== "true" });
   } catch (err) {
     console.error(err);
     res.status(500).send("Server error");
   }
 };
 
+const Razorpay = require("razorpay");
+const { validSignature, quote, matches } = require("../utils/payments");
+
+function gateway() {
+  const key_id = process.env.RAZORPAY_KEY_ID;
+  const key_secret = process.env.RAZORPAY_KEY_SECRET;
+  const live = process.env.RAZORPAY_LIVE === "true";
+  if (!key_id?.startsWith(live ? "rzp_live_" : "rzp_test_") || !key_secret ||
+      !process.env.RAZORPAY_WEBHOOK_SECRET) return null;
+  return new Razorpay({ key_id, key_secret });
+}
+
+const unavailable = res => res.status(503).json({ error: "Payments are unavailable. Please try later." });
+
 module.exports.createBooking = async (req, res) => {
+  const api = gateway();
+  if (!api) return unavailable(res);
+  const body = req.body || {};
+  if (typeof body.listingId !== "string" || !/^[a-f0-9]{24}$/i.test(body.listingId))
+    return res.status(400).json({ error: "Invalid listing." });
   try {
-    const {
-      listingId,
-      startDate,
-      endDate,
-      adults,
-      children,
-      addons,
-      fullName,
-      paymentMethod,
-      totalPrice,
-    } = req.body;
-
-    const listing = await Listing.findById(listingId);
-    if (!listing) {
-      return res.status(404).send("Listing not found");
-    }
-
-    const booking = new Booking({
-      listing: listingId,
-      user: req.user._id,
-      startDate,
-      endDate,
-      guests: { adults, children },
-      addons: Array.isArray(addons) ? addons : [addons],
-      fullName,
-      paymentMethod,
-      totalPrice,
-      status: "pending",
-    });
-
+    const listing = await Listing.findById(body.listingId);
+    if (!listing) return res.status(404).json({ error: "Listing no longer available." });
+    let details;
+    try { details = quote(body, listing.price); }
+    catch { return res.status(400).json({ error: "Check the dates, guest counts, name and extras." }); }
+    if (body.expectedAmount !== String(details.amount))
+      return res.status(409).json({ error: "Price changed. Refresh and review the new total." });
+    const booking = new Booking({ ...details, user: req.user._id, listing: listing._id,
+      listingTitle: listing.title, testMode: process.env.RAZORPAY_LIVE !== "true" });
+    const order = await api.orders.create({ amount: details.amount, currency: "INR", receipt: String(booking._id) });
+    if (!order.id || Number(order.amount) !== details.amount || order.currency !== "INR") return unavailable(res);
+    booking.orderId = order.id;
     await booking.save();
-    res.redirect(`/bookings/confirmation/${booking._id}`);
-  } catch (err) {
-    console.error(err);
-    res.status(500).send("Failed to confirm booking");
+    res.json({ key: process.env.RAZORPAY_KEY_ID, order_id: order.id, amount: details.amount,
+      currency: "INR", name: booking.testMode ? "WanderLust TEST" : "WanderLust",
+      prefill: { name: details.fullName, email: req.user.email } });
+  } catch { return unavailable(res); }
+};
+
+async function notify(booking) {
+  const { EMAIL_USER: user, EMAIL_PASS: pass } = process.env;
+  if (!user || !pass) return;
+  await booking.populate("user", "email");
+  const transport = nodemailer.createTransport({ service: "gmail", auth: { user, pass } });
+  await transport.sendMail({ from: user, to: booking.user.email,
+    subject: booking.testMode ? "WanderLust test booking (simulation only)" : "WanderLust booking confirmed",
+    text: [booking.testMode ? "TEST ONLY. No real reservation." : "Your booking is confirmed.",
+      booking.listingTitle, booking.startDate.toISOString().slice(0,10) + " to " + booking.endDate.toISOString().slice(0,10),
+      "INR " + booking.totalPrice, "Payment reference " + booking.paymentId].join("\n") });
+}
+
+// Both delivery paths compete for the same atomic transition. Retries cannot revive cancellations.
+async function settle(booking, paymentId) {
+  const api = gateway();
+  if (!api || booking.testMode !== (process.env.RAZORPAY_LIVE !== "true")) throw Error("Mode mismatch");
+  const payment = await api.payments.fetch(paymentId);
+  if (payment.id !== paymentId || !matches(booking, payment)) return "unverified";
+  const updated = await Booking.findOneAndUpdate(
+    { _id: booking._id, orderId: booking.orderId, status: "pending", amount: payment.amount },
+    { $set: { status: "confirmed", paymentId, paidAt: new Date(), paymentMethod: payment.method } },
+    { new: true });
+  if (updated) {
+    await notify(updated).catch(() => console.warn("Booking email failed", String(updated._id)));
+    return "confirmed";
   }
+  const current = await Booking.findById(booking._id);
+  return current?.paymentId === paymentId ? current.status : "unverified";
+}
+
+module.exports.verify = async (req, res) => {
+  const { razorpay_order_id: orderId, razorpay_payment_id: id, razorpay_signature: sig } = req.body || {};
+  if (typeof orderId !== "string" || typeof id !== "string" || !/^pay_[a-zA-Z0-9]+$/.test(id))
+    return res.sendStatus(400);
+  try {
+    const booking = await Booking.findOne({ orderId, user: req.user._id });
+    if (!booking || !validSignature(booking.orderId + "|" + id, sig, process.env.RAZORPAY_KEY_SECRET))
+      return res.sendStatus(403);
+    const status = await settle(booking, id);
+    if (status !== "confirmed") return res.status(202).json({ status });
+    res.json({ redirect: "/bookings/confirmation/" + booking._id });
+  } catch { return res.sendStatus(503); }
+};
+
+module.exports.webhook = async (req, res) => {
+  if (!Buffer.isBuffer(req.body) || !validSignature(req.body, req.get("X-Razorpay-Signature"),
+      process.env.RAZORPAY_WEBHOOK_SECRET)) return res.sendStatus(400);
+  let event;
+  try { event = JSON.parse(req.body); } catch { return res.sendStatus(400); }
+  if (event?.event !== "payment.captured") return res.sendStatus(204);
+  const p = event.payload?.payment?.entity;
+  if (typeof p?.order_id !== "string" || typeof p.id !== "string" || !/^pay_[a-zA-Z0-9]+$/.test(p.id))
+    return res.sendStatus(204);
+  try {
+    const booking = await Booking.findOne({ orderId: p.order_id });
+    if (!booking) return res.sendStatus(204); // unrelated merchant orders
+    const status = await settle(booking, p.id);
+    return res.sendStatus(status === "unverified" ? 503 : 204);
+  } catch { return res.sendStatus(503); }
 };
 
 module.exports.confirmbooking = async (req, res) => {
-  try {
-    // ✅ Populate both listing and user
-    const booking = await Booking.findById(req.params.bookingId)
-      .populate("listing")
-      .populate("user");
-
-    if (!booking) {
-      return res.status(404).send("Booking not found");
-    }
-
-    // ✅ Check if user and email exist
-    if (!booking.user || !booking.user.email) {
-      return res.status(400).send("User email not available for sending confirmation.");
-    }
-
-    // ✅ Set up Nodemailer transporter
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.EMAIL_USER, // your Gmail address
-        pass: process.env.EMAIL_PASS  // your App Password
-      }
-    });
-
-    // ✅ Prepare the email
-    const mailOptions = {
-      from: '"WanderLust" <' + process.env.EMAIL_USER + '>',
-      to: booking.user.email,
-      subject: "Your Booking is Confirmed!",
-      html: `
-        <div style="font-family: Arial, sans-serif;">
-          <h2>Booking Confirmation</h2>
-          <p>Hi ${booking.user.name || "Guest"},</p>
-          <p>Your booking at <strong>${booking.listing.title}</strong> is confirmed!</p>
-          <p><strong>Check-in:</strong> ${new Date(booking.startDate).toDateString()}</p>
-          <p><strong>Check-out:</strong> ${new Date(booking.endDate).toDateString()}</p>
-          <p>Thank you for choosing WanderLust. We look forward to hosting you!</p>
-          <br>
-          <p>Best regards,<br>WanderLust Team</p>
-        </div>
-      `
-    };
-
-    // ✅ Send the email
-    await transporter.sendMail(mailOptions);
-
-    // ✅ Render confirmation page
-    res.render("bookings/confirmation", { booking });
-
-  } catch (err) {
-    console.error("Error in confirmbooking:", err);
-    res.status(500).send("Server error");
-  }
+  const booking = await Booking.findOne({ _id: req.params.bookingId, user: req.user._id, status: "confirmed" });
+  if (!booking) return res.sendStatus(404);
+  res.render("bookings/confirmation", { booking });
 };
-
 
 module.exports.cancelBooking = async (req, res) => {
-  const { id } = req.params;
-  const booking = await Booking.findById(id);
-
-  if (!booking) {
-    req.flash('error', 'Booking not found.');
-    return res.redirect('/listing/mybookings');
-  }
-
-  if (!booking.user.equals(req.user._id)) {
-    req.flash('error', 'You do not have permission to cancel this booking.');
-    return res.redirect('/listing/mybookings');
-  }
-
-  await Booking.findByIdAndDelete(id);
-  req.flash('success', 'Booking cancelled successfully.');
-  res.redirect('/listing/mybookings');
+  const booking = await Booking.findOneAndUpdate({
+    _id: req.params.id, user: req.user._id,
+    $or: [{ status: "confirmed" }, { orderId: { $exists: false }, status: "pending" }]
+  }, { $set: { status: "cancelled" } });
+  if (booking) req.flash("success", "Booking cancelled. No automatic refund was issued.");
+  else req.flash("error", "This booking cannot be cancelled.");
+  res.redirect("/listing/mybookings");
 };
-
