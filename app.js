@@ -6,6 +6,7 @@ const app = express();
 const path = require("path");
 const mongoose = require("mongoose");
 const Listing = require("./models/listing.js");
+const addRatings = require("./utils/addRatings.js");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
@@ -33,7 +34,24 @@ app.use(express.json());
 app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 
-const dbUrl = process.env.ATLAS_URL;
+const isPreview = process.env.VERCEL_ENV === "preview";
+const dbUrl = isPreview ? process.env.PREVIEW_ATLAS_URL : process.env.ATLAS_URL;
+
+if (isPreview && (!dbUrl || dbUrl === process.env.ATLAS_URL || !process.env.PREVIEW_SESSION_SECRET)) {
+    app.use((req, res) => {
+        res.status(503).render("error.ejs", {
+            err: new ExpressError(503, "The preview needs a dedicated database and session configuration."),
+            currentPath: req.path,
+            currUser: null,
+            success: [],
+            error: [],
+        });
+    });
+    module.exports = app;
+    return;
+}
+
+const sessionSecret = isPreview ? process.env.PREVIEW_SESSION_SECRET : process.env.SECRET;
 main().then(() => {
     console.log("Connected to database");
 }).catch((err) => {
@@ -47,17 +65,17 @@ async function main() {
 const store = MongoStore.create({
     mongoUrl: dbUrl,
     crypto: {
-        secret: process.env.SECRET,
+        secret: sessionSecret,
     },
     touchAfter: 24 * 3600,
 });
-store.on("error",()=>{
+store.on("error", (err) => {
     console.log("error in mongo store", err)
 });
 
 const sessionOptions = {
     store,
-    secret: process.env.SECRET,
+    secret: sessionSecret,
     resave: false,
     saveUninitialized: true,
     cookie:{
@@ -119,6 +137,7 @@ app.use((req, res, next) => {
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
     res.locals.currUser = req.user;
+    res.locals.currentPath = req.path;
     next();
 });
 
@@ -130,25 +149,25 @@ app.use("/wishlist", wishlistRoutes);
 app.use("/bookings", bookingRoutes);
 
 app.get("/", wrapAsync(async (req, res) => {
-  try {
-    const allListings = await Listing.find({});
-
-    const handpickedListings = allListings.slice(0, 8);  // first 8
-    const hiddenGemListings = allListings.slice(8, 16); // next 8
-    const trendingListings = allListings.slice(16, 24);
-
-    res.render("./listings/index.ejs", { handpickedListings, hiddenGemListings, trendingListings });
-  } catch (e) {
-    console.error("Error loading homepage listings", e);
-    res.status(500).send("Server Error");
-  }
+  const allListings = await Listing.find({}).limit(24).populate("reviews", "rating").lean();
+  allListings.forEach(addRatings);
+  res.render("./listings/index.ejs", {
+    handpickedListings: allListings.slice(0, 8),
+    hiddenGemListings: allListings.slice(8, 16),
+    trendingListings: allListings.slice(16, 24),
+  });
 }));
 
 // Error Handlers
 app.all("*", (req, res, next) => next(new ExpressError(404, "Page not found")));
 app.use((err, req, res, next) => {
     if (res.headersSent) return next(err);
-    res.render("error.ejs", { err });
+    res.status(err.status || err.statusCode || 500).render("error.ejs", { err });
 });
 
-app.listen(8080, () => console.log("App listening on port 8080"));
+if (require.main === module && !process.env.VERCEL) {
+    const port = process.env.PORT || 8080;
+    app.listen(port, () => console.log(`App listening on port ${port}`));
+}
+
+module.exports = app;

@@ -1,229 +1,30 @@
-<% layout("/layouts/boilerplate.ejs") %>
+<% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('Find your next stay') + ' | '); %>
+<section class="home-hero">
+  <img class="hero-photo" src="/images/valley-1600.webp" srcset="/images/valley-760.webp 760w, /images/valley-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high">
+  <div class="container hero-inner">
+    <h1>Find a stay worth<br class="d-none d-sm-block"> the journey.</h1>
+    <p>From quiet mountain mornings to nights in the city, find a place that feels right for your trip.</p>
+    <%- include('../includes/search', { query: {} }) %>
+  </div>
+</section>
 
-    <body>
-        <main>
-
-            <!-- Full-height Carousel for WanderLust -->
-            <div id="myCarousel" class="carousel slide mb-6" data-bs-ride="carousel" style="height: 70vh;">
-                <!-- Indicators -->
-                <div class="carousel-indicators">
-                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active"
-                        aria-current="true" aria-label="Slide 1"></button>
-                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1"
-                        aria-label="Slide 2"></button>
-                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2"
-                        aria-label="Slide 3"></button>
-                </div>
-
-                <!-- Slides -->
-                <div class="carousel-item h-100">
-                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80"
-                        class="d-block w-100 h-100" alt="Adventure image" style="object-fit: cover;">
-                    <div class="container h-100 d-flex flex-column justify-content-center">
-                        <div class="carousel-caption text-start">
-                            <h1>Find Your Next Adventure</h1>
-                            <p class="opacity-75">Discover unique stays and experiences across the globe with
-                                WanderLust.</p>
-                            <p><a class="btn btn-lg btn-primary" href="/listing">Explore Now</a></p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="carousel-item active h-100">
-                    <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1470&q=80"
-                        class="d-block w-100 h-100" alt="Stay anywhere image" style="object-fit: cover;">
-                    <div class="container h-100 d-flex flex-column justify-content-center">
-                        <div class="carousel-caption">
-                            <h1>Stay Anywhere, Anytime</h1>
-                            <p>WanderLust connects you with hosts in every corner of the world.</p>
-                            <p><a class="btn btn-lg btn-primary" href="/listing">Book a Stay</a></p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="carousel-item  h-100">
-                    <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1470&q=80"
-                        class="d-block w-100 h-100" alt="Host with us image" style="object-fit: cover;">
-                    <div class="container h-100 d-flex flex-column justify-content-center">
-                        <div class="carousel-caption text-end">
-                            <h1>Host With Us</h1>
-                            <p>Share your space and earn with WanderLust. Become a host today.</p>
-                            <p><a class="btn btn-lg btn-primary" href="/listing/create">Start Hosting</a></p>
-                        </div>
-                    </div>
-                </div>
-
-
-                <!-- Controls -->
-                <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Previous</span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Next</span>
-                </button>
-            </div>
-
-
-            <!-- MARKETING SECTION -->
-            <<div class="container py-5">
-                <h2 class="text-center mb-4">Why WanderLust?</h2>
-                <div class="row g-4">
-                    <!-- 24/7 Customer Support -->
-                    <div class="col-md-4">
-                        <div class="card h-100 text-center border-0 shadow-sm">
-                            <div class="card-body">
-                                <div class="mb-3">
-                                    <i class="bi bi-headset fs-1 text-primary"></i>
-                                </div>
-                                <h5 class="card-title">24/7 Customer Support</h5>
-                                <p class="card-text">Travel with confidence knowing our support team is available round
-                                    the clock.</p>
-                                <a href="/contact" class="btn btn-outline-primary">Get Help »</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Verified Listings -->
-                    <div class="col-md-4">
-                        <div class="card h-100 text-center border-0 shadow-sm">
-                            <div class="card-body">
-                                <div class="mb-3">
-                                    <i class="bi bi-patch-check-fill fs-1 text-success"></i>
-                                </div>
-                                <h5 class="card-title">Verified Listings</h5>
-                                <p class="card-text">Every property is manually reviewed to ensure quality, comfort, and
-                                    safety.</p>
-                                <a href="/listing" class="btn btn-outline-success">Explore Now »</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Instant Booking -->
-                    <div class="col-md-4">
-                        <div class="card h-100 text-center border-0 shadow-sm">
-                            <div class="card-body">
-                                <div class="mb-3">
-                                    <i class="bi bi-lightning-fill fs-1 text-warning"></i>
-                                </div>
-                                <h5 class="card-title">Instant Booking</h5>
-                                <p class="card-text">Secure your dream stay instantly — no waiting, no hassle.</p>
-                                <a href="/listing" class="btn btn-outline-warning">Book Now »</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                </div>
-
-
-                <hr class="featurette-divider">
-                <div class="container my-5">
-                    <div class="container my-5 position-relative">
-                        <h2 class="fw-bold mb-4">Handpicked Collections for You</h2>
-
-                        <!-- Left arrow -->
-                        <button class="arrow left" onclick="scrollContainer('collections2', -1)">
-                            <i class="bi bi-chevron-left"></i>
-                        </button>
-
-                        <div id="collections2" class="scroll-container d-flex gap-4 pb-3 overflow-auto">
-                            <% handpickedListings.forEach(listing=> { %>
-                                <div class="card collection-card text-white">
-                                    <img src="<%= listing.image.url %>" class="card-img" alt="<%= listing.title %>">
-                                    <div class="card-overlay d-flex flex-column justify-content-end p-3">
-                                        <small class="badge bg-dark mb-1">HANDPICKED</small>
-                                        <h6 class="fw-semibold m-0">
-                                            <%= listing.title %>
-                                        </h6>
-                                        <small>
-                                            <%= listing.location %>
-                                        </small>
-                                        <a href="/listing/<%= listing._id %>" class="btn btn-sm btn-light mt-2">View</a>
-                                    </div>
-                                </div>
-                                <% }); %>
-
-                        </div>
-
-                        <!-- Right arrow -->
-                        <button class="arrow right" onclick="scrollContainer('collections2', 1)">
-                            <i class="bi bi-chevron-right"></i>
-                        </button>
-                    </div>
-
-
-
-
-                    <!-- === HIDDEN GEMS SECTION === -->
-                    <div class="container my-5 position-relative">
-                        <h2 class="fw-bold mb-4">Unlock Lesser-Known Wonders of India</h2>
-
-                        <!-- Left arrow -->
-                        <button class="arrow left" onclick="scrollContainer('collections', -1)">
-                            <i class="bi bi-chevron-left"></i>
-                        </button>
-
-                        <!-- Scrollable container -->
-                        <div id="collections" class="scroll-container d-flex gap-4 pb-3 overflow-auto">
-                            <% hiddenGemListings.forEach(listing=> { %>
-                                <div class="card collection-card text-white">
-                                    <img src="<%= listing.image.url %>" class="card-img" alt="<%= listing.title %>">
-                                    <div class="card-overlay d-flex flex-column justify-content-end p-3">
-                                        <h6 class="fw-semibold m-0">
-                                            <%= listing.title %>
-                                        </h6>
-                                        <small>
-                                            <%= listing.location %>
-                                        </small>
-                                        <a href="/listing/<%= listing._id %>"
-                                            class="btn btn-sm btn-light mt-2">Explore</a>
-                                    </div>
-                                </div>
-                                <% }); %>
-
-                        </div>
-
-                        <!-- Right arrow -->
-                        <button class="arrow right" onclick="scrollContainer('collections', 1)">
-                            <i class="bi bi-chevron-right"></i>
-                        </button>
-                    </div>
-                    <!-- === TOP TRENDING SPOTS SECTION === -->
-                    <div class="container my-5 position-relative">
-                        <h2 class="fw-bold mb-4">Top Trending Spots in India</h2>
-
-                        <!-- Left arrow -->
-                        <button class="arrow left" onclick="scrollContainer('trendingSpots', -1)">
-                            <i class="bi bi-chevron-left"></i>
-                        </button>
-
-                        <!-- Scrollable container -->
-                        <div id="trendingSpots" class="scroll-container d-flex gap-4 pb-3 overflow-auto">
-                            <% trendingListings.forEach(listing=> { %>
-                                <div class="card collection-card text-white">
-                                    <img src="<%= listing.image.url %>" class="card-img" alt="<%= listing.title %>">
-                                    <div class="card-overlay d-flex flex-column justify-content-end p-3">
-                                        <small class="badge bg-danger mb-1">TRENDING</small>
-                                        <h6 class="fw-semibold m-0">
-                                            <%= listing.title %>
-                                        </h6>
-                                        <small>
-                                            <%= listing.location %>
-                                        </small>
-                                        <a href="/listing/<%= listing._id %>"
-                                            class="btn btn-sm btn-light mt-2">Explore</a>
-                                    </div>
-                                </div>
-                                <% }); %>
-                        </div>
-
-                        <!-- Right arrow -->
-                        <button class="arrow right" onclick="scrollContainer('trendingSpots', 1)">
-                            <i class="bi bi-chevron-right"></i>
-                        </button>
-                    </div>
-
-
-        </main>
-    </body>
+<div class="container discovery">
+  <%- include('../includes/categories', { query: {}, active: false }) %>
+  <% const collections = [
+    ['Handpicked stays', handpickedListings],
+    ['Hidden gems', hiddenGemListings],
+    ['More places to stay', trendingListings]
+  ]; %>
+  <% for (const [label, listings] of collections) { if (listings.length) { %>
+    <section class="stay-section">
+      <div class="section-heading"><h2><%= label %></h2><a href="/listing">Explore all <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+      <div class="stay-grid">
+        <% for (const listing of listings) { %><%- include('../includes/stay-card', { listing }) %><% } %>
+      </div>
+    </section>
+  <% } } %>
+  <% if (!handpickedListings.length) { %>
+    <div class="empty-state"><h2>Stays are coming soon</h2><p>Check back to discover new places.</p><a class="btn btn-outline-primary" href="/listing/create">List your place</a></div>
+  <% } %>
+</div>
+<script src="/js/searchbar.js" defer></script>

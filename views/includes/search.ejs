@@ -1,0 +1,13 @@
+<form class="stay-search" action="/listing" method="GET" role="search" data-stay-search>
+  <i class="bi bi-geo-alt" aria-hidden="true"></i>
+  <div class="search-field">
+    <label for="searchInput">Where to?</label>
+    <input id="searchInput" name="search" type="search" value="<%= query.search || '' %>" placeholder="Search destinations or stays" autocomplete="off" aria-describedby="searchStatus">
+  </div>
+  <% for (const key of ['category', 'sort', 'maxPrice']) { if (query[key]) { %>
+    <input type="hidden" name="<%= key %>" value="<%= query[key] %>">
+  <% } } %>
+  <button class="btn btn-primary" type="submit"><i class="bi bi-search" aria-hidden="true"></i> Search</button>
+  <span class="visually-hidden" id="searchStatus" role="status"></span>
+  <ul class="search-suggestions" hidden aria-label="Suggested stays"></ul>
+</form>

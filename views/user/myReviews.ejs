@@ -1,36 +1,31 @@
-<% layout("/layouts/boilerplate.ejs") %>
-<body>
-  <div class="container mt-5">
-    <div class="text-center mb-5">
-      <h2 class="fw-bold">📝 My Reviews</h2>
-      <p class="text-muted">All the places you've shared your thoughts about</p>
+<% layout('/layouts/boilerplate.ejs'); block('pageTitle', 'My reviews | '); %>
+<section class="container page-section">
+  <header class="page-heading">
+    <h1>My reviews</h1>
+    <p>Your feedback on places you’ve visited.</p>
+  </header>
+  <% if (myReviews.length === 0) { %>
+    <div class="empty-state">
+      <i class="bi bi-chat-left-text" aria-hidden="true"></i>
+      <h2>No reviews yet</h2>
+      <a href="/listing" class="btn btn-outline-primary">Explore stays</a>
     </div>
-
-    <% if (myReviews.length === 0) { %>
-      <div class="alert alert-info text-center shadow-sm p-4 rounded">
-        <i class="bi bi-chat-left-text fs-3"></i><br>
-        You haven't written any reviews yet.
-      </div>
-    <% } else { %>
-      <div class="row g-4">
-        <% myReviews.forEach(review => { %>
-          <div class="col-md-6 col-lg-4">
-            <div class="card h-100 shadow-sm border-0">
-              <div class="card-body d-flex flex-column">
-                <h5 class="card-title mb-2">
-                  <a href="/listing/<%= review.listingId._id %>" class="text-decoration-none text-primary fw-semibold">
-                    <%= review.listingId.title %>
-                  </a>
-                </h5>
-                <p class="card-text flex-grow-1"><%= review.comment %></p>
-                <div class="mt-3">
-                  <span class="badge bg-warning text-dark">Rating: <%= review.rating %> ⭐</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        <% }) %>
+  <% } %>
+  <div class="row g-3">
+    <% for (const review of myReviews) { %>
+      <div class="col-md-6 col-lg-4">
+        <article class="panel h-100">
+          <h2 class="fs-5">
+            <% if (review.listingId) { %>
+              <a href="/listing/<%= review.listingId._id %>"><%= review.listingId.title %></a>
+            <% } else { %>
+              Listing unavailable
+            <% } %>
+          </h2>
+          <p class="stay-rating"><i class="bi bi-star-fill" aria-hidden="true"></i> <%= review.rating %> out of 5</p>
+          <p class="review-copy mb-0"><%= review.comment %></p>
+        </article>
       </div>
     <% } %>
   </div>
-</body>
+</section>

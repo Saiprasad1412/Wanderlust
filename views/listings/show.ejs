@@ -1,278 +1,108 @@
-<% layout("/layouts/boilerplate.ejs") %>
-
-    <body>
-        <div class="container my-5">
-            <!-- Header Section -->
-            <div class="card shadow-lg p-4 mb-4 rounded-4 border-0">
-                <div class="row g-4 align-items-center">
-                    <!-- Image Column - shown first on md+ screens -->
-                    <div class="col-md-6 order-md-1 order-2">
-                        <img src="<%= listing.image.url %>" alt="Listing Image"
-                            class="img-fluid rounded-4 shadow-sm w-100" style="object-fit: cover; height: 350px;">
-                    </div>
-
-                    <!-- Details Column -->
-                    <div class="col-md-6 order-md-2 order-1">
-                        <h2 class="fw-bold mb-2">
-                            <%= listing.title %>
-                        </h2>
-                        <span class="badge bg-primary-subtle text-primary">
-                            <i class="fa-solid fa-location-dot me-1"></i>
-                            <%= listing.location %>,<%= listing.country %>
-                        </span>
-
-                        <p class="text-muted mt-2">
-                            Hosted by <strong>
-                                <%= listing.owner.username %>
-                            </strong>
-                        </p>
-
-                        <ul class="list-unstyled mt-3 fs-5">
-                            <li><i class="fa-solid fa-indian-rupee-sign me-2 text-success"></i>
-                                <%= listing.price.toLocaleString("en-IN") %>
-                            </li>
-                            <li><i class="fa-solid fa-align-left me-2 text-info"></i>
-                                <%= listing.description %>
-                            </li>
-                        </ul>
-
-                        <div class="d-flex align-items-center gap-3 mt-3">
-                            <!-- Book Now Button -->
-                            <form action="/bookings/new/<%= listing._id %>" method="get">
-                                <button class="btn btn-primary btn-lg px-4 rounded-pill shadow">Book Now</button>
-                            </form>
-
-                            <!-- Wishlist Toggle -->
-                            <% if (currUser && currUser.wishlist.includes(listing._id)) { %>
-                                <!-- Remove from Wishlist -->
-                                <form action="/wishlist/<%= listing._id %>?_method=DELETE" method="POST">
-                                    <button type="submit" class="btn btn-danger btn-lg rounded-circle shadow-sm"
-                                        title="Remove from Wishlist">
-                                        <i class="fa-solid fa-heart"></i>
-                                    </button>
-                                </form>
-                                <% } else { %>
-                                    <!-- Add to Wishlist -->
-                                    <form action="/wishlist/<%= listing._id %>" method="POST">
-                                        <button type="submit"
-                                            class="btn btn-outline-danger btn-lg rounded-circle shadow-sm"
-                                            title="Add to Wishlist">
-                                            <i class="fa-regular fa-heart"></i>
-                                        </button>
-                                    </form>
-                                    <% } %>
-                        </div>
-
-
-                        <% if(currUser && currUser._id.equals(listing.owner._id)){ %>
-                            <div class="mt-3 d-flex gap-3">
-                                <form method="GET" action="/listing/<%= listing._id %>/edit">
-                                    <button class="btn btn-outline-secondary rounded-pill">Edit</button>
-                                </form>
-                                <form method="POST" action="/listing/<%= listing._id %>?_method=DELETE">
-                                    <button class="btn btn-outline-danger rounded-pill">Delete</button>
-                                </form>
-                            </div>
-                            <% } %>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Amenities -->
-            <div class="card p-4 shadow-sm mb-5 border-0 rounded-4">
-                <h4 class="mb-4"><i class="fa-solid fa-circle-check text-success me-2"></i>What this place offers</h4>
-                <div class="row row-cols-1 row-cols-md-2 gy-4">
-                    <% const amenities=[ { icon: 'kitchen-set' , label: 'Kitchen' }, { icon: 'wifi' , label: 'Wifi' }, {
-                        icon: 'car' , label: 'Free parking on premises' }, { icon: 'tv' , label: 'TV' }, {
-                        icon: 'snowflake' , label: 'Air conditioning' }, { icon: 'video' ,
-                        label: 'Exterior security cameras' }, ]; %>
-                        <% amenities.forEach(a=> { %>
-                            <div class="col d-flex align-items-center">
-                                <i class="fa-solid fa-<%= a.icon %> fa-xl me-3 text-primary"></i>
-                                <div>
-                                    <%= a.label %>
-                                </div>
-                            </div>
-                            <% }) %>
-
-                                <div class="col d-flex align-items-center text-muted">
-                                    <i class="fa-solid fa-triangle-exclamation fa-xl me-3 text-warning"></i>
-                                    <div><strong>Unavailable:</strong> Carbon monoxide alarm</div>
-                                </div>
-                                <div class="col d-flex align-items-center text-muted">
-                                    <i class="fa-solid fa-triangle-exclamation fa-xl me-3 text-warning"></i>
-                                    <div><strong>Unavailable:</strong> Smoke alarm</div>
-                                </div>
-                </div>
-            </div>
-
-
-            <!-- Map Section -->
-            <div class="card shadow-sm mb-5 p-4 border-0 rounded-4">
-                <h4 class="mb-3">Location & Directions</h4>
-                <div id="map" class="rounded-4 shadow-sm" style="height: 400px;" data-location="<%= listing.location %>"
-                    data-title="<%= listing.title %>">
-                </div>
-                <a id="directions-btn" href="#" target="_blank"
-                    class="btn btn-outline-primary mt-3 d-none rounded-pill">
-                    <i class="fa-solid fa-map-location-dot me-2"></i>Get Directions in Google Maps
-                </a>
-
-            </div>
-            <!-- Review Submission -->
-            <div class="card p-4 shadow-sm mb-5 border-0 rounded-4">
-                <h4 class="mb-4">Leave a Review</h4>
-                <form action="/listing/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation">
-                    <div class="mb-3">
-                        <label class="form-label">Rating</label>
-                        <fieldset class="starability-slot">
-                            <% for (let i=1; i <=5; i++) { %>
-                                <input type="radio" id="rate<%= i %>" name="review[rating]" value="<%= i %>" <%
-                                    if(i===1) { %> checked <% } %>
-                                    />
-                                    <label for="rate<%= i %>" title="<%= i %> star">
-                                        <%= i %> star
-                                    </label>
-                                    <% } %>
-                        </fieldset>
-
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Comment</label>
-                        <textarea name="review[comment]" class="form-control" rows="4" required></textarea>
-                    </div>
-                    <button class="btn btn-secondary rounded-pill px-4">Submit</button>
-                </form>
-            </div>
-
-            <!-- All Reviews -->
-            <h4 class="ms-4 fw-bold mb-4">All Reviews</h4>
-
-            <div class="px-3 px-md-5">
-                <% if (listing.reviews.length===0) { %>
-                    <div class="text-center my-5">
-                        <p class="text-muted fs-5">No reviews yet.</p>
-                    </div>
-                    <% } else { %>
-                        <div id="reviews-container" class="row gx-4">
-                            <% listing.reviews.forEach((review, index)=> { %>
-                                <div class="col-lg-3 col-md-6 col-sm-12 mb-4 review-card-container" <% if (index>= 8) {
-                                    %>
-                                    style="display: none;" <% } %>>
-                                        <div class="card h-100 border-0 shadow-sm rounded-4">
-                                            <div class="card-header bg-light fw-semibold text-secondary">
-                                                Review
-                                            </div>
-                                            <div class="card-body d-flex flex-column justify-content-between">
-                                                <blockquote class="blockquote mb-3">
-                                                    <p class="text-dark"
-                                                        style="display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;">
-                                                        <%= review.comment %>
-                                                    </p>
-                                                    <p class="text-muted small mt-2 mb-2">
-                                                        ⭐ Rated: <%= review.rating %> star(s)
-                                                    </p>
-                                                    <div class="blockquote-footer">
-                                                        <cite class=" ms-2 px-3 py-2 rounded-pill fs-6">
-                                                            <%= review.author.username %>
-                                                        </cite>
-                                                    </div>
-                                                </blockquote>
-
-                                                <% if (currUser && currUser._id.equals(review.author._id)) { %>
-                                                    <form method="POST"
-                                                        action="/listing/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
-                                                        <button
-                                                            class="btn btn-sm btn-outline-danger rounded-pill mt-auto">Delete</button>
-                                                    </form>
-                                                    <% } %>
-                                            </div>
-                                        </div>
-                                </div>
-                                <% }); %>
-                        </div>
-
-                        <% if (listing.reviews.length> 8) { %>
-                            <div class="text-center mt-4">
-                                <button id="show-more-btn" class="btn btn-outline-primary rounded-pill">Show More
-                                    Reviews</button>
-                            </div>
-                            <% } %>
-                                <% } %>
-            </div>
-
-            <!-- Things to Know -->
-            <h4 class="mb-4">Things to Know</h4>
-            <div class="row row-cols-1 row-cols-md-3 g-4">
-                <!-- House Rules Card -->
-                <div class="col">
-                    <div class="card h-100 shadow-sm border-0 rounded-4">
-                        <div class="card-body">
-                            <h5 class="card-title mb-3">
-                                <i class="fa-solid fa-house me-2 text-secondary"></i>House rules
-                            </h5>
-                            <ul class="list-unstyled">
-                                <li><i class="fa-solid fa-check-circle me-2 text-muted"></i>Check-in after 2:00 pm</li>
-                                <li><i class="fa-solid fa-check-circle me-2 text-muted"></i>Checkout before 11:00 am
-                                </li>
-                                <li><i class="fa-solid fa-check-circle me-2 text-muted"></i>4 guests maximum</li>
-                            </ul>
-                            <button class="btn btn-link p-0" data-bs-toggle="collapse"
-                                data-bs-target="#houseRulesMore">Show more</button>
-                            <div class="collapse mt-2" id="houseRulesMore">
-                                <p class="text-muted">No parties or events allowed. No smoking inside the property.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Safety & Property Card -->
-                <div class="col">
-                    <div class="card h-100 shadow-sm border-0 rounded-4">
-                        <div class="card-body">
-                            <h5 class="card-title mb-3">
-                                <i class="fa-solid fa-shield-alt me-2 text-secondary"></i>Safety & property
-                            </h5>
-                            <ul class="list-unstyled">
-                                <li><i class="fa-solid fa-check-circle me-2 text-muted"></i>Carbon monoxide alarm not
-                                    reported</li>
-                                <li><i class="fa-solid fa-check-circle me-2 text-muted"></i>Smoke alarm not reported
-                                </li>
-                                <li><i class="fa-solid fa-check-circle me-2 text-muted"></i>Exterior security cameras
-                                </li>
-                            </ul>
-                            <button class="btn btn-link p-0" data-bs-toggle="collapse" data-bs-target="#safetyMore">Show
-                                more</button>
-                            <div class="collapse mt-2" id="safetyMore">
-                                <p class="text-muted">We encourage guests to be mindful of safety during their stay.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cancellation Policy Card -->
-                <div class="col">
-                    <div class="card h-100 shadow-sm border-0 rounded-4">
-                        <div class="card-body">
-                            <h5 class="card-title mb-3">
-                                <i class="fa-solid fa-calendar-xmark me-2 text-secondary"></i>Cancellation policy
-                            </h5>
-                            <ul class="list-unstyled">
-                                <li><i class="fa-solid fa-check-circle me-2 text-muted"></i>Free cancellation before 2
-                                    Days</li>
-                                <li><i class="fa-solid fa-check-circle me-2 text-muted"></i>Partial refund for same day
-                                    cancellation</li>
-                            </ul>
-                            <button class="btn btn-link p-0" data-bs-toggle="collapse" data-bs-target="#cancelMore">Show
-                                more</button>
-                            <div class="collapse mt-2" id="cancelMore">
-                                <p class="text-muted">Cancellation terms may vary based on the booking type.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn(listing.title) + ' | '); %>
+<% const reviews = listing.reviews.filter(Boolean); const owner = currUser && listing.owner && currUser._id.equals(listing.owner._id); %>
+<div class="container page-section">
+  <header class="page-heading">
+    <a href="/listing"><i class="bi bi-arrow-left" aria-hidden="true"></i> Explore stays</a>
+    <h1 class="mt-2"><%= listing.title %></h1>
+    <p><i class="bi bi-geo-alt" aria-hidden="true"></i> <%= listing.location %>, <%= listing.country %>
+      <% if (reviews.length) { %> · <a href="#guest-reviews"><i class="bi bi-star-fill" aria-hidden="true"></i> <%= (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1) %> (<%= reviews.length %> <%= reviews.length === 1 ? 'review' : 'reviews' %>)</a><% } %>
+    </p>
+  </header>
+  <% if (listing.image?.url) { %>
+    <button class="detail-photo" type="button" data-bs-toggle="modal" data-bs-target="#stayGallery" aria-controls="stayGallery">
+      <img src="<%= listing.image.url %>" width="1280" height="600" alt="" fetchpriority="high">
+      <span><i class="bi bi-image" aria-hidden="true"></i> View property photo</span>
+    </button>
+    <div class="modal fade" id="stayGallery" tabindex="-1" aria-labelledby="galleryTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+          <div class="modal-header"><h2 id="galleryTitle" class="modal-title fs-4"><%= listing.title %></h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close photo"></button></div>
+          <div class="modal-body"><img class="gallery-photo" src="<%= listing.image.url %>" alt="Property photo of <%= listing.title %>" loading="lazy"></div>
         </div>
-        <script src="/js/map.js" defer></script>
-    </body>
+      </div>
+    </div>
+  <% } %>
+  <% if (owner) { %>
+        <div class="modal fade" id="deleteStay" tabindex="-1" aria-labelledby="deleteStayTitle" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title fs-4" id="deleteStayTitle">Delete this listing?</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
+            <div class="modal-body">Deleting <strong><%= listing.title %></strong> also removes its reviews.</div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep listing</button>
+              <form method="POST" action="/listing/<%= listing._id %>?_method=DELETE"><button class="btn btn-danger" type="submit">Delete listing</button></form>
+            </div>
+          </div></div>
+        </div>
+  <% } %>
+  <div class="detail-layout">
+    <aside class="panel booking-panel" aria-label="Book this stay">
+      <p class="mb-2"><strong>₹<%= listing.price.toLocaleString('en-IN') %></strong> <span class="text-muted">per night</span></p>
+      <div class="booking-actions">
+        <a href="/bookings/new/<%= listing._id %>" class="btn btn-primary">Book this stay</a>
+        <%- include('../includes/save-stay', { listing }) %>
+      </div>
+      <% if (owner) { %>
+        <div class="booking-actions mt-3">
+          <a href="/listing/<%= listing._id %>/edit" class="btn btn-outline-primary">Edit listing</a>
+          <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteStay">Delete listing</button>
+        </div>
+      <% } %>
+    </aside>
+    <div class="detail-copy">
+      <section>
+        <h2>About this stay</h2>
+        <% if (listing.owner) { %><p class="text-muted">Hosted by <strong><%= listing.owner.username %></strong></p><% } %>
+        <p class="review-copy"><%= listing.description %></p>
+      </section>
+      <section>
+        <h2>Amenities and house rules</h2>
+        <p class="mb-0 text-muted">The host hasn’t provided a separate list of amenities, house rules or cancellation terms. Check the description or <a href="/contact">contact support</a> before booking.</p>
+      </section>
+      <section>
+        <h2>Where you’ll be</h2>
+        <p><%= listing.location %>, <%= listing.country %></p>
+        <div id="map" class="stay-map" data-location="<%= listing.location %>, <%= listing.country %>" aria-label="Map of the surrounding area">
+          <p class="map-status" id="mapStatus" role="status">Loading area map…</p>
+        </div>
+        <a id="directions-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=<%= encodeURIComponent(listing.location + ', ' + listing.country) %>" target="_blank" rel="noopener" class="btn btn-outline-primary mt-3">Directions in Google Maps <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </section>
+      <section id="guest-reviews">
+        <h2>Guest reviews</h2>
+        <% if (!reviews.length) { %><p class="text-muted">No reviews yet.</p><% } %>
+        <div class="d-grid gap-3" id="reviewList">
+          <% reviews.forEach((review, index) => { %>
+            <article class="panel" <%- index >= 8 ? 'data-more-item' : '' %>>
+              <h3 class="h6"><%= review.author?.username || 'Former member' %></h3>
+              <p class="stay-rating"><i class="bi bi-star-fill" aria-hidden="true"></i> <%= review.rating %> out of 5</p>
+              <p class="review-copy mb-2"><%= review.comment %></p>
+              <% if (currUser && review.author && currUser._id.equals(review.author._id)) { %>
+                <form method="POST" action="/listing/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"><button class="btn btn-outline-danger btn-sm" type="submit">Delete review</button></form>
+              <% } %>
+            </article>
+          <% }); %>
+        </div>
+        <% if (reviews.length > 8) { %><div class="more-action"><button type="button" class="btn btn-outline-primary" data-show-more="reviewList" aria-controls="reviewList" hidden>Show more reviews</button></div><% } %>
+      </section>
+      <section>
+        <h2>Write a review</h2>
+        <form action="/listing/<%= listing._id %>/reviews" method="POST">
+          <fieldset class="mb-3">
+            <legend class="fs-6">Rating</legend>
+            <div class="rating-choices">
+              <% for (let rating = 1; rating <= 5; rating++) { %>
+                <input class="visually-hidden" type="radio" id="rate<%= rating %>" name="review[rating]" value="<%= rating %>" required>
+                <label for="rate<%= rating %>"><%= rating %> <i class="bi bi-star-fill" aria-hidden="true"></i><span class="visually-hidden"> out of 5</span></label>
+              <% } %>
+            </div>
+          </fieldset>
+          <label class="form-label" for="reviewComment">Your review</label>
+          <textarea id="reviewComment" name="review[comment]" class="form-control mb-3" rows="4" required></textarea>
+          <button class="btn btn-primary" type="submit">Post review</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="/js/map.js" defer></script>

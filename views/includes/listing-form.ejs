@@ -1,0 +1,40 @@
+<% const editing = Boolean(listing); %>
+<form method="POST" action="<%= editing ? '/listing/' + listing._id + '?_method=PUT' : '/listing' %>" enctype="multipart/form-data" class="panel">
+  <div class="row g-3">
+    <% for (const [field, label, type, placeholder] of [
+      ['title', 'Listing title', 'text', 'Cozy beach house'],
+      ['price', 'Price per night (₹)', 'number', '2500'],
+      ['location', 'Location', 'text', 'Goa'],
+      ['country', 'Country', 'text', 'India']
+    ]) { %>
+      <div class="col-sm-6">
+        <label class="form-label" for="<%= field %>"><%= label %></label>
+        <input class="form-control" id="<%= field %>" type="<%= type %>" name="<%= editing ? 'listing[' + field + ']' : field %>" value="<%= listing?.[field] ?? '' %>" placeholder="<%= placeholder %>" <%- type === 'number' ? 'min="0.01" step="any"' : '' %> required>
+      </div>
+    <% } %>
+    <div class="col-12">
+      <label for="category" class="form-label">Category</label>
+      <select class="form-select" id="category" name="<%= editing ? 'listing[category]' : 'category' %>">
+        <option value="">No category selected</option>
+        <% for (const category of ['Beach', 'Mountain', 'City', 'Heritage', 'Adventure', 'Forest']) { %>
+          <option value="<%= category.toLowerCase() %>" <%= listing?.category === category.toLowerCase() ? 'selected' : '' %>><%= category %></option>
+        <% } %>
+      </select>
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="description">Description</label>
+      <textarea class="form-control" id="description" name="<%= editing ? 'listing[description]' : 'description' %>" rows="5" aria-describedby="descriptionHint" required><%= listing?.description || '' %></textarea>
+      <div class="form-text" id="descriptionHint">Include amenities, accessibility details, and house rules guests should know about.</div>
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="image"><%= editing ? 'Replace property photo' : 'Property photo' %></label>
+      <% if (listing?.image?.url) { %><img class="edit-photo d-block mb-2" src="<%= listing.image.url %>" alt="Current property photo" loading="lazy"><% } %>
+      <input class="form-control" id="image" type="file" name="<%= editing ? 'listing[image]' : 'image' %>" accept="image/*" <%- editing ? 'aria-describedby="photoHint"' : 'required' %>>
+      <% if (editing) { %><div id="photoHint" class="form-text">Leave this blank to keep the current photo.</div><% } %>
+    </div>
+    <div class="col-12 d-flex flex-wrap gap-2 mt-4">
+      <button type="submit" class="btn btn-primary"><%= editing ? 'Save changes' : 'Publish listing' %></button>
+      <a class="btn btn-outline-secondary" href="<%= editing ? '/listing/' + listing._id : '/listing' %>">Cancel</a>
+    </div>
+  </div>
+</form>

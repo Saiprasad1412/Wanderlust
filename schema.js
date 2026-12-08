@@ -7,6 +7,7 @@ module.exports.listingSchema = Joi.object({
     description: Joi.string().required().messages({
         "string.empty": "Description is required."
     }),
+    category: Joi.string().valid("beach", "mountain", "city", "heritage", "adventure", "forest").empty(""),
     image: Joi.string().messages({
         "string.empty": "Image URL is required.",
     }),

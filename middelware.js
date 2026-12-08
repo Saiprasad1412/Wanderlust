@@ -21,15 +21,16 @@ module.exports.saveRedirectUrl = (req, res, next) => {
 module.exports.isOwner = async (req, res,next) =>{
     let {id} = req.params;
     let listing = await Listing.findById(id);
-    if(!listing.owner.equals(res.locals.currUser._id)){
+    if (!listing) return next(new ExpressError(404, "Listing not found"));
+    if (!listing.owner.equals(req.user._id)) {
         req.flash("error","You are not owner of this listing");
-        return res.redirect(`listing${id}`);
+        return res.redirect(`/listing/${id}`);
     }
     next();
 };
 
 module.exports.validateListing = (req, res, next) => {
-    let { error } = listingSchema.validate(req.body.listing);
+    let { error } = listingSchema.validate(req.body.listing || req.body);
     if (error) {
         let errMsg = error.details.map((el) => el.message).join(", ");
         throw new ExpressError(400, errMsg);

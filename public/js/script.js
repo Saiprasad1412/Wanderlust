@@ -1,42 +1,16 @@
-   // Bootstrap Form Validation Script
-   (function () {
-    'use strict'
-
-    // Fetch all the forms we want to apply custom Bootstrap validation styles to
-    const forms = document.querySelectorAll('.needs-validation')
-
-    // Loop over them and prevent submission
-    Array.from(forms).forEach(function (form) {
-        form.addEventListener('submit', function (event) {
-            if (!form.checkValidity()) {
-                event.preventDefault()
-                event.stopPropagation()
-            }
-
-            form.classList.add('was-validated')
-        }, false)
-    })
-})();
-
-  document.querySelectorAll('.btn-close').forEach(btn => {
-    btn.addEventListener('click', () => {
-      btn.closest('.alert').remove();
-    });
+document.querySelectorAll('[data-show-more]').forEach(button => {
+  const list = document.getElementById(button.dataset.showMore);
+  const items = [...list.querySelectorAll('[data-more-item]')];
+  items.forEach(item => { item.hidden = true; });
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const shown = items.filter(item => item.hidden).slice(0, 30);
+    shown.forEach(item => { item.hidden = false; });
+    if (!items.some(item => item.hidden)) button.hidden = true;
+    const next = shown[0]?.querySelector('a, button') || shown[0];
+    if (next) {
+      if (!next.matches('a, button')) next.tabIndex = -1;
+      next.focus();
+    }
   });
-
-function scrollContainer(id, direction) {
-  const container = document.getElementById(id);
-  const scrollAmount = 500;
-  container.scrollBy({
-    left: direction * scrollAmount,
-    behavior: "smooth"
-  });
-}
-function shuffleArray(arr) {
-  return arr.sort(() => Math.random() - 0.5);
-}
-
-const shuffledListings = shuffleArray(allListings); // Replace allListings with your DB query
-
-res.render("listings/listing", { allListings: shuffledListings });
-
+});

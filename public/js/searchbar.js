@@ -1,98 +1,61 @@
-document.addEventListener("DOMContentLoaded", function () {
-  const sortSelect = document.getElementById("sortSelect");
-  const priceSlider = document.getElementById("priceSlider");
-  const priceVal = document.getElementById("priceVal");
-  const categorySelect = document.getElementById("categorySelect");
-  const applyBtn = document.getElementById("applyFiltersBtn");
+const search = document.querySelector('[data-stay-search]');
+const input = search.querySelector('input[type="search"]');
+const suggestions = search.querySelector('ul');
+const status = search.querySelector('[role="status"]');
+let request;
+let timer;
 
-  if (priceSlider && priceVal) {
-    priceSlider.addEventListener("input", () => {
-      priceVal.innerText = priceSlider.value;
-    });
-  }
+function clearSuggestions() {
+  clearTimeout(timer);
+  request?.abort();
+  suggestions.hidden = true;
+  suggestions.replaceChildren();
+  status.textContent = '';
+}
 
-  if (applyBtn) {
-    applyBtn.addEventListener("click", () => {
-      const sort = sortSelect?.value;
-      const maxPrice = priceSlider?.value;
-      const category = categorySelect?.value;
-
-      const params = new URLSearchParams();
-      if (sort) params.set("sort", sort);
-      if (maxPrice) params.set("maxPrice", maxPrice);
-      if (category) params.set("category", category);
-
-      window.location.href = window.location.pathname + "?" + params.toString();
-    });
-  }
-
-  const searchInput = document.getElementById("searchInput");
-  const suggestionsBox = document.getElementById("suggestionsBox");
-
-  if (searchInput && suggestionsBox) {
-    searchInput.addEventListener("input", async () => {
-      const query = searchInput.value.trim();
-      if (!query) {
-        suggestionsBox.style.display = "none";
-        return;
+input.addEventListener('input', () => {
+  clearSuggestions();
+  const query = input.value.trim();
+  if (query.length < 2) return;
+  timer = setTimeout(async () => {
+    const pending = new AbortController();
+    request = pending;
+    status.textContent = 'Loading suggestions';
+    try {
+      const response = await fetch('/listing/suggestions?q=' + encodeURIComponent(query), { signal: pending.signal });
+      if (!response.ok) throw new Error('Suggestion request failed');
+      const results = await response.json();
+      if (pending.signal.aborted) return;
+      for (const result of results) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = '/listing/' + encodeURIComponent(result._id);
+        link.textContent = result.title + ' — ' + result.location;
+        item.append(link);
+        suggestions.append(item);
       }
-
-      try {
-        const res = await fetch(`/listing/suggestions?q=${encodeURIComponent(query)}`);
-        const results = await res.json();
-
-        if (results.length === 0) {
-          suggestionsBox.style.display = "none";
-          return;
-        }
-
-        suggestionsBox.innerHTML = "";
-        results.forEach((item) => {
-          const li = document.createElement("li");
-          li.className = "list-group-item list-group-item-action";
-          li.textContent = `${item.title} — ${item.location}`;
-          li.style.cursor = "pointer";
-          li.addEventListener("click", () => {
-            window.location.href = `/listing/${item._id}`;
-          });
-          suggestionsBox.appendChild(li);
-        });
-
-        suggestionsBox.style.display = "block";
-      } catch (err) {
-        console.error("Search error:", err);
-      }
-    });
-
-    // Hide suggestions when clicking outside
-    document.addEventListener("click", (e) => {
-      if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
-        suggestionsBox.style.display = "none";
-      }
-    });
-
-    // Submit form on Enter key
-    searchInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        window.location.href = `/listing?search=${encodeURIComponent(searchInput.value.trim())}`;
-      }
-    });
-  }
+      suggestions.hidden = !results.length;
+      status.textContent = results.length ? results.length + ' suggestions available. Press Down Arrow to navigate.' : 'No suggestions';
+    } catch {
+      if (!pending.signal.aborted) status.textContent = 'Suggestions unavailable. Submit to search.';
+    }
+  }, 220);
 });
-let currentIndex = 30;
-  const batchSize = 30;
-  const allCards = document.querySelectorAll('.listing-card-wrapper');
-  const showMoreBtn = document.getElementById('showMoreBtn');
 
-  showMoreBtn?.addEventListener('click', () => {
-    const nextIndex = currentIndex + batchSize;
-    for (let i = currentIndex; i < nextIndex && i < allCards.length; i++) {
-      allCards[i].classList.remove('d-none');
-    }
-    currentIndex = nextIndex;
+search.addEventListener('keydown', event => {
+  const links = [...suggestions.querySelectorAll('a')];
+  if (event.key === 'Escape' && !suggestions.hidden) {
+    event.preventDefault();
+    input.focus();
+    clearSuggestions();
+  }
+  if (!links.length || !['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+  event.preventDefault();
+  const index = links.indexOf(document.activeElement);
+  const next = event.key === 'ArrowDown' ? index + 1 : index - 1;
+  (links[next] || input).focus();
+});
 
-    if (currentIndex >= allCards.length) {
-      showMoreBtn.style.display = 'none';
-    }
-  });
+search.addEventListener('focusout', event => {
+  if (!search.contains(event.relatedTarget)) clearSuggestions();
+});

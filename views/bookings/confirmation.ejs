@@ -1,7 +1,10 @@
-<% layout('/layouts/boilerplate') %>
-<div class="container py-5 text-center">
-  <h1 class="text-success mb-3">✅ Booking Confirmed!</h1>
-  <p class="lead">Thank you for booking <strong><%= booking.listing.title %></strong>.</p>
-  <p>We’ve sent a confirmation to <strong><%= booking.user.email %></strong>.</p>
-  <a href="/" class="btn btn-outline-primary mt-4">Back to Home</a>
-</div>
+<% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('Booking received') + ' | '); %>
+<section class="container page-section form-page">
+  <div class="empty-state">
+    <i class="bi bi-calendar-check" aria-hidden="true"></i>
+    <h1 class="fs-2">Booking received</h1>
+    <p>Your booking for <strong><%= booking.listing?.title || 'this stay' %></strong> has been recorded.</p>
+    <p>We sent the booking details to <strong><%= booking.user.email %></strong>.</p>
+    <a href="/listing/mybookings" class="btn btn-primary">View my bookings</a>
+  </div>
+</section>

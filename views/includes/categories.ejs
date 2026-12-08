@@ -1,0 +1,15 @@
+<% const categories = [
+  ['', 'All stays', 'compass'], ['beach', 'Beach', 'water'], ['mountain', 'Mountains', 'triangle'],
+  ['city', 'City', 'buildings'], ['heritage', 'Heritage', 'bank'],
+  ['adventure', 'Adventure', 'signpost-split'], ['forest', 'Forest', 'tree']
+]; %>
+<nav class="category-strip" aria-label="Stay categories">
+  <% for (const [value, label, icon] of categories) {
+    const params = new URLSearchParams(Object.entries(query).filter(([key, value]) => key !== 'category' && value));
+    if (value) params.set('category', value);
+  %>
+    <a href="/listing<%= params.size ? '?' + params : '' %>" <%- active && value === (query.category || '') ? 'aria-current="page"' : '' %>>
+      <i class="bi bi-<%= icon %>" aria-hidden="true"></i><%= label %>
+    </a>
+  <% } %>
+</nav>

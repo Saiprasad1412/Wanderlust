@@ -1,16 +1,9 @@
-<% layout("/layouts/boilerplate.ejs") %>
-    <div class="row mt-3">
-        <div class="alert alert-danger d-flex align-items-center" role="alert">
-            <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Danger:">
-                <use xlink:href="#exclamation-triangle-fill" />
-            </svg>
-            <div>
-                <p>
-                    <%= err.status%>
-                </p>
-                <h5>
-                    <%=err.message %>
-                </h5>
-            </div>
-        </div>
-    </div>
+<% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('Something went wrong') + ' | '); %>
+<div class="container page-section form-page">
+  <div class="empty-state">
+    <i class="bi bi-signpost-split" aria-hidden="true"></i>
+    <h1 class="fs-2"><%= err.status === 404 ? 'Page not found' : err.status === 503 ? 'Preview setup required' : 'Something went wrong' %></h1>
+    <p><%= err.status && (err.status < 500 || err.status === 503) ? err.message : 'Please try again in a moment.' %></p>
+    <% if (err.status !== 503) { %><a href="/listing" class="btn btn-primary">Explore stays</a><% } %>
+  </div>
+</div>

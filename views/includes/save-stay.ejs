@@ -1,0 +1,10 @@
+<% const saved = currUser?.wishlist?.some(id => String(id) === String(listing._id)); %>
+<% if (currUser) { %>
+  <form action="/wishlist/<%= listing._id %><%= saved ? '?_method=DELETE' : '' %>" method="POST" class="save-stay">
+    <button type="submit" class="heart-button" aria-label="<%= saved ? 'Remove from wishlist' : 'Save to wishlist' %>" aria-pressed="<%= Boolean(saved) %>">
+      <i class="bi bi-heart<%= saved ? '-fill' : '' %>" aria-hidden="true"></i>
+    </button>
+  </form>
+<% } else { %>
+  <a href="/login" class="heart-button" aria-label="Sign in to save this stay"><i class="bi bi-heart" aria-hidden="true"></i></a>
+<% } %>

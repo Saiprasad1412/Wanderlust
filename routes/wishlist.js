@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const Listing = require("../models/listing");
+const addRatings = require("../utils/addRatings.js");
 const User = require("../models/user");
 
 // Middleware to check if user is logged in
@@ -31,11 +31,15 @@ router.delete("/:id", isLogedIn, async (req, res) => {
 // ✅ Show user's wishlist
 router.get("/", isLogedIn, async (req, res) => {
     try {
-        const user = await User.findById(req.user._id).populate("wishlist");
+        const user = await User.findById(req.user._id).populate({
+            path: "wishlist",
+            populate: { path: "reviews", select: "rating" },
+        }).lean();
+        user.wishlist.forEach(addRatings);
         res.render("./listings/wishlist.ejs", { listings: user.wishlist });
     } catch (err) {
         console.error("Error fetching wishlist:", err);
-        res.redirect("/listings");
+        res.redirect("/listing");
     }
 });
 
