@@ -11,7 +11,7 @@ const storage = new CloudinaryStorage({
     cloudinary: cloudinary,
     params: {
       folder: process.env.VERCEL_ENV === 'preview' ? 'Wanderlust-preview' : 'Wanderlust',
-      allowedFormats: ["png", "jpg", "jpeg"],
+      allowedFormats: ["png", "jpg", "jpeg", "webp"],
 
     //   format: async (req, file) => 'png', // supports promises as well
     //   public_id: (req, file) => 'computed-filename-using-request',

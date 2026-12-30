@@ -3,8 +3,8 @@
   <section class="travel-hero">
     <div class="travel-hero-copy">
       <span class="travel-kicker"><i class="bi bi-geo-alt-fill"></i> YOUR NEXT ESCAPE</span>
-      <h1>Great stays.<br>Better journeys.</h1>
-      <p>Discover hotels, private stays and mountain retreats across India. Find a place you'll love, then plan the details.</p>
+      <h1>Find your next<br><span>great escape.</span></h1>
+      <p>From city hotels to quiet hideaways, discover extraordinary places to stay across India.</p>
       <a href="/listing?view=map" class="hero-map"><i class="bi bi-map"></i> Explore stays on the map <i class="bi bi-arrow-up-right"></i></a>
     </div>
     <div class="travel-hero-photo"><img src="/images/valley-1600.webp" srcset="/images/valley-760.webp 760w, /images/valley-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="Green mountain valley and winding river" width="1600" height="1067" fetchpriority="high"><div class="destination-caption"><i class="bi bi-compass"></i><span>Find your kind of escape<small>Mountains · city breaks · coast</small></span></div></div>
@@ -12,7 +12,7 @@
   <div class="hero-search-wrap"><%- include('../includes/search', { query: {} }) %><p class="search-hint"><i class="bi bi-info-circle"></i> Choose dates and guests when you book a stay.</p></div>
   <section class="destination-categories"><div><h2>Explore by stay type</h2><p>Pick the setting that fits your trip.</p></div><%- include('../includes/categories', {query:{},active:true}) %></section>
   <section class="stay-section home-stays">
-    <div class="section-heading"><div><span class="travel-kicker">DISCOVER</span><h2>Find your next stay</h2><p>Browse the latest accommodation listings.</p></div><a href="/listing" class="btn btn-outline-primary">View all stays <i class="bi bi-arrow-right"></i></a></div>
+    <div class="section-heading"><div><span class="travel-kicker">THE STAY COLLECTION</span><h2>Somewhere worth staying.</h2><p>Find a stay that feels right, wherever you are headed.</p></div><a href="/listing" class="btn btn-outline-primary">View all stays <i class="bi bi-arrow-right"></i></a></div>
     <% const stays=handpickedListings.concat(hiddenGemListings).slice(0,12); %>
     <div class="stay-grid"><% for(const listing of stays){ %><%- include('../includes/stay-card',{listing}) %><% } %></div>
     <% if(!stays.length){ %><div class="empty-state"><h2>Stays are coming soon</h2><p>Check back for new accommodation listings.</p><a class="btn btn-primary" href="/listing/create">List your place</a></div><% } %>

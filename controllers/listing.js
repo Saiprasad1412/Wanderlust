@@ -7,6 +7,8 @@ const addRatings = require("../utils/addRatings.js");
 
 const {buildSearch,PAGE_SIZE,cleanText,escapeRegex}=require("../utils/staySearch");
 const {areaCoordinates}=require("../utils/areaCoordinates");
+const {listingPhotos,uploadedPhotos}=require("../utils/listingPhotos");
+const localUploads=process.env.LOCAL_PREVIEW==="1"&&process.env.ATLAS_URL?.startsWith("mongodb://127.0.0.1:27219/");
 
 module.exports.listing = async (req, res) => {
   const {filter,query,page:requested,sortSpec}=buildSearch(req.query);
@@ -34,13 +36,11 @@ module.exports.create = async (req, res) => {
 }
 
 module.exports.addListing = async (req, res) => {
-  if (!req.file) throw new ExpressError(400, "Upload a property photo.");
-  let url = req.file.path;
-  let filename = req.file.filename;
-  const { category, ...fields } = req.body;
+  if (!req.files?.length) throw new ExpressError(400, "Upload at least one property photo."); const photos=uploadedPhotos(req.files,localUploads);
+  const { category, image, images, ...fields } = req.body;
   const newListing = new Listing({ ...fields, category: category || undefined });
   newListing.owner = req.user._id;
-  newListing.image = { url, filename };
+  newListing.image=photos[0]; newListing.images=photos;
   await newListing.save();
   req.flash("success", "New Listing Created!");
   res.redirect("/listing");
@@ -55,7 +55,7 @@ module.exports.show = async (req, res) => {
     req.flash("error", "Listing you requested for doesn't exist!");
     return res.redirect("/listing");
   }
-  res.render("./listings/show.ejs", { listing, area: areaCoordinates(listing) });
+  res.render("./listings/show.ejs", { listing, photos:listingPhotos(listing), area: areaCoordinates(listing) });
 }
 
 module.exports.edit = async (req, res) => {
@@ -65,13 +65,13 @@ module.exports.edit = async (req, res) => {
     req.flash("error", "Listing you requested for doesn't exist!");
     return res.redirect("/listing");
   }
-  res.render("./listings/edit.ejs", { listing });
+  res.render("./listings/edit.ejs", { listing, photos:listingPhotos(listing) });
 }
 
 module.exports.update = async (req, res) => {
   const { id } = req.params;
-  const { category, ...fields } = req.body.listing;
-  if (req.file) fields.image = { url: req.file.path, filename: req.file.filename };
+  const { category, image, images, ...fields } = req.body.listing;
+  if(req.files?.length){const photos=uploadedPhotos(req.files,localUploads);fields.images=photos;fields.image=photos[0];}
   const update = { $set: fields };
   if (category) update.$set.category = category;
   if (category === "") update.$unset = { category: "" };

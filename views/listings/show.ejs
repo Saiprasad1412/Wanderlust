@@ -8,20 +8,6 @@
       <% if (reviews.length) { %> · <a href="#guest-reviews"><i class="bi bi-star-fill" aria-hidden="true"></i> <%= (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1) %> (<%= reviews.length %> <%= reviews.length === 1 ? 'review' : 'reviews' %>)</a><% } %>
     </p>
   </header>
-  <% if (listing.image?.url) { %>
-    <button class="detail-photo" type="button" data-bs-toggle="modal" data-bs-target="#stayGallery" aria-controls="stayGallery">
-      <img src="<%= listing.image.url %>" width="1280" height="600" alt="" fetchpriority="high">
-      <span><i class="bi bi-image" aria-hidden="true"></i> View property photo</span>
-    </button>
-    <div class="modal fade" id="stayGallery" tabindex="-1" aria-labelledby="galleryTitle" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered modal-xl">
-        <div class="modal-content">
-          <div class="modal-header"><h2 id="galleryTitle" class="modal-title fs-4"><%= listing.title %></h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close photo"></button></div>
-          <div class="modal-body"><img class="gallery-photo" src="<%= listing.image.url %>" alt="Property photo of <%= listing.title %>" loading="lazy"></div>
-        </div>
-      </div>
-    </div>
-  <% } %>
   <% if (owner) { %>
         <div class="modal fade" id="deleteStay" tabindex="-1" aria-labelledby="deleteStayTitle" aria-hidden="true">
           <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
@@ -34,14 +20,14 @@
           </div></div>
         </div>
   <% } %>
-  <div class="detail-layout">
+  <div class="property-top" id="photos"><%- include("../includes/property-photos", { listing, photos }) %>
     <aside class="panel booking-panel" aria-label="Book this stay">
       <p class="mb-2"><strong>₹<%= listing.price.toLocaleString('en-IN') %></strong> <span class="text-muted">per night</span></p>
       <div class="booking-actions">
         <form class="stay-book-form" action="/bookings/new/<%= listing._id %>" method="GET">
   <div class="stay-book-dates"><label>Check-in<input type="date" name="startDate" class="form-control" required></label><label>Check-out<input type="date" name="endDate" class="form-control" required></label></div>
   <label>Adults<select name="adults" class="form-select"><% for(let guests=1;guests<=8;guests++){ %><option value="<%= guests %>" <%= guests===2?'selected':'' %>><%= guests %> <%= guests===1?'adult':'adults' %></option><% } %></select></label>
-  <button class="btn btn-primary w-100" type="submit">Review booking <i class="bi bi-arrow-right"></i></button>
+  <button class="btn btn-primary w-100" type="submit">Reserve this stay <i class="bi bi-arrow-right"></i></button>
 </form>
         <%- include('../includes/save-stay', { listing }) %>
       </div>
@@ -52,7 +38,7 @@
         </div>
       <% } %>
     </aside>
-    <div class="detail-copy">
+  </div><div class="detail-copy property-description">
       <section>
         <h2>About this stay</h2>
         <% if (listing.owner) { %><p class="text-muted">Hosted by <strong><%= listing.owner.username %></strong></p><% } %>
@@ -105,7 +91,6 @@
         </form>
       </section>
     </div>
-  </div>
 </div>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>

@@ -12,6 +12,7 @@ const listingSchema = new Schema({
       filename: String,
     },
 
+  images: [{ _id: false, url: String, filename: String }],
   price: { type: Number, required: true },
   location: { type: String, required: true },
   country: { type: String, required: true  },

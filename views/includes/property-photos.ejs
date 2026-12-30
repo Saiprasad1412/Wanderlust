@@ -1,0 +1,14 @@
+<% const count=photos.length; const visible=photos.slice(0,3); %>
+<section class="property-gallery" aria-label="Property photo preview">
+  <% if(count){ %>
+   <div class="photo-mosaic <%= count===1?'single-photo':count===2?'two-photos':'' %>" data-gallery-title="<%= listing.title %>" data-gallery-urls="<%= JSON.stringify(photos.map(photo=>photo.url)) %>">
+     <% visible.forEach((photo,i)=>{ %>
+       <button class="mosaic-photo photo-<%= i %>" type="button" data-gallery-index="<%= i %>" aria-label="<%= i===visible.length-1&&count>3?'View all '+count+' property photos':'View photo '+(i+1)+' of '+count %>">
+        <img src="<%= photo.url %>" alt="Property photo <%= i+1 %>" <%= i===0?'fetchpriority=high':'loading=lazy' %>>
+        <% if(i===visible.length-1&&count>3){ %><span class="photo-more">+<%= count-3 %> photos <i class="bi bi-grid" aria-hidden="true"></i></span><% } %>
+       </button>
+     <% }); %>
+     <button class="gallery-all" type="button" data-gallery-index="0"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> All <%= count %> <%= count===1?'photo':'photos' %></button>
+   </div>
+  <% }else{ %><div class="photo-placeholder property-no-photo"><i class="bi bi-image"></i> Photo unavailable</div><% } %>
+</section>

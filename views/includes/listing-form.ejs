@@ -27,10 +27,13 @@
       <div class="form-text" id="descriptionHint">Include amenities, accessibility details, and house rules guests should know about.</div>
     </div>
     <div class="col-12">
-      <label class="form-label" for="image"><%= editing ? 'Replace property photo' : 'Property photo' %></label>
-      <% if (listing?.image?.url) { %><img class="edit-photo d-block mb-2" src="<%= listing.image.url %>" alt="Current property photo" loading="lazy"><% } %>
-      <input class="form-control" id="image" type="file" name="<%= editing ? 'listing[image]' : 'image' %>" accept="image/*" <%- editing ? 'aria-describedby="photoHint"' : 'required' %>>
-      <% if (editing) { %><div id="photoHint" class="form-text">Leave this blank to keep the current photo.</div><% } %>
+      <label class="form-label" for="image"><%= editing ? 'Replace property gallery' : 'Property photos' %></label>
+      <% const currentPhotos=listing?.images?.length?listing.images:listing?.image?.url?[listing.image]:[]; %>
+      <% if(currentPhotos.length){ %><div class="upload-thumbs"><% currentPhotos.forEach((photo,i)=>{ %><div><img src="<%= photo.url %>" alt="Current property photo <%= i+1 %>"><small><%= i===0?'Cover':'Photo '+(i+1) %></small></div><% }); %></div><% } %>
+      <div class="upload-zone"><i class="bi bi-images" aria-hidden="true"></i><strong>Choose up to 8 photos</strong><span>JPG, PNG or WebP · 5 MB each</span>
+      <input class="form-control" id="image" type="file" name="<%= editing ? 'listing[image]' : 'image' %>" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photoHint" <%= editing?'':'required' %>>
+      <div id="selectedPhotos" class="upload-thumbs" aria-live="polite"></div></div>
+      <p id="photoHint" class="form-text"><%= editing?'Leave empty to keep current photos. Selecting new photos replaces the gallery.':'Choose your strongest photo first; it will appear in search results.' %></p>
     </div>
     <div class="col-12 d-flex flex-wrap gap-2 mt-4">
       <button type="submit" class="btn btn-primary"><%= editing ? 'Save changes' : 'Publish listing' %></button>
@@ -38,3 +41,5 @@
     </div>
   </div>
 </form>
+
+<script src="/js/photo-upload.js" defer></script>

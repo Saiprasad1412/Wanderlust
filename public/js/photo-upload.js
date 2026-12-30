@@ -1,0 +1,5 @@
+(()=>{ const input=document.querySelector("#image[multiple]"),preview=document.querySelector("#selectedPhotos");if(!input||!preview)return;
+ let urls=[];input.addEventListener("change",()=>{urls.forEach(URL.revokeObjectURL);urls=[];preview.replaceChildren();const files=Array.from(input.files);
+ const invalid=files.length>8||files.some(f=>f.size>5*1024*1024||!["image/jpeg","image/png","image/webp"].includes(f.type));
+ input.setCustomValidity(invalid?"Choose up to 8 JPG, PNG or WebP photos of 5 MB or less.":"");if(invalid){preview.textContent="Please select valid photos.";return;}
+ files.forEach((file,i)=>{const cell=document.createElement("div"),img=document.createElement("img"),caption=document.createElement("small");const url=URL.createObjectURL(file);urls.push(url);img.src=url;img.alt="Selected property photo "+(i+1);caption.textContent=i===0?"Cover":"Photo "+(i+1);cell.append(img,caption);preview.append(cell)});});})();

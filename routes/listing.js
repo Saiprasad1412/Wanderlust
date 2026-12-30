@@ -5,13 +5,22 @@ const { isLogedIn, isOwner ,validateListing } = require("../middelware.js");
 const listingController = require("../controllers/listing.js");
 const multer  = require('multer');
 const {storage} = require("../cloudConfig.js");
-const upload = multer({storage});
+const path = require("node:path");
+const fs = require("node:fs");
+const {randomUUID} = require("node:crypto");
+const {MAX_PHOTOS} = require("../utils/listingPhotos");
+const local = process.env.LOCAL_PREVIEW === "1" && process.env.ATLAS_URL?.startsWith("mongodb://127.0.0.1:27219/");
+const allowed = {"image/jpeg":".jpg","image/png":".png","image/webp":".webp"};
+const localDir=path.join(__dirname,"..",".local","uploads");
+if(local)fs.mkdirSync(localDir,{recursive:true});
+const previewStorage=local?multer.diskStorage({destination:localDir,filename:(req,file,callback)=>callback(null,randomUUID()+allowed[file.mimetype])}):storage;
+const upload=multer({storage:previewStorage,limits:{files:MAX_PHOTOS,fileSize:5*1024*1024},fileFilter:(req,file,callback)=>callback(allowed[file.mimetype]?null:new Error("Only JPG, PNG and WebP photos are accepted."),Boolean(allowed[file.mimetype]))});
 
 router.route("/")
     .get(wrapAsync(listingController.listing))
     .post(
         isLogedIn,
-        upload.single("image"),
+        upload.array("image", MAX_PHOTOS),
         validateListing,
         wrapAsync(listingController.addListing));
 
@@ -26,7 +35,7 @@ router.route("/:id")
     .put(
         isLogedIn,
         wrapAsync(isOwner),
-        upload.single("listing[image]"),
+        upload.array("listing[image]", MAX_PHOTOS),
         validateListing,
         wrapAsync(listingController.update))
     .delete(isLogedIn, wrapAsync(isOwner), wrapAsync(listingController.delete));
