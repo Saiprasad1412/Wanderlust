@@ -1,0 +1,13 @@
+const test=require("node:test"),assert=require("node:assert/strict"),{publicError,unavailableStay,safeStayReturn}=require("../utils/publicErrors");
+test("malformed IDs, deleted stays and upload limits produce safe recoverable errors",async()=>{
+ const missing=publicError(unavailableStay("/listing?search=Hyderabad&view=map"));assert.equal(missing.status,404);assert.match(missing.title,/stay is no longer available/);assert.equal(missing.backUrl,"/listing?search=Hyderabad&view=map");assert.equal(safeStayReturn("//untrusted.example"),"/listing");
+ assert.equal(publicError({name:"CastError",kind:"ObjectId",message:"private database value"}).status,404);assert.equal(publicError({name:"MulterError",code:"LIMIT_FILE_SIZE"}).status,413);assert.equal(publicError({name:"MulterError",code:"LIMIT_UNEXPECTED_FILE"}).status,400);
+ const controller=require("../controllers/listing");await assert.rejects(controller.show({params:{id:"not-an-object-id"},query:{from:"/listing?search=Hyderabad"}},{}),err=>err.status===404&&err.backUrl==="/listing?search=Hyderabad");
+});
+test("unexpected server failures never expose database credentials or raw stack",()=>{
+ const err=new Error("mongodb+srv://username:password@private-host");const safe=publicError(err);assert.equal(safe.status,500);assert(!JSON.stringify(safe).includes("password"));assert.equal(publicError({name:"MongoServerSelectionError",message:err.message}).status,503);
+});
+test("missing service configuration starts a safe 503 status and health endpoint without crashing",()=>{
+ const {spawnSync}=require("node:child_process"),child=spawnSync(process.execPath,["-e",`const assert=require("node:assert/strict"),app=require("./app");const server=app.listen(0,"127.0.0.1",async()=>{try{const url="http://127.0.0.1:"+server.address().port;let r=await fetch(url+"/healthz");assert.equal(r.status,503);assert.equal((await r.json()).status,"unavailable");r=await fetch(url+"/listing",{headers:{Accept:"text/html"}});assert.equal(r.status,503);assert.match(await r.text(),/Temporarily unavailable/);r=await fetch(url+"/listing",{headers:{Accept:"application/json"}});assert.equal(r.status,503);assert.match((await r.json()).error,/temporarily unavailable/i)}catch(e){console.error(e);process.exitCode=1}finally{server.closeAllConnections();server.close()}})`],{env:{...process.env,NODE_ENV:"production",ATLAS_URL:"",SECRET:"",VERCEL_ENV:"",LOCAL_PREVIEW:"0"},encoding:"utf8",timeout:15000});
+ assert.equal(child.status,0,child.stderr||child.stdout);
+});

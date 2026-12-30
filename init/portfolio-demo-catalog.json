@@ -1,0 +1,4161 @@
+{
+  "version": 1,
+  "assets": {
+    "demo-photo-10.jpg": "ed7b2b8a577f5d14dcbfb87b4c3127e633c8791dc08f027b034e4ae5eb4154c2",
+    "demo-photo-101.jpg": "37b6c4f645cbce18f8cee57cf4609010c8df0f7dbb96c58c864b45511766bb1e",
+    "demo-photo-102.jpg": "226ceec0861192e8a6e91bbf975b29f59eb7ec0ddd43bf0f9bcd1aa780fe6b04",
+    "demo-photo-104.jpg": "2ed29a43ce9fe2b71e11be92a0bb19a446bd7f8203a6ca3c015b8a086b5e981a",
+    "demo-photo-105.jpg": "3b4e9bfbbad7b6f12d0e6db33406fffea87faa1ace99eee06ec5dfc08ea411a7",
+    "demo-photo-106.jpg": "6de1a298485956a28f6a11be451fee5aa2e60827b6a1616adfe207c9ff034694",
+    "demo-photo-108.jpg": "35c5102f0cb66dbbf052de2554bb40ad9f9c4808f5f9af25449bc5e29ce7a453",
+    "demo-photo-109.jpg": "01de956fbec708bc622b99a0b46fd78662a7809849201fe025d3aa1332953b2b",
+    "demo-photo-11.jpg": "288de999cced7f2ebb0fd6f15a33093242e62a5ab47179923d7ea730d7087703",
+    "demo-photo-110.jpg": "66517f611a5393a1caacaad1357efaf116bc9b7556cbe755e714c28b218f0a8d",
+    "demo-photo-113.jpg": "0f12e4564f5a94462c0847c8f7031f8666672b813e0785d4b7f04a1ea588b2e4",
+    "demo-photo-114.jpg": "bf18a3263563d256729f8cc20d78304a2f82368a4e37558b5bc29401f0c5492b",
+    "demo-photo-115.jpg": "34d772eab34ba177a9d9bf47b0b9ba205b3f5e6ac2097beac2193990fdd04b28",
+    "demo-photo-117.jpg": "6ef67aef2904f40bed0a0f575f37e6f54947ff246c4d339270a95ef11d8022c8",
+    "demo-photo-12.jpg": "1d0e0253b3a8867f61f51cc4b0d66bb48abc7f023e01998ed4033c5a231338aa",
+    "demo-photo-120.jpg": "9fcf014770044f6a9c344e7f80fdebb983d7369b1f642e17a8e660637a60d7d2",
+    "demo-photo-121.jpg": "eeff74f980fbb939f2b6c6377cc71cde090536680a447feea6097816be0048cc",
+    "demo-photo-122.jpg": "1dd8398e42c503e4018418f3e6e5b72a74c15ab67b26b67c684a14c654e7e026",
+    "demo-photo-123.jpg": "e5aae98316eb9ca0aab037b4e431a55afb50603897611000d5c7be41c268c860",
+    "demo-photo-125.jpg": "5bc458b1aa635511d947f513bb81a5e908a35f60a3de1114a9f5719640ce4a9c",
+    "demo-photo-126.jpg": "7f32dcff0f9af7879ac9df94fa8366cfc33fe30ccd2e39631402299ab413fcb1",
+    "demo-photo-127.jpg": "02b77e8ec0b9366a2b287f4bf13e30401e349b01db2c1eaf5143e69d00e47ce1",
+    "demo-photo-128.jpg": "59bae259ef6c5413074dc51c05218e8e39b15fa11d4a86b3c6534d2beca08b82",
+    "demo-photo-129.jpg": "dd0245f4ab9ea80890ecdb1cf9b37a46609068c2f59ec457c3544d34f3a27449",
+    "demo-photo-13.jpg": "b47a5f05d63939c58d52243b470cce635ec86ffb1ceda683b12dc9167cdcba34",
+    "demo-photo-131.jpg": "8ceeab7a92781f651f82273a44de3baea0262a2a2493243a92f63b4b3eb5bf19",
+    "demo-photo-134.jpg": "a74aa401fb9699421e471f20e6c94da10a9315605ef882de544686d07acb93ba",
+    "demo-photo-136.jpg": "75e8f58814581fc0a82d4c9a8d837c13466aebf72549328ef9268661ff635e24",
+    "demo-photo-137.jpg": "4f20f5444ae408865eced922146a7d45375777302914dd93a34d281453d46b1b",
+    "demo-photo-138.jpg": "55557d0d5bd407e8c312690e1e848ce28b6c682ecb2215e52fcdb908e26c1c31",
+    "demo-photo-139.jpg": "9f6733cc09a685955b5287c5da89cb499d5e85249e6a80e7ff8d6780771a3339",
+    "demo-photo-140.jpg": "4bf6ac8900ad7b9e4470d01ad0a6b2e9d3eecad264b37a48978f57a3dbfe7f9d",
+    "demo-photo-143.jpg": "9012d380e9053a6361fe1a0f4e416fdb63ceefee18e42cd85e6e6b837144bd22",
+    "demo-photo-146.jpg": "0e98658e31b3e7df2a42ebf06360524daf1a666e536c9fc43e945c4bd83978f2",
+    "demo-photo-147.jpg": "f1f85a4184f637168b6c3d666702bb964f7dbc61236c035222fb8b4335464a8a",
+    "demo-photo-148.jpg": "c143f2109c71ffa660ddfcf3e65e158789ece8dbf25dc7cc3a52af858d93e6de",
+    "demo-photo-151.jpg": "e3f633d438c8c474e49a33050e776321a0e608a3123a7986c23e51528c2d970b",
+    "demo-photo-152.jpg": "0bda538b5047fa2ff83c8331f87f9e9c5978b191dcd8fc81a64b878ae8d0d075",
+    "demo-photo-153.jpg": "c928f5b98e8290a5b3867ef2ca7b39e0c663886e047e2ebfac0b186358217079",
+    "demo-photo-16.jpg": "e605c2fc91ab433523c46ad8f0f68f22422d6d28042d6e95e4f7ae3084e821b5",
+    "demo-photo-17.jpg": "b8aa0bb33842e154113fbe8685fa7904a104cba373bd50c2cebdf35b851c5a23",
+    "demo-photo-18.jpg": "bc38e3a53ef208f850e87d111e6440c1f31c78f0227ee6ddb25489ef08ed44c3",
+    "demo-photo-20.jpg": "827b786eaf327b9a2ca9b686fadcd464de0734e00031a9edea316426bcfffbac",
+    "demo-photo-201.jpg": "762820231cab5d07f30fd9a45f32dbb19fea0fa7533ff04a3d0a7565fb191f97",
+    "demo-photo-202.jpg": "46489fa78ee7d15d0421c7782afc66306caba7668eee0e762241a858a335c0e9",
+    "demo-photo-205.jpg": "55799b02ebe324bf85a70ba2f693a5fb08bbd1939fec6d6af7ea7e134dd2f8a3",
+    "demo-photo-208.jpg": "2754a6373781f711b21d2bff7e0cf559a6de7015c20ec065fb6a15fb3f72cd03",
+    "demo-photo-209.jpg": "0ef7f9f39c3186724bfbb2ebc867ea135475fd110540109c34281122679ba706",
+    "demo-photo-21.jpg": "6e75337635a42d9b481974bef7d91ca80886004fd209f98bed020db6c862b00f",
+    "demo-photo-210.jpg": "dee8878946b5dc3859741e0a8af6557eace911a4c1ae2064f7d939614ed35f20",
+    "demo-photo-212.jpg": "eef1a1e33121c0de04f8b210cf9a1bf1caa47c8637033f0dae9c041eb67f3f99",
+    "demo-photo-213.jpg": "df3cdaf7504ff6ef87bbc90acb11c0621d061ad7d491eec9c8239a3d54f7bd94",
+    "demo-photo-216.jpg": "097d5992b08415bc27c6a3f9b0dddf6e533f7124def83ed8a69ee0282fe69f12",
+    "demo-photo-217.jpg": "453bfebca2c8883fcc908a10d1bdaa242b8bb765c0fd465db9cceb2c0811a664",
+    "demo-photo-219.jpg": "57c9b1eeaa53e37e138d912ef8ced2902f909daccb4c410107f01f5d82822617",
+    "demo-photo-22.jpg": "25a40ff4a3be0037be7a997652b215841a973cdfd5143426c0d393c210e33af6",
+    "demo-photo-221.jpg": "5983da94d99a9696ffca733e0c426542600f4c2c22ab41e57aaf0618869bf38c",
+    "demo-photo-23.jpg": "05275086aefcd843aeb00db835fa5bf6a714ac3723e7b6e18f8293a4b73606a4",
+    "demo-photo-24.jpg": "a1abaa386872f988778844f141f1e5ec8a4f4ec0de8075ef0c5ab711c2a6d5c1",
+    "demo-photo-25.jpg": "44896a7166e066483bd7ee38735f773965603de1bd5efe710a47f0296bc42ad9",
+    "demo-photo-27.jpg": "0ecbf27bcf2ca65de6b5e3602391111a1083624d6e451a8b0df179061af0b1a0",
+    "demo-photo-28.jpg": "d41a150ac707d9c45bd39ee745dc2aa82c8285b2a235d6f99f99c4b308e10a3d",
+    "demo-photo-29.jpg": "46f1f38f489bcf1e1d69ba05b799c3bd58e27dcbfdc2097cd236d8463fe1997a",
+    "demo-photo-3.jpg": "b3464fa4ff8bce5968768a2d8803ef2943344b7d2155feaa21749cb1da14986f",
+    "demo-photo-30.jpg": "2a18f9c08752df9a812dcd2b51cb612be4c8051f16919a0e0fe03ee234c9fc4b",
+    "demo-photo-32.jpg": "efcd910af773dfafcdc5c07c8b41fd9d7ccd4530e957297dd8d72c346a8e71d6",
+    "demo-photo-34.jpg": "7fbf4bbe94fdef11b62bda46761ad07cf3ce419acef5e72c2a1064e1efa7ce06",
+    "demo-photo-35.jpg": "ecb1492bc08a4d4405902fd625b0e3346b7a5a1904639ad212b48489c3ae31ad",
+    "demo-photo-36.jpg": "ad98293ea6ec55578c96abd266a774b98dd16d849abecbbceefccf1461d9f653",
+    "demo-photo-39.jpg": "bc286444f1226ce0e84672973e3521f063ebc9f72a5f6c0f1ebe085052dd3d77",
+    "demo-photo-4.jpg": "2325b0c22381d6e3ff00b62ef7e0ba18683a707420bd72c123f1090634cf4c15",
+    "demo-photo-40.jpg": "0396cf809fddf916f919af811edf5d6ffcfbc424067d05287b951ae535834fc8",
+    "demo-photo-41.jpg": "9b460e107d67ef014eb8a696b04f10dfa3e7e8918e003d63db7b3be7af9b634e",
+    "demo-photo-42.jpg": "1ec51aa434d37356b4a30162f2e2a890dd23348d1c60609d18c40a3446308799",
+    "demo-photo-43.jpg": "17547a92f3528c038f15b1d5bc521a082684d0391362381f0d8d609f2d0c7b72",
+    "demo-photo-44.jpg": "f1ced1ce7b56260f563fc9cdaf77c0345f13b24de2fc253a0071d3dea82f5abd",
+    "demo-photo-46.jpg": "9d7e01e363827877d8c036a3de728a45e33b0a5dbd9d0d396f516c8dded18ebf",
+    "demo-photo-48.jpg": "513892087078fde684ffa1efdf21b3c9dc88d8a8b79212587bb064f35bd90c20",
+    "demo-photo-49.jpg": "74c9b6c2c5433c85636cd1d1278c85bf40ddf788c8848cda827ca69ee4dde624",
+    "demo-photo-5.jpg": "d85aabd21926841ff90d1020165a81dd3da8aeafe5b12d4501c1afe01a623d95",
+    "demo-photo-50.jpg": "b05c468a1765576cebe91979ba8f23f2fc22b51f0656de3ee322e8bdd2728a35",
+    "demo-photo-6.jpg": "0f3812ba7fe15d3870ef9551fd2b93a1b8af100e9198db4d4d53158d85a2ca2e",
+    "demo-photo-7.jpg": "26f849bc6ba705a82e5c7a15b94354b056e19b2a8446aff757d641c7208ce169",
+    "demo-photo-8.jpg": "b80c3c6ce70f4d157f5d958b38965d1d082b0a0d3446a14e4040792419f248dc"
+  },
+  "records": [
+    {
+      "id": "6b352aa210ed6b5f619152a3",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152a3",
+      "title": "Sai Boutique Hotel",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Lucknow",
+      "country": "India",
+      "category": "city",
+      "price": 1700,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-123.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a3:0",
+          "rating": 5,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-12T00:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a3:1",
+          "rating": 4,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-12T03:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a3:2",
+          "rating": 5,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-12T06:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a3:3",
+          "rating": 3,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-12T09:00:00.000Z",
+          "authorSlot": 3
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152a4",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152a4",
+      "title": "Veranda Lodge",
+      "description": "A mountain escape concept with cosy rooms, valley views, Wi-Fi, warm bedding and outdoor seating. Ideal for quiet hill getaways. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Nainital",
+      "country": "India",
+      "category": "mountain",
+      "price": 2300,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "breakfast",
+        "room-view",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-44.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-20.jpg",
+        "demo-photo-22.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a4:0",
+          "rating": 3,
+          "comment": "A cosy room after a day of exploring the area.",
+          "created_at": "2026-11-13T00:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a4:1",
+          "rating": 4,
+          "comment": "The bedroom and bathroom were thoughtfully arranged.",
+          "created_at": "2026-11-13T03:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a4:2",
+          "rating": 5,
+          "comment": "A calm place to unwind in the hills.",
+          "created_at": "2026-11-13T06:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a4:3",
+          "rating": 4,
+          "comment": "Good balance of comfort and a quiet setting.",
+          "created_at": "2026-11-13T09:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a4:4",
+          "rating": 5,
+          "comment": "Peaceful setting and comfortable interiors.",
+          "created_at": "2026-11-13T12:00:00.000Z",
+          "authorSlot": 0
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152a5",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152a5",
+      "title": "Aaranya Courtyard",
+      "description": "A heritage-inspired lodging concept with welcoming rooms, traditional design details, breakfast options, Wi-Fi and a courtyard setting. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Bhubaneswar",
+      "country": "India",
+      "category": "heritage",
+      "price": 3700,
+      "amenities": [
+        "wifi",
+        "private-bathroom",
+        "breakfast",
+        "garden",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-139.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-42.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a5:0",
+          "rating": 4,
+          "comment": "The interiors had a warm, characterful feel.",
+          "created_at": "2026-11-14T00:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a5:1",
+          "rating": 5,
+          "comment": "A practical and comfortable accommodation option.",
+          "created_at": "2026-11-14T03:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a5:2",
+          "rating": 4,
+          "comment": "A cosy room with a welcoming atmosphere.",
+          "created_at": "2026-11-14T06:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a5:3",
+          "rating": 5,
+          "comment": "Charming decor and a comfortable room.",
+          "created_at": "2026-11-14T09:00:00.000Z",
+          "authorSlot": 0
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152a6",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152a6",
+      "title": "The Marigold Residence",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Pune",
+      "country": "India",
+      "category": "city",
+      "price": 3600,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-128.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a6:0",
+          "rating": 5,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-15T00:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a6:1",
+          "rating": 3,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-15T03:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a6:2",
+          "rating": 4,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-15T06:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a6:3",
+          "rating": 5,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-15T09:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a6:4",
+          "rating": 4,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-15T12:00:00.000Z",
+          "authorSlot": 2
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152a7",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152a7",
+      "title": "Lunara Beach House",
+      "description": "An illustrative shore-side retreat concept with comfortable rooms, a poolside lounge, air conditioning, Wi-Fi and breakfast options. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Daman",
+      "country": "India",
+      "category": "beach",
+      "price": 4900,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "breakfast",
+        "pool",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-115.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-34.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a7:0",
+          "rating": 5,
+          "comment": "The accommodation felt well suited to a relaxed holiday.",
+          "created_at": "2026-11-16T00:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a7:1",
+          "rating": 4,
+          "comment": "Relaxed atmosphere and a comfortable room.",
+          "created_at": "2026-11-16T03:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a7:2",
+          "rating": 5,
+          "comment": "A pleasant coastal getaway with thoughtfully arranged interiors.",
+          "created_at": "2026-11-16T06:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a7:3",
+          "rating": 4,
+          "comment": "Nice room layout, especially for a short break.",
+          "created_at": "2026-11-16T09:00:00.000Z",
+          "authorSlot": 2
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152a8",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152a8",
+      "title": "Cedarlight Trail Base",
+      "description": "An outdoor adventure stay concept with simple accommodation, open-air seating, camping or trekking inspiration and a relaxed nature setting. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Coorg",
+      "country": "India",
+      "category": "adventure",
+      "price": 1600,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "outdoor-seating",
+        "room-view"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-153.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-20.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a8:0",
+          "rating": 4,
+          "comment": "Comfortable base for exploring the surroundings.",
+          "created_at": "2026-11-17T00:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a8:1",
+          "rating": 5,
+          "comment": "A practical room after a busy day out.",
+          "created_at": "2026-11-17T03:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a8:2",
+          "rating": 3,
+          "comment": "A welcoming space with comfortable bedding.",
+          "created_at": "2026-11-17T06:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a8:3",
+          "rating": 4,
+          "comment": "A pleasant stay for a short getaway.",
+          "created_at": "2026-11-17T09:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a8:4",
+          "rating": 5,
+          "comment": "The accommodation was well suited to exploring nearby sights.",
+          "created_at": "2026-11-17T12:00:00.000Z",
+          "authorSlot": 4
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152a9",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152a9",
+      "title": "Coralbell Courtyard",
+      "description": "A heritage-inspired lodging concept with welcoming rooms, traditional design details, breakfast options, Wi-Fi and a courtyard setting. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Jaipur",
+      "country": "India",
+      "category": "heritage",
+      "price": 6200,
+      "amenities": [
+        "wifi",
+        "private-bathroom",
+        "breakfast",
+        "garden",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-134.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-42.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a9:0",
+          "rating": 4,
+          "comment": "A pleasant setting for exploring the local heritage.",
+          "created_at": "2026-11-18T00:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a9:1",
+          "rating": 5,
+          "comment": "The interiors had a warm, characterful feel.",
+          "created_at": "2026-11-18T03:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a9:2",
+          "rating": 4,
+          "comment": "A practical and comfortable accommodation option.",
+          "created_at": "2026-11-18T06:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152a9:3",
+          "rating": 5,
+          "comment": "A cosy room with a welcoming atmosphere.",
+          "created_at": "2026-11-18T09:00:00.000Z",
+          "authorSlot": 4
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152aa",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152aa",
+      "title": "Ivory Grove Cottage",
+      "description": "A mountain escape concept with cosy rooms, valley views, Wi-Fi, warm bedding and outdoor seating. Ideal for quiet hill getaways. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Lansdowne",
+      "country": "India",
+      "category": "mountain",
+      "price": 2300,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "breakfast",
+        "room-view",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-43.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-20.jpg",
+        "demo-photo-22.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152aa:0",
+          "rating": 5,
+          "comment": "The bedroom and bathroom were thoughtfully arranged.",
+          "created_at": "2026-11-19T00:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152aa:1",
+          "rating": 4,
+          "comment": "A calm place to unwind in the hills.",
+          "created_at": "2026-11-19T03:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152aa:2",
+          "rating": 5,
+          "comment": "Good balance of comfort and a quiet setting.",
+          "created_at": "2026-11-19T06:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152aa:3",
+          "rating": 3,
+          "comment": "Peaceful setting and comfortable interiors.",
+          "created_at": "2026-11-19T09:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152aa:4",
+          "rating": 4,
+          "comment": "A cosy room after a day of exploring the area.",
+          "created_at": "2026-11-19T12:00:00.000Z",
+          "authorSlot": 1
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152ab",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152ab",
+      "title": "The Fernwell Eco Retreat",
+      "description": "A forest getaway concept surrounded by greenery, featuring cosy cabins, walking trail inspiration, quiet outdoor spaces and a nature-first atmosphere. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Pench",
+      "country": "India",
+      "category": "forest",
+      "price": 2800,
+      "amenities": [
+        "parking",
+        "private-bathroom",
+        "outdoor-seating",
+        "garden",
+        "room-view"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-143.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-20.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ab:0",
+          "rating": 3,
+          "comment": "A pleasant base for exploring the surrounding area.",
+          "created_at": "2026-11-20T00:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ab:1",
+          "rating": 4,
+          "comment": "The room felt thoughtfully arranged for a getaway.",
+          "created_at": "2026-11-20T03:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ab:2",
+          "rating": 5,
+          "comment": "A peaceful setting surrounded by nature.",
+          "created_at": "2026-11-20T06:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ab:3",
+          "rating": 4,
+          "comment": "Comfortable interiors for a relaxed break.",
+          "created_at": "2026-11-20T09:00:00.000Z",
+          "authorSlot": 1
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152ac",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152ac",
+      "title": "Mira Vista Manor",
+      "description": "A heritage-inspired lodging concept with welcoming rooms, traditional design details, breakfast options, Wi-Fi and a courtyard setting. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Patan",
+      "country": "India",
+      "category": "heritage",
+      "price": 8100,
+      "amenities": [
+        "wifi",
+        "private-bathroom",
+        "breakfast",
+        "garden",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-137.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ac:0",
+          "rating": 4,
+          "comment": "A cosy room with a welcoming atmosphere.",
+          "created_at": "2026-11-21T00:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ac:1",
+          "rating": 5,
+          "comment": "Charming decor and a comfortable room.",
+          "created_at": "2026-11-21T03:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ac:2",
+          "rating": 4,
+          "comment": "A pleasant setting for exploring the local heritage.",
+          "created_at": "2026-11-21T06:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ac:3",
+          "rating": 5,
+          "comment": "The interiors had a warm, characterful feel.",
+          "created_at": "2026-11-21T09:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ac:4",
+          "rating": 3,
+          "comment": "A practical and comfortable accommodation option.",
+          "created_at": "2026-11-21T12:00:00.000Z",
+          "authorSlot": 3
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152ad",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152ad",
+      "title": "Olive Canopy Nature Stay",
+      "description": "A forest getaway concept surrounded by greenery, featuring cosy cabins, walking trail inspiration, quiet outdoor spaces and a nature-first atmosphere. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Bandipur",
+      "country": "India",
+      "category": "forest",
+      "price": 4100,
+      "amenities": [
+        "parking",
+        "private-bathroom",
+        "outdoor-seating",
+        "garden",
+        "room-view"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-16.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-20.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ad:0",
+          "rating": 5,
+          "comment": "A peaceful setting surrounded by nature.",
+          "created_at": "2026-11-22T00:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ad:1",
+          "rating": 3,
+          "comment": "Comfortable interiors for a relaxed break.",
+          "created_at": "2026-11-22T03:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ad:2",
+          "rating": 4,
+          "comment": "A welcoming room and a quiet atmosphere.",
+          "created_at": "2026-11-22T06:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ad:3",
+          "rating": 5,
+          "comment": "A pleasant base for exploring the surrounding area.",
+          "created_at": "2026-11-22T09:00:00.000Z",
+          "authorSlot": 3
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152ae",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152ae",
+      "title": "Sunspire Residence",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Bangalore",
+      "country": "India",
+      "category": "city",
+      "price": 3800,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-122.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-40.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ae:0",
+          "rating": 5,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-23T00:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ae:1",
+          "rating": 4,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-23T03:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ae:2",
+          "rating": 5,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-23T06:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ae:3",
+          "rating": 4,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-23T09:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ae:4",
+          "rating": 5,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-23T12:00:00.000Z",
+          "authorSlot": 0
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152af",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152af",
+      "title": "Oakmere Resort",
+      "description": "An illustrative shore-side retreat concept with comfortable rooms, a poolside lounge, air conditioning, Wi-Fi and breakfast options. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Mandarmani",
+      "country": "India",
+      "category": "beach",
+      "price": 4800,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "breakfast",
+        "pool",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-3.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-6.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152af:0",
+          "rating": 4,
+          "comment": "Nice room layout, especially for a short break.",
+          "created_at": "2026-11-24T00:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152af:1",
+          "rating": 5,
+          "comment": "A comfortable stay with room to unwind.",
+          "created_at": "2026-11-24T03:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152af:2",
+          "rating": 3,
+          "comment": "The accommodation felt well suited to a relaxed holiday.",
+          "created_at": "2026-11-24T06:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152af:3",
+          "rating": 4,
+          "comment": "Relaxed atmosphere and a comfortable room.",
+          "created_at": "2026-11-24T09:00:00.000Z",
+          "authorSlot": 0
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152b0",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152b0",
+      "title": "Velora Seaside Retreat",
+      "description": "An illustrative shore-side retreat concept with comfortable rooms, a poolside lounge, air conditioning, Wi-Fi and breakfast options. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Varkala",
+      "country": "India",
+      "category": "beach",
+      "price": 5500,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "breakfast",
+        "pool",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-5.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-13.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b0:0",
+          "rating": 4,
+          "comment": "A comfortable stay with room to unwind.",
+          "created_at": "2026-11-25T00:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b0:1",
+          "rating": 5,
+          "comment": "The accommodation felt well suited to a relaxed holiday.",
+          "created_at": "2026-11-25T03:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b0:2",
+          "rating": 4,
+          "comment": "Relaxed atmosphere and a comfortable room.",
+          "created_at": "2026-11-25T06:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b0:3",
+          "rating": 5,
+          "comment": "A pleasant coastal getaway with thoughtfully arranged interiors.",
+          "created_at": "2026-11-25T09:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b0:4",
+          "rating": 4,
+          "comment": "Nice room layout, especially for a short break.",
+          "created_at": "2026-11-25T12:00:00.000Z",
+          "authorSlot": 2
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152b1",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152b1",
+      "title": "Lotus Haven Camp",
+      "description": "An outdoor adventure stay concept with simple accommodation, open-air seating, camping or trekking inspiration and a relaxed nature setting. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Sikkim",
+      "country": "India",
+      "category": "adventure",
+      "price": 1900,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "outdoor-seating",
+        "room-view"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-151.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-20.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b1:0",
+          "rating": 5,
+          "comment": "The accommodation was well suited to exploring nearby sights.",
+          "created_at": "2026-11-26T00:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b1:1",
+          "rating": 4,
+          "comment": "Comfortable base for exploring the surroundings.",
+          "created_at": "2026-11-26T03:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b1:2",
+          "rating": 5,
+          "comment": "A practical room after a busy day out.",
+          "created_at": "2026-11-26T06:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b1:3",
+          "rating": 3,
+          "comment": "A welcoming space with comfortable bedding.",
+          "created_at": "2026-11-26T09:00:00.000Z",
+          "authorSlot": 2
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152b2",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152b2",
+      "title": "Wild Ember Residence",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Mumbai",
+      "country": "India",
+      "category": "city",
+      "price": 6400,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-127.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b2:0",
+          "rating": 3,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-27T00:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b2:1",
+          "rating": 4,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-27T03:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b2:2",
+          "rating": 5,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-27T06:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b2:3",
+          "rating": 4,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-27T09:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b2:4",
+          "rating": 5,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-27T12:00:00.000Z",
+          "authorSlot": 4
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152b3",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152b3",
+      "title": "Nirvana Terrace Beach House",
+      "description": "An illustrative shore-side retreat concept with comfortable rooms, a poolside lounge, air conditioning, Wi-Fi and breakfast options. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Gokarna",
+      "country": "India",
+      "category": "beach",
+      "price": 7400,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "breakfast",
+        "pool",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-4.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-8.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b3:0",
+          "rating": 4,
+          "comment": "A pleasant coastal getaway with thoughtfully arranged interiors.",
+          "created_at": "2026-11-28T00:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b3:1",
+          "rating": 5,
+          "comment": "Nice room layout, especially for a short break.",
+          "created_at": "2026-11-28T03:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b3:2",
+          "rating": 4,
+          "comment": "A comfortable stay with room to unwind.",
+          "created_at": "2026-11-28T06:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b3:3",
+          "rating": 5,
+          "comment": "The accommodation felt well suited to a relaxed holiday.",
+          "created_at": "2026-11-28T09:00:00.000Z",
+          "authorSlot": 4
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152b4",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152b4",
+      "title": "Silverleaf Trail Base",
+      "description": "An outdoor adventure stay concept with simple accommodation, open-air seating, camping or trekking inspiration and a relaxed nature setting. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Rishikesh",
+      "country": "India",
+      "category": "adventure",
+      "price": 1100,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "outdoor-seating",
+        "room-view"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-148.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-20.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b4:0",
+          "rating": 5,
+          "comment": "A welcoming space with comfortable bedding.",
+          "created_at": "2026-11-29T00:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b4:1",
+          "rating": 3,
+          "comment": "A pleasant stay for a short getaway.",
+          "created_at": "2026-11-29T03:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b4:2",
+          "rating": 4,
+          "comment": "The accommodation was well suited to exploring nearby sights.",
+          "created_at": "2026-11-29T06:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b4:3",
+          "rating": 5,
+          "comment": "Comfortable base for exploring the surroundings.",
+          "created_at": "2026-11-29T09:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b4:4",
+          "rating": 4,
+          "comment": "A practical room after a busy day out.",
+          "created_at": "2026-11-29T12:00:00.000Z",
+          "authorSlot": 1
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152b5",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152b5",
+      "title": "Saffron House Courtyard",
+      "description": "A heritage-inspired lodging concept with welcoming rooms, traditional design details, breakfast options, Wi-Fi and a courtyard setting. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Jaipur",
+      "country": "India",
+      "category": "heritage",
+      "price": 8100,
+      "amenities": [
+        "wifi",
+        "private-bathroom",
+        "breakfast",
+        "garden",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-138.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-42.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b5:0",
+          "rating": 5,
+          "comment": "A practical and comfortable accommodation option.",
+          "created_at": "2026-11-12T00:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b5:1",
+          "rating": 4,
+          "comment": "A cosy room with a welcoming atmosphere.",
+          "created_at": "2026-11-12T03:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b5:2",
+          "rating": 5,
+          "comment": "Charming decor and a comfortable room.",
+          "created_at": "2026-11-12T06:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b5:3",
+          "rating": 4,
+          "comment": "A pleasant setting for exploring the local heritage.",
+          "created_at": "2026-11-12T09:00:00.000Z",
+          "authorSlot": 1
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152b6",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152b6",
+      "title": "Bluebell Inn",
+      "description": "A mountain escape concept with cosy rooms, valley views, Wi-Fi, warm bedding and outdoor seating. Ideal for quiet hill getaways. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Mussoorie",
+      "country": "India",
+      "category": "mountain",
+      "price": 2100,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "breakfast",
+        "room-view",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-105.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-20.jpg",
+        "demo-photo-22.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b6:0",
+          "rating": 4,
+          "comment": "Good balance of comfort and a quiet setting.",
+          "created_at": "2026-11-13T00:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b6:1",
+          "rating": 5,
+          "comment": "Peaceful setting and comfortable interiors.",
+          "created_at": "2026-11-13T03:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b6:2",
+          "rating": 3,
+          "comment": "A cosy room after a day of exploring the area.",
+          "created_at": "2026-11-13T06:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b6:3",
+          "rating": 4,
+          "comment": "The bedroom and bathroom were thoughtfully arranged.",
+          "created_at": "2026-11-13T09:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b6:4",
+          "rating": 5,
+          "comment": "A calm place to unwind in the hills.",
+          "created_at": "2026-11-13T12:00:00.000Z",
+          "authorSlot": 3
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152b7",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152b7",
+      "title": "Auric Boutique Hotel",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Chennai",
+      "country": "India",
+      "category": "city",
+      "price": 4600,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-49.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-40.jpg",
+        "demo-photo-22.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b7:0",
+          "rating": 4,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-14T00:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b7:1",
+          "rating": 5,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-14T03:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b7:2",
+          "rating": 4,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-14T06:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b7:3",
+          "rating": 5,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-14T09:00:00.000Z",
+          "authorSlot": 3
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152b8",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152b8",
+      "title": "Palmspire Lodge",
+      "description": "A forest getaway concept surrounded by greenery, featuring cosy cabins, walking trail inspiration, quiet outdoor spaces and a nature-first atmosphere. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Wayanad",
+      "country": "India",
+      "category": "forest",
+      "price": 3500,
+      "amenities": [
+        "parking",
+        "private-bathroom",
+        "outdoor-seating",
+        "garden",
+        "room-view"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-12.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-147.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b8:0",
+          "rating": 5,
+          "comment": "Comfortable interiors for a relaxed break.",
+          "created_at": "2026-11-15T00:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b8:1",
+          "rating": 4,
+          "comment": "A welcoming room and a quiet atmosphere.",
+          "created_at": "2026-11-15T03:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b8:2",
+          "rating": 5,
+          "comment": "A pleasant base for exploring the surrounding area.",
+          "created_at": "2026-11-15T06:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b8:3",
+          "rating": 3,
+          "comment": "The room felt thoughtfully arranged for a getaway.",
+          "created_at": "2026-11-15T09:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b8:4",
+          "rating": 4,
+          "comment": "A peaceful setting surrounded by nature.",
+          "created_at": "2026-11-15T12:00:00.000Z",
+          "authorSlot": 0
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152b9",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152b9",
+      "title": "Willowmere Cottage",
+      "description": "A mountain escape concept with cosy rooms, valley views, Wi-Fi, warm bedding and outdoor seating. Ideal for quiet hill getaways. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Leh",
+      "country": "India",
+      "category": "mountain",
+      "price": 4000,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "breakfast",
+        "room-view",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-108.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-7.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b9:0",
+          "rating": 3,
+          "comment": "The bedroom and bathroom were thoughtfully arranged.",
+          "created_at": "2026-11-16T00:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b9:1",
+          "rating": 4,
+          "comment": "A calm place to unwind in the hills.",
+          "created_at": "2026-11-16T03:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b9:2",
+          "rating": 5,
+          "comment": "Good balance of comfort and a quiet setting.",
+          "created_at": "2026-11-16T06:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152b9:3",
+          "rating": 4,
+          "comment": "Peaceful setting and comfortable interiors.",
+          "created_at": "2026-11-16T09:00:00.000Z",
+          "authorSlot": 0
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152ba",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152ba",
+      "title": "Sylvan Nest Homestay",
+      "description": "A mountain escape concept with cosy rooms, valley views, Wi-Fi, warm bedding and outdoor seating. Ideal for quiet hill getaways. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Munnar",
+      "country": "India",
+      "category": "mountain",
+      "price": 4700,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "breakfast",
+        "room-view",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-104.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-17.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ba:0",
+          "rating": 4,
+          "comment": "A calm place to unwind in the hills.",
+          "created_at": "2026-11-17T00:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ba:1",
+          "rating": 5,
+          "comment": "Good balance of comfort and a quiet setting.",
+          "created_at": "2026-11-17T03:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ba:2",
+          "rating": 4,
+          "comment": "Peaceful setting and comfortable interiors.",
+          "created_at": "2026-11-17T06:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ba:3",
+          "rating": 5,
+          "comment": "A cosy room after a day of exploring the area.",
+          "created_at": "2026-11-17T09:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ba:4",
+          "rating": 3,
+          "comment": "The bedroom and bathroom were thoughtfully arranged.",
+          "created_at": "2026-11-17T12:00:00.000Z",
+          "authorSlot": 2
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152bb",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152bb",
+      "title": "The Amara Resort",
+      "description": "An illustrative shore-side retreat concept with comfortable rooms, a poolside lounge, air conditioning, Wi-Fi and breakfast options. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Puri",
+      "country": "India",
+      "category": "beach",
+      "price": 7300,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "breakfast",
+        "pool",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-117.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-18.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bb:0",
+          "rating": 5,
+          "comment": "The accommodation felt well suited to a relaxed holiday.",
+          "created_at": "2026-11-18T00:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bb:1",
+          "rating": 3,
+          "comment": "Relaxed atmosphere and a comfortable room.",
+          "created_at": "2026-11-18T03:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bb:2",
+          "rating": 4,
+          "comment": "A pleasant coastal getaway with thoughtfully arranged interiors.",
+          "created_at": "2026-11-18T06:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bb:3",
+          "rating": 5,
+          "comment": "Nice room layout, especially for a short break.",
+          "created_at": "2026-11-18T09:00:00.000Z",
+          "authorSlot": 2
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152bc",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152bc",
+      "title": "Rivermist Retreat",
+      "description": "A mountain escape concept with cosy rooms, valley views, Wi-Fi, warm bedding and outdoor seating. Ideal for quiet hill getaways. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Shimla",
+      "country": "India",
+      "category": "mountain",
+      "price": 2000,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "breakfast",
+        "room-view",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-102.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-20.jpg",
+        "demo-photo-22.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bc:0",
+          "rating": 5,
+          "comment": "Peaceful setting and comfortable interiors.",
+          "created_at": "2026-11-19T00:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bc:1",
+          "rating": 4,
+          "comment": "A cosy room after a day of exploring the area.",
+          "created_at": "2026-11-19T03:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bc:2",
+          "rating": 5,
+          "comment": "The bedroom and bathroom were thoughtfully arranged.",
+          "created_at": "2026-11-19T06:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bc:3",
+          "rating": 4,
+          "comment": "A calm place to unwind in the hills.",
+          "created_at": "2026-11-19T09:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bc:4",
+          "rating": 5,
+          "comment": "Good balance of comfort and a quiet setting.",
+          "created_at": "2026-11-19T12:00:00.000Z",
+          "authorSlot": 4
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152bd",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152bd",
+      "title": "Golden Aster Courtyard",
+      "description": "A heritage-inspired lodging concept with welcoming rooms, traditional design details, breakfast options, Wi-Fi and a courtyard setting. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Agra",
+      "country": "India",
+      "category": "heritage",
+      "price": 7400,
+      "amenities": [
+        "wifi",
+        "private-bathroom",
+        "breakfast",
+        "garden",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-136.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-42.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bd:0",
+          "rating": 4,
+          "comment": "A pleasant setting for exploring the local heritage.",
+          "created_at": "2026-11-20T00:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bd:1",
+          "rating": 5,
+          "comment": "The interiors had a warm, characterful feel.",
+          "created_at": "2026-11-20T03:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bd:2",
+          "rating": 3,
+          "comment": "A practical and comfortable accommodation option.",
+          "created_at": "2026-11-20T06:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bd:3",
+          "rating": 4,
+          "comment": "A cosy room with a welcoming atmosphere.",
+          "created_at": "2026-11-20T09:00:00.000Z",
+          "authorSlot": 4
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152be",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152be",
+      "title": "Orchid Vale Resort",
+      "description": "A forest getaway concept surrounded by greenery, featuring cosy cabins, walking trail inspiration, quiet outdoor spaces and a nature-first atmosphere. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Jim Corbett",
+      "country": "India",
+      "category": "forest",
+      "price": 3500,
+      "amenities": [
+        "parking",
+        "private-bathroom",
+        "outdoor-seating",
+        "garden",
+        "room-view"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-146.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-147.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152be:0",
+          "rating": 4,
+          "comment": "A welcoming room and a quiet atmosphere.",
+          "created_at": "2026-11-21T00:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152be:1",
+          "rating": 5,
+          "comment": "A pleasant base for exploring the surrounding area.",
+          "created_at": "2026-11-21T03:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152be:2",
+          "rating": 4,
+          "comment": "The room felt thoughtfully arranged for a getaway.",
+          "created_at": "2026-11-21T06:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152be:3",
+          "rating": 5,
+          "comment": "A peaceful setting surrounded by nature.",
+          "created_at": "2026-11-21T09:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152be:4",
+          "rating": 4,
+          "comment": "Comfortable interiors for a relaxed break.",
+          "created_at": "2026-11-21T12:00:00.000Z",
+          "authorSlot": 1
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152bf",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152bf",
+      "title": "Solstice Beach House",
+      "description": "An illustrative shore-side retreat concept with comfortable rooms, a poolside lounge, air conditioning, Wi-Fi and breakfast options. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Diu",
+      "country": "India",
+      "category": "beach",
+      "price": 4600,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "breakfast",
+        "pool",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-24.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-35.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bf:0",
+          "rating": 5,
+          "comment": "A comfortable stay with room to unwind.",
+          "created_at": "2026-11-22T00:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bf:1",
+          "rating": 4,
+          "comment": "The accommodation felt well suited to a relaxed holiday.",
+          "created_at": "2026-11-22T03:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bf:2",
+          "rating": 5,
+          "comment": "Relaxed atmosphere and a comfortable room.",
+          "created_at": "2026-11-22T06:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152bf:3",
+          "rating": 3,
+          "comment": "A pleasant coastal getaway with thoughtfully arranged interiors.",
+          "created_at": "2026-11-22T09:00:00.000Z",
+          "authorSlot": 1
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152c0",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152c0",
+      "title": "The Banyan Loft Suites",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Ahmedabad",
+      "country": "India",
+      "category": "city",
+      "price": 5500,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-125.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-39.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-22.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c0:0",
+          "rating": 3,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-23T00:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c0:1",
+          "rating": 4,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-23T03:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c0:2",
+          "rating": 5,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-23T06:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c0:3",
+          "rating": 4,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-23T09:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c0:4",
+          "rating": 5,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-23T12:00:00.000Z",
+          "authorSlot": 3
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152c1",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152c1",
+      "title": "Moonridge Camp",
+      "description": "An outdoor adventure stay concept with simple accommodation, open-air seating, camping or trekking inspiration and a relaxed nature setting. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Tirthan Valley",
+      "country": "India",
+      "category": "adventure",
+      "price": 1300,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "outdoor-seating",
+        "room-view"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-11.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-17.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c1:0",
+          "rating": 4,
+          "comment": "Comfortable base for exploring the surroundings.",
+          "created_at": "2026-11-24T00:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c1:1",
+          "rating": 5,
+          "comment": "A practical room after a busy day out.",
+          "created_at": "2026-11-24T03:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c1:2",
+          "rating": 4,
+          "comment": "A welcoming space with comfortable bedding.",
+          "created_at": "2026-11-24T06:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c1:3",
+          "rating": 5,
+          "comment": "A pleasant stay for a short getaway.",
+          "created_at": "2026-11-24T09:00:00.000Z",
+          "authorSlot": 3
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152c2",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152c2",
+      "title": "Roselle Lodge",
+      "description": "A mountain escape concept with cosy rooms, valley views, Wi-Fi, warm bedding and outdoor seating. Ideal for quiet hill getaways. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Nainital",
+      "country": "India",
+      "category": "mountain",
+      "price": 1900,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "breakfast",
+        "room-view",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-101.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-20.jpg",
+        "demo-photo-22.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c2:0",
+          "rating": 5,
+          "comment": "A cosy room after a day of exploring the area.",
+          "created_at": "2026-11-25T00:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c2:1",
+          "rating": 3,
+          "comment": "The bedroom and bathroom were thoughtfully arranged.",
+          "created_at": "2026-11-25T03:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c2:2",
+          "rating": 4,
+          "comment": "A calm place to unwind in the hills.",
+          "created_at": "2026-11-25T06:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c2:3",
+          "rating": 5,
+          "comment": "Good balance of comfort and a quiet setting.",
+          "created_at": "2026-11-25T09:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c2:4",
+          "rating": 4,
+          "comment": "Peaceful setting and comfortable interiors.",
+          "created_at": "2026-11-25T12:00:00.000Z",
+          "authorSlot": 0
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152c3",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152c3",
+      "title": "Cloverfield Villas",
+      "description": "An illustrative shore-side retreat concept with comfortable rooms, a poolside lounge, air conditioning, Wi-Fi and breakfast options. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Mandarmani",
+      "country": "India",
+      "category": "beach",
+      "price": 7200,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "breakfast",
+        "pool",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-21.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-34.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c3:0",
+          "rating": 5,
+          "comment": "Nice room layout, especially for a short break.",
+          "created_at": "2026-11-26T00:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c3:1",
+          "rating": 4,
+          "comment": "A comfortable stay with room to unwind.",
+          "created_at": "2026-11-26T03:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c3:2",
+          "rating": 5,
+          "comment": "The accommodation felt well suited to a relaxed holiday.",
+          "created_at": "2026-11-26T06:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c3:3",
+          "rating": 4,
+          "comment": "Relaxed atmosphere and a comfortable room.",
+          "created_at": "2026-11-26T09:00:00.000Z",
+          "authorSlot": 0
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152c4",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152c4",
+      "title": "Serene Bloom Manor",
+      "description": "A heritage-inspired lodging concept with welcoming rooms, traditional design details, breakfast options, Wi-Fi and a courtyard setting. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Hampi",
+      "country": "India",
+      "category": "heritage",
+      "price": 6000,
+      "amenities": [
+        "wifi",
+        "private-bathroom",
+        "breakfast",
+        "garden",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-41.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c4:0",
+          "rating": 4,
+          "comment": "A practical and comfortable accommodation option.",
+          "created_at": "2026-11-27T00:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c4:1",
+          "rating": 5,
+          "comment": "A cosy room with a welcoming atmosphere.",
+          "created_at": "2026-11-27T03:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c4:2",
+          "rating": 3,
+          "comment": "Charming decor and a comfortable room.",
+          "created_at": "2026-11-27T06:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c4:3",
+          "rating": 4,
+          "comment": "A pleasant setting for exploring the local heritage.",
+          "created_at": "2026-11-27T09:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c4:4",
+          "rating": 5,
+          "comment": "The interiors had a warm, characterful feel.",
+          "created_at": "2026-11-27T12:00:00.000Z",
+          "authorSlot": 2
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152c5",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152c5",
+      "title": "Sandalwood Hotel",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Bhopal",
+      "country": "India",
+      "category": "city",
+      "price": 3800,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-46.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-39.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c5:0",
+          "rating": 4,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-28T00:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c5:1",
+          "rating": 5,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-28T03:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c5:2",
+          "rating": 4,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-28T06:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c5:3",
+          "rating": 5,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-28T09:00:00.000Z",
+          "authorSlot": 2
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152c6",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152c6",
+      "title": "Pebblebrook Residence",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Kochi",
+      "country": "India",
+      "category": "city",
+      "price": 4400,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-126.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-40.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c6:0",
+          "rating": 5,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-29T00:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c6:1",
+          "rating": 4,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-29T03:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c6:2",
+          "rating": 5,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-29T06:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c6:3",
+          "rating": 3,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-29T09:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c6:4",
+          "rating": 4,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-29T12:00:00.000Z",
+          "authorSlot": 4
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152c7",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152c7",
+      "title": "Amberstone Suites",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Goa",
+      "country": "India",
+      "category": "city",
+      "price": 4500,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-120.jpg",
+        "demo-photo-121.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c7:0",
+          "rating": 3,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-12T00:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c7:1",
+          "rating": 4,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-12T03:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c7:2",
+          "rating": 5,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-12T06:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c7:3",
+          "rating": 4,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-12T09:00:00.000Z",
+          "authorSlot": 4
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152c8",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152c8",
+      "title": "Evermist Suites",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Pune",
+      "country": "India",
+      "category": "city",
+      "price": 5700,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-131.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-39.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-22.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c8:0",
+          "rating": 4,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-13T00:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c8:1",
+          "rating": 5,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-13T03:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c8:2",
+          "rating": 4,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-13T06:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c8:3",
+          "rating": 5,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-13T09:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c8:4",
+          "rating": 3,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-13T12:00:00.000Z",
+          "authorSlot": 1
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152c9",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152c9",
+      "title": "Vanya Courtyard",
+      "description": "A heritage-inspired lodging concept with welcoming rooms, traditional design details, breakfast options, Wi-Fi and a courtyard setting. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Jodhpur",
+      "country": "India",
+      "category": "heritage",
+      "price": 3400,
+      "amenities": [
+        "wifi",
+        "private-bathroom",
+        "breakfast",
+        "garden",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-50.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-42.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c9:0",
+          "rating": 5,
+          "comment": "A practical and comfortable accommodation option.",
+          "created_at": "2026-11-14T00:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c9:1",
+          "rating": 3,
+          "comment": "A cosy room with a welcoming atmosphere.",
+          "created_at": "2026-11-14T03:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c9:2",
+          "rating": 4,
+          "comment": "Charming decor and a comfortable room.",
+          "created_at": "2026-11-14T06:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152c9:3",
+          "rating": 5,
+          "comment": "A pleasant setting for exploring the local heritage.",
+          "created_at": "2026-11-14T09:00:00.000Z",
+          "authorSlot": 1
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152ca",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152ca",
+      "title": "The Juniper Cabins",
+      "description": "An outdoor adventure stay concept with simple accommodation, open-air seating, camping or trekking inspiration and a relaxed nature setting. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Coorg",
+      "country": "India",
+      "category": "adventure",
+      "price": 1600,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "outdoor-seating",
+        "room-view"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-152.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-17.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ca:0",
+          "rating": 5,
+          "comment": "The accommodation was well suited to exploring nearby sights.",
+          "created_at": "2026-11-15T00:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ca:1",
+          "rating": 4,
+          "comment": "Comfortable base for exploring the surroundings.",
+          "created_at": "2026-11-15T03:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ca:2",
+          "rating": 5,
+          "comment": "A practical room after a busy day out.",
+          "created_at": "2026-11-15T06:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ca:3",
+          "rating": 4,
+          "comment": "A welcoming space with comfortable bedding.",
+          "created_at": "2026-11-15T09:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ca:4",
+          "rating": 5,
+          "comment": "A pleasant stay for a short getaway.",
+          "created_at": "2026-11-15T12:00:00.000Z",
+          "authorSlot": 3
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152cb",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152cb",
+      "title": "Meadowglow Beach House",
+      "description": "An illustrative shore-side retreat concept with comfortable rooms, a poolside lounge, air conditioning, Wi-Fi and breakfast options. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Alibaug",
+      "country": "India",
+      "category": "beach",
+      "price": 7100,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "breakfast",
+        "pool",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-110.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-6.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cb:0",
+          "rating": 4,
+          "comment": "Relaxed atmosphere and a comfortable room.",
+          "created_at": "2026-11-16T00:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cb:1",
+          "rating": 5,
+          "comment": "A pleasant coastal getaway with thoughtfully arranged interiors.",
+          "created_at": "2026-11-16T03:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cb:2",
+          "rating": 3,
+          "comment": "Nice room layout, especially for a short break.",
+          "created_at": "2026-11-16T06:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cb:3",
+          "rating": 4,
+          "comment": "A comfortable stay with room to unwind.",
+          "created_at": "2026-11-16T09:00:00.000Z",
+          "authorSlot": 3
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152cc",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152cc",
+      "title": "Copperleaf Lodge",
+      "description": "A mountain escape concept with cosy rooms, valley views, Wi-Fi, warm bedding and outdoor seating. Ideal for quiet hill getaways. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Ooty",
+      "country": "India",
+      "category": "mountain",
+      "price": 4400,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "breakfast",
+        "room-view",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-48.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-17.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cc:0",
+          "rating": 4,
+          "comment": "A cosy room after a day of exploring the area.",
+          "created_at": "2026-11-17T00:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cc:1",
+          "rating": 5,
+          "comment": "The bedroom and bathroom were thoughtfully arranged.",
+          "created_at": "2026-11-17T03:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cc:2",
+          "rating": 4,
+          "comment": "A calm place to unwind in the hills.",
+          "created_at": "2026-11-17T06:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cc:3",
+          "rating": 5,
+          "comment": "Good balance of comfort and a quiet setting.",
+          "created_at": "2026-11-17T09:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cc:4",
+          "rating": 4,
+          "comment": "Peaceful setting and comfortable interiors.",
+          "created_at": "2026-11-17T12:00:00.000Z",
+          "authorSlot": 0
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152cd",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152cd",
+      "title": "Wildsway Resort",
+      "description": "An illustrative shore-side retreat concept with comfortable rooms, a poolside lounge, air conditioning, Wi-Fi and breakfast options. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Daman",
+      "country": "India",
+      "category": "beach",
+      "price": 3200,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "breakfast",
+        "pool",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-114.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-35.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cd:0",
+          "rating": 5,
+          "comment": "Nice room layout, especially for a short break.",
+          "created_at": "2026-11-18T00:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cd:1",
+          "rating": 4,
+          "comment": "A comfortable stay with room to unwind.",
+          "created_at": "2026-11-18T03:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cd:2",
+          "rating": 5,
+          "comment": "The accommodation felt well suited to a relaxed holiday.",
+          "created_at": "2026-11-18T06:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cd:3",
+          "rating": 3,
+          "comment": "Relaxed atmosphere and a comfortable room.",
+          "created_at": "2026-11-18T09:00:00.000Z",
+          "authorSlot": 0
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152ce",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152ce",
+      "title": "Aster Vale Homestay",
+      "description": "A mountain escape concept with cosy rooms, valley views, Wi-Fi, warm bedding and outdoor seating. Ideal for quiet hill getaways. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Srinagar",
+      "country": "India",
+      "category": "mountain",
+      "price": 1800,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "breakfast",
+        "room-view",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-106.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-10.jpg",
+        "demo-photo-22.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ce:0",
+          "rating": 3,
+          "comment": "A calm place to unwind in the hills.",
+          "created_at": "2026-11-19T00:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ce:1",
+          "rating": 4,
+          "comment": "Good balance of comfort and a quiet setting.",
+          "created_at": "2026-11-19T03:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ce:2",
+          "rating": 5,
+          "comment": "Peaceful setting and comfortable interiors.",
+          "created_at": "2026-11-19T06:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ce:3",
+          "rating": 4,
+          "comment": "A cosy room after a day of exploring the area.",
+          "created_at": "2026-11-19T09:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152ce:4",
+          "rating": 5,
+          "comment": "The bedroom and bathroom were thoughtfully arranged.",
+          "created_at": "2026-11-19T12:00:00.000Z",
+          "authorSlot": 2
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152cf",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152cf",
+      "title": "Cypress Court Boutique Hotel",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Noida",
+      "country": "India",
+      "category": "city",
+      "price": 5200,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-129.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-40.jpg",
+        "demo-photo-22.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cf:0",
+          "rating": 4,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-20T00:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cf:1",
+          "rating": 5,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-20T03:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cf:2",
+          "rating": 4,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-20T06:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152cf:3",
+          "rating": 5,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-20T09:00:00.000Z",
+          "authorSlot": 2
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152d0",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152d0",
+      "title": "Breezehaven Manor",
+      "description": "A heritage-inspired lodging concept with welcoming rooms, traditional design details, breakfast options, Wi-Fi and a courtyard setting. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Gwalior",
+      "country": "India",
+      "category": "heritage",
+      "price": 7900,
+      "amenities": [
+        "wifi",
+        "private-bathroom",
+        "breakfast",
+        "garden",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-140.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152d0:0",
+          "rating": 5,
+          "comment": "Charming decor and a comfortable room.",
+          "created_at": "2026-11-21T00:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152d0:1",
+          "rating": 3,
+          "comment": "A pleasant setting for exploring the local heritage.",
+          "created_at": "2026-11-21T03:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152d0:2",
+          "rating": 4,
+          "comment": "The interiors had a warm, characterful feel.",
+          "created_at": "2026-11-21T06:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152d0:3",
+          "rating": 5,
+          "comment": "A practical and comfortable accommodation option.",
+          "created_at": "2026-11-21T09:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152d0:4",
+          "rating": 4,
+          "comment": "A cosy room with a welcoming atmosphere.",
+          "created_at": "2026-11-21T12:00:00.000Z",
+          "authorSlot": 4
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152d1",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152d1",
+      "title": "Moss & Maple Beach House",
+      "description": "An illustrative shore-side retreat concept with comfortable rooms, a poolside lounge, air conditioning, Wi-Fi and breakfast options. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Rameswaram",
+      "country": "India",
+      "category": "beach",
+      "price": 5700,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "breakfast",
+        "pool",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-27.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-34.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152d1:0",
+          "rating": 5,
+          "comment": "A pleasant coastal getaway with thoughtfully arranged interiors.",
+          "created_at": "2026-11-22T00:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152d1:1",
+          "rating": 4,
+          "comment": "Nice room layout, especially for a short break.",
+          "created_at": "2026-11-22T03:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152d1:2",
+          "rating": 5,
+          "comment": "A comfortable stay with room to unwind.",
+          "created_at": "2026-11-22T06:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152d1:3",
+          "rating": 4,
+          "comment": "The accommodation felt well suited to a relaxed holiday.",
+          "created_at": "2026-11-22T09:00:00.000Z",
+          "authorSlot": 4
+        }
+      ]
+    },
+    {
+      "id": "6b352aa210ed6b5f619152d2",
+      "demoKey": "wanderlust-portfolio-v2:6b352aa210ed6b5f619152d2",
+      "title": "The Sunrise Cottage",
+      "description": "A mountain escape concept with cosy rooms, valley views, Wi-Fi, warm bedding and outdoor seating. Ideal for quiet hill getaways. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Mussoorie",
+      "country": "India",
+      "category": "mountain",
+      "price": 4300,
+      "amenities": [
+        "wifi",
+        "parking",
+        "private-bathroom",
+        "breakfast",
+        "room-view",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-109.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-17.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152d2:0",
+          "rating": 4,
+          "comment": "The bedroom and bathroom were thoughtfully arranged.",
+          "created_at": "2026-11-23T00:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152d2:1",
+          "rating": 5,
+          "comment": "A calm place to unwind in the hills.",
+          "created_at": "2026-11-23T03:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152d2:2",
+          "rating": 3,
+          "comment": "Good balance of comfort and a quiet setting.",
+          "created_at": "2026-11-23T06:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152d2:3",
+          "rating": 4,
+          "comment": "Peaceful setting and comfortable interiors.",
+          "created_at": "2026-11-23T09:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352aa210ed6b5f619152d2:4",
+          "rating": 5,
+          "comment": "A cosy room after a day of exploring the area.",
+          "created_at": "2026-11-23T12:00:00.000Z",
+          "authorSlot": 1
+        }
+      ]
+    },
+    {
+      "id": "6b352f75329251461d635ec0",
+      "demoKey": "wanderlust-portfolio-v2:6b352f75329251461d635ec0",
+      "title": "Indigo Canopy Resort",
+      "description": "An illustrative shore-side retreat concept with comfortable rooms, a poolside lounge, air conditioning, Wi-Fi and breakfast options. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Goa",
+      "country": "India",
+      "category": "beach",
+      "price": 7000,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "breakfast",
+        "pool",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-113.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-13.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b352f75329251461d635ec0:0",
+          "rating": 4,
+          "comment": "A comfortable stay with room to unwind.",
+          "created_at": "2026-11-24T00:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352f75329251461d635ec0:1",
+          "rating": 5,
+          "comment": "The accommodation felt well suited to a relaxed holiday.",
+          "created_at": "2026-11-24T03:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352f75329251461d635ec0:2",
+          "rating": 4,
+          "comment": "Relaxed atmosphere and a comfortable room.",
+          "created_at": "2026-11-24T06:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b352f75329251461d635ec0:3",
+          "rating": 5,
+          "comment": "A pleasant coastal getaway with thoughtfully arranged interiors.",
+          "created_at": "2026-11-24T09:00:00.000Z",
+          "authorSlot": 1
+        }
+      ]
+    },
+    {
+      "id": "6b3543be34afa3149163aa5d",
+      "demoKey": "wanderlust-portfolio-v2:6b3543be34afa3149163aa5d",
+      "title": "Quiet Willow Suites",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Hyderabad",
+      "country": "India",
+      "category": "city",
+      "price": 2600,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-201.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-39.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-22.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa5d:0",
+          "rating": 5,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-25T00:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa5d:1",
+          "rating": 4,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-25T03:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa5d:2",
+          "rating": 5,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-25T06:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa5d:3",
+          "rating": 3,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-25T09:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa5d:4",
+          "rating": 4,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-25T12:00:00.000Z",
+          "authorSlot": 3
+        }
+      ]
+    },
+    {
+      "id": "6b3543be34afa3149163aa5f",
+      "demoKey": "wanderlust-portfolio-v2:6b3543be34afa3149163aa5f",
+      "title": "Dewstone Hotel",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Hyderabad",
+      "country": "India",
+      "category": "city",
+      "price": 4200,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-202.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-39.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa5f:0",
+          "rating": 3,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-26T00:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa5f:1",
+          "rating": 4,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-26T03:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa5f:2",
+          "rating": 5,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-26T06:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa5f:3",
+          "rating": 4,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-26T09:00:00.000Z",
+          "authorSlot": 3
+        }
+      ]
+    },
+    {
+      "id": "6b3543be34afa3149163aa62",
+      "demoKey": "wanderlust-portfolio-v2:6b3543be34afa3149163aa62",
+      "title": "Lilyvale Residence",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Hyderabad",
+      "country": "India",
+      "category": "city",
+      "price": 6500,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-205.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa62:0",
+          "rating": 4,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-27T00:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa62:1",
+          "rating": 5,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-27T03:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa62:2",
+          "rating": 4,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-27T06:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa62:3",
+          "rating": 5,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-27T09:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa62:4",
+          "rating": 3,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-27T12:00:00.000Z",
+          "authorSlot": 0
+        }
+      ]
+    },
+    {
+      "id": "6b3543be34afa3149163aa65",
+      "demoKey": "wanderlust-portfolio-v2:6b3543be34afa3149163aa65",
+      "title": "Terra Bloom Boutique Hotel",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Vijayawada",
+      "country": "India",
+      "category": "city",
+      "price": 2100,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-208.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-39.jpg",
+        "demo-photo-22.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa65:0",
+          "rating": 5,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-28T00:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa65:1",
+          "rating": 3,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-28T03:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa65:2",
+          "rating": 4,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-28T06:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa65:3",
+          "rating": 5,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-28T09:00:00.000Z",
+          "authorSlot": 0
+        }
+      ]
+    },
+    {
+      "id": "6b3543be34afa3149163aa68",
+      "demoKey": "wanderlust-portfolio-v2:6b3543be34afa3149163aa68",
+      "title": "Nectarwood Suites",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Vijayawada",
+      "country": "India",
+      "category": "city",
+      "price": 3200,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-209.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-39.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-22.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa68:0",
+          "rating": 5,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-29T00:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa68:1",
+          "rating": 4,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-29T03:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa68:2",
+          "rating": 5,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-29T06:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa68:3",
+          "rating": 4,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-29T09:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa68:4",
+          "rating": 5,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-29T12:00:00.000Z",
+          "authorSlot": 2
+        }
+      ]
+    },
+    {
+      "id": "6b3543be34afa3149163aa6a",
+      "demoKey": "wanderlust-portfolio-v2:6b3543be34afa3149163aa6a",
+      "title": "The Zephyr Hotel",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Vijayawada",
+      "country": "India",
+      "category": "city",
+      "price": 4600,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-210.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-39.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa6a:0",
+          "rating": 4,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-12T00:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa6a:1",
+          "rating": 5,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-12T03:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa6a:2",
+          "rating": 3,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-12T06:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa6a:3",
+          "rating": 4,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-12T09:00:00.000Z",
+          "authorSlot": 2
+        }
+      ]
+    },
+    {
+      "id": "6b3543be34afa3149163aa6c",
+      "demoKey": "wanderlust-portfolio-v2:6b3543be34afa3149163aa6c",
+      "title": "Casa Aria Residence",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Visakhapatnam",
+      "country": "India",
+      "category": "city",
+      "price": 2600,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-212.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-39.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa6c:0",
+          "rating": 4,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-13T00:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa6c:1",
+          "rating": 5,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-13T03:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa6c:2",
+          "rating": 4,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-13T06:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa6c:3",
+          "rating": 5,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-13T09:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa6c:4",
+          "rating": 4,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-13T12:00:00.000Z",
+          "authorSlot": 4
+        }
+      ]
+    },
+    {
+      "id": "6b3543be34afa3149163aa6e",
+      "demoKey": "wanderlust-portfolio-v2:6b3543be34afa3149163aa6e",
+      "title": "Magnolia Bend Boutique Hotel",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Visakhapatnam",
+      "country": "India",
+      "category": "city",
+      "price": 3900,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-213.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-40.jpg",
+        "demo-photo-22.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa6e:0",
+          "rating": 5,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-14T00:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa6e:1",
+          "rating": 4,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-14T03:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa6e:2",
+          "rating": 5,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-14T06:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa6e:3",
+          "rating": 3,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-14T09:00:00.000Z",
+          "authorSlot": 4
+        }
+      ]
+    },
+    {
+      "id": "6b3543be34afa3149163aa70",
+      "demoKey": "wanderlust-portfolio-v2:6b3543be34afa3149163aa70",
+      "title": "Serein Bay Resort",
+      "description": "An illustrative shore-side retreat concept with comfortable rooms, a poolside lounge, air conditioning, Wi-Fi and breakfast options. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Visakhapatnam",
+      "country": "India",
+      "category": "beach",
+      "price": 5600,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "breakfast",
+        "pool",
+        "balcony",
+        "outdoor-seating"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-216.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-36.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa70:0",
+          "rating": 3,
+          "comment": "Nice room layout, especially for a short break.",
+          "created_at": "2026-11-15T00:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa70:1",
+          "rating": 4,
+          "comment": "A comfortable stay with room to unwind.",
+          "created_at": "2026-11-15T03:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa70:2",
+          "rating": 5,
+          "comment": "The accommodation felt well suited to a relaxed holiday.",
+          "created_at": "2026-11-15T06:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa70:3",
+          "rating": 4,
+          "comment": "Relaxed atmosphere and a comfortable room.",
+          "created_at": "2026-11-15T09:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa70:4",
+          "rating": 5,
+          "comment": "A pleasant coastal getaway with thoughtfully arranged interiors.",
+          "created_at": "2026-11-15T12:00:00.000Z",
+          "authorSlot": 1
+        }
+      ]
+    },
+    {
+      "id": "6b3543be34afa3149163aa72",
+      "demoKey": "wanderlust-portfolio-v2:6b3543be34afa3149163aa72",
+      "title": "Pine & Pearl Hotel",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Mahabubnagar",
+      "country": "India",
+      "category": "city",
+      "price": 1500,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-217.jpg",
+        "demo-photo-23.jpg",
+        "demo-photo-30.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-39.jpg",
+        "demo-photo-25.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa72:0",
+          "rating": 4,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-16T00:00:00.000Z",
+          "authorSlot": 3
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa72:1",
+          "rating": 5,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-16T03:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa72:2",
+          "rating": 4,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-16T06:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa72:3",
+          "rating": 5,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-16T09:00:00.000Z",
+          "authorSlot": 1
+        }
+      ]
+    },
+    {
+      "id": "6b3543be34afa3149163aa74",
+      "demoKey": "wanderlust-portfolio-v2:6b3543be34afa3149163aa74",
+      "title": "The Camellia Residence",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Mahabubnagar",
+      "country": "India",
+      "category": "city",
+      "price": 2200,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-219.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-32.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-40.jpg",
+        "demo-photo-28.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa74:0",
+          "rating": 5,
+          "comment": "Pleasant surroundings and an easy base for sightseeing.",
+          "created_at": "2026-11-17T00:00:00.000Z",
+          "authorSlot": 4
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa74:1",
+          "rating": 3,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-17T03:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa74:2",
+          "rating": 4,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-17T06:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa74:3",
+          "rating": 5,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-17T09:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa74:4",
+          "rating": 4,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-17T12:00:00.000Z",
+          "authorSlot": 3
+        }
+      ]
+    },
+    {
+      "id": "6b3543be34afa3149163aa76",
+      "demoKey": "wanderlust-portfolio-v2:6b3543be34afa3149163aa76",
+      "title": "Crestview Boutique Hotel",
+      "description": "An illustrative city accommodation concept with comfortable beds, air conditioning, Wi-Fi, a work desk and easy access to urban attractions. Illustrative demo listing; photos and prices are examples, not actual property offers.",
+      "location": "Mahabubnagar",
+      "country": "India",
+      "category": "city",
+      "price": 3000,
+      "amenities": [
+        "wifi",
+        "parking",
+        "air-conditioning",
+        "private-bathroom",
+        "workspace",
+        "breakfast"
+      ],
+      "houseRules": [
+        "no-smoking",
+        "no-parties",
+        "quiet-hours",
+        "check-in-after-2pm",
+        "check-out-before-11am"
+      ],
+      "photos": [
+        "demo-photo-221.jpg",
+        "demo-photo-22.jpg",
+        "demo-photo-29.jpg",
+        "demo-photo-25.jpg",
+        "demo-photo-28.jpg",
+        "demo-photo-23.jpg"
+      ],
+      "reviews": [
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa76:0",
+          "rating": 5,
+          "comment": "Comfortable room and convenient access to the city.",
+          "created_at": "2026-11-18T00:00:00.000Z",
+          "authorSlot": 0
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa76:1",
+          "rating": 4,
+          "comment": "A quiet room with a practical layout and comfortable bed.",
+          "created_at": "2026-11-18T03:00:00.000Z",
+          "authorSlot": 1
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa76:2",
+          "rating": 5,
+          "comment": "The room and bathroom felt spacious for a short stay.",
+          "created_at": "2026-11-18T06:00:00.000Z",
+          "authorSlot": 2
+        },
+        {
+          "sampleKey": "portfolio-sample-v1:6b3543be34afa3149163aa76:3",
+          "rating": 4,
+          "comment": "A convenient option for a weekend visit.",
+          "created_at": "2026-11-18T09:00:00.000Z",
+          "authorSlot": 3
+        }
+      ]
+    }
+  ]
+}

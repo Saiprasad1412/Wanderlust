@@ -97,6 +97,12 @@ test("HTTP checkout, ownership, signed recovery, duplicate callbacks and cancell
   await fetch(url+b.id,{method:"DELETE",redirect:"manual"});
   assert.equal((await hook()).status,204);
   assert.equal((await Booking.findById(b.id)).status,"cancelled");
+  // Even a configured live gateway must never take money for an unverified stay.
+  process.env.RAZORPAY_LIVE="true";process.env.RAZORPAY_KEY_ID="rzp_live_example";
+  const before=await Booking.countDocuments();
+  assert.equal((await post("checkout",input)).status,409);
+  assert.equal(await Booking.countDocuments(),before);
+  process.env.RAZORPAY_LIVE="false";process.env.RAZORPAY_KEY_ID="rzp_test_example";
 });
 
 test("one room allows four adults or up to three adults and two children",()=>{

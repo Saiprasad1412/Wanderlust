@@ -1,23 +1,24 @@
-const Booking = require("../models/booking");
+const Booking = require("../models/booking"); const {unavailableStay}=require("../utils/publicErrors"); const ExpressError=require("../utils/ExpressError");
 const Listing = require("../models/listing");
 const nodemailer = require("nodemailer"); const {prefillRoomGuests}=require("../utils/guestCapacity");
 
-module.exports.checkout = async (req, res) => {
+module.exports.checkout = async (req, res, next) => {
   try {
     const listing = await Listing.findById(req.params.listingId || req.params.id);
     if (!listing) {
-      return res.status(404).send("Listing not found");
+      throw unavailableStay();
     }
-    res.render("bookings/checkout", { listing, error: null, testMode: process.env.RAZORPAY_LIVE !== "true", paymentConfigured: Boolean(gateway()), prefill: {startDate: typeof req.query.startDate === "string" && /^\d{4}-\d\d-\d\d$/.test(req.query.startDate) ? req.query.startDate : "", endDate: typeof req.query.endDate === "string" && /^\d{4}-\d\d-\d\d$/.test(req.query.endDate) ? req.query.endDate : "", ...prefillRoomGuests(req.query.adults,req.query.children,req.query.rooms)} });
+    res.render("bookings/checkout", { listing, error: null, testMode: process.env.RAZORPAY_LIVE !== "true", paymentConfigured: Boolean(gateway())&&liveBookingAllowed(listing),liveBookingBlocked:!liveBookingAllowed(listing), prefill: {startDate: typeof req.query.startDate === "string" && /^\d{4}-\d\d-\d\d$/.test(req.query.startDate) ? req.query.startDate : "", endDate: typeof req.query.endDate === "string" && /^\d{4}-\d\d-\d\d$/.test(req.query.endDate) ? req.query.endDate : "", ...prefillRoomGuests(req.query.adults,req.query.children,req.query.rooms)} });
   } catch (err) {
-    console.error(err);
-    res.status(500).send("Server error");
+    return next(err);
+
   }
 };
 
 const Razorpay = require("razorpay");
 const { validSignature, quote, matches } = require("../utils/payments");
 
+function liveBookingAllowed(listing){return process.env.RAZORPAY_LIVE!=="true"||(!listing.isDemo&&listing.liveBookable===true)}
 function gateway() {
   const key_id = process.env.RAZORPAY_KEY_ID;
   const key_secret = process.env.RAZORPAY_KEY_SECRET;
@@ -37,7 +38,7 @@ module.exports.createBooking = async (req, res) => {
     return res.status(400).json({ error: "Invalid listing." });
   try {
     const listing = await Listing.findById(body.listingId);
-    if (!listing) return res.status(404).json({ error: "Listing no longer available." });
+    if (!listing) return res.status(404).json({ error: "Listing no longer available." }); if(!liveBookingAllowed(listing))return res.status(409).json({error:"This stay is not verified for live booking. No payment was taken."});
     let details;
     try { details = quote(body, listing.price); }
     catch(error) { return res.status(400).json({ error: error.message || "Check dates and guest counts." }); }
@@ -118,7 +119,7 @@ module.exports.webhook = async (req, res) => {
 
 module.exports.confirmbooking = async (req, res) => {
   const booking = await Booking.findOne({ _id: req.params.bookingId, user: req.user._id, status: "confirmed" });
-  if (!booking) return res.sendStatus(404);
+  if (!booking){if(req.get("accept")?.includes("text/html"))throw new ExpressError(404,"This booking is not available in your account.");return res.sendStatus(404);}
   res.render("bookings/confirmation", { booking });
 };
 

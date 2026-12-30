@@ -4,7 +4,7 @@ module.exports.signupPage = async (req, res) => {
     res.render("./user/signup.ejs");
 }
 
-module.exports.signup = async(req,res)=>{
+module.exports.signup = async(req,res,next)=>{
     try{
         let {email,username,password} = req.body;
         let newUser = new User({email, username});
@@ -17,7 +17,7 @@ module.exports.signup = async(req,res)=>{
             return res.redirect("/listing");
         });
     }catch(e){
-        req.flash("error",e.message);
+        req.flash("error",e?.code===11000||e?.name==="UserExistsError"?"Email or username is already in use.":"Could not create your account. Check the required details or try again.");
         res.redirect("/signup");
     }
 };
@@ -40,7 +40,7 @@ module.exports.login = async (req, res) => {
     res.redirect(redirectUrl);
 };
 
-module.exports.logout = (req,res)=>{
+module.exports.logout = (req,res,next)=>{
     req.logOut((err)=>{
         if(err){
             return next(err);

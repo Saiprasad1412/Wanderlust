@@ -21,13 +21,13 @@ router.get("/about", wrapAsync(userController.about));
 router.post("/profile/update", wrapAsync(userController.profileEdit));
 
 // Store the intended URL before redirecting to Google
- router.get('/auth/google', 
+ const googleAvailable=(req,res,next)=>req.app.locals.googleEnabled?next():next(new (require('../utils/ExpressError'))(503,'Google sign-in is not configured.')); router.get('/auth/google', googleAvailable,
   passport.authenticate('google', { scope: ['profile', 'email'] }));
 
 // Google OAuth callback route
-router.get('/auth/google/callback',
+router.get('/auth/google/callback', googleAvailable,
   passport.authenticate('google', { failureRedirect: '/login' }),
-   wrapAsync(userController.googleAuth)); 
-  
+   wrapAsync(userController.googleAuth));
+
 module.exports = router;
 

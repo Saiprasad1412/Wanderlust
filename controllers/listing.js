@@ -1,7 +1,7 @@
 const Listing = require("../models/listing.js");
 const Review = require("../models/review.js");
 const Booking = require("../models/booking.js");
-const ExpressError = require("../utils/ExpressError.js");
+const ExpressError = require("../utils/ExpressError.js"); const {safeStayReturn,unavailableStay}=require("../utils/publicErrors");
 
 const addRatings = require("../utils/addRatings.js"); const reviewPages=require("../utils/reviewPages");
 
@@ -38,14 +38,10 @@ module.exports.addListing = async (req, res) => {
 
 module.exports.show = async (req, res) => {
   const { id } = req.params;
-  const listing = await Listing.findById(id)
-    .select("-reviews")
-    .populate("owner");
-  if (!listing) {
-    req.flash("error", "Listing you requested for doesn't exist!");
-    return res.redirect("/listing");
-  }
-  const backUrl=typeof req.query.from==="string"&&(/^\/listing(?:\?|$)/.test(req.query.from))&&!/[\\]/.test(req.query.from)?req.query.from:"/listing";const area=areaCoordinates(listing);let nearby=[];
+  if(!/^[a-f0-9]{24}$/i.test(id))throw unavailableStay(req.query?.from);
+  const listing = await Listing.findById(id).select("-reviews").populate("owner");
+  if(!listing)throw unavailableStay(req.query?.from);
+  const backUrl=safeStayReturn(req.query?.from); const area=areaCoordinates(listing);let nearby=[];
   if(area){const candidates=await Listing.find({_id:{$ne:listing._id},country:listing.country}).select("_id title price location country image").limit(250).lean();
     const distance=(a,b)=>{const r=Math.PI/180,lat=(b[0]-a[0])*r,lon=(b[1]-a[1])*r,h=Math.sin(lat/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(lon/2)**2;return 6371*2*Math.asin(Math.sqrt(Math.min(1,h)))};
     nearby=candidates.map(s=>({id:String(s._id),title:s.title,price:s.price,city:s.location,image:s.image?.url||"",coordinates:areaCoordinates(s)})).filter(s=>s.coordinates).map(s=>({...s,distance:distance(area,s.coordinates)})).filter(s=>s.distance<=160).sort((a,b)=>a.distance-b.distance).slice(0,12);

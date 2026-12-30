@@ -10,7 +10,7 @@ const addRatings = require("./utils/addRatings.js");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const wrapAsync = require("./utils/wrapAsync.js");
-const ExpressError = require("./utils/ExpressError.js");
+const ExpressError = require("./utils/ExpressError.js"); const {publicError}=require("./utils/publicErrors"); app.locals.googleEnabled=false;
 const session = require("express-session");
 const MongoStore = require('connect-mongo');
 const flash = require("connect-flash");
@@ -55,25 +55,31 @@ if (isPreview && (!dbUrl || dbUrl === process.env.ATLAS_URL || !process.env.PREV
 }
 
 const sessionSecret = isPreview ? process.env.PREVIEW_SESSION_SECRET : process.env.SECRET;
+function renderServiceUnavailable(req,res){res.locals.currentPath=req.path;res.locals.currUser=null;res.locals.success=[];res.locals.error=[];if(req.get("accept")?.includes("application/json")||req.is("application/json"))return res.status(503).json({error:"Service temporarily unavailable. Please retry."});res.status(503).render("error.ejs",{err:publicError(new ExpressError(503,"Unavailable"))});}
+if(!dbUrl||!/^mongodb(?:\+srv)?:\/\//.test(dbUrl)||!sessionSecret){
+ app.get("/healthz",(req,res)=>res.status(503).json({status:"unavailable"})); app.use(renderServiceUnavailable);
+ if(require.main===module&&!process.env.VERCEL)app.listen(process.env.PORT||8080,()=>console.log("WanderLust configuration unavailable"));
+ module.exports=app;return;
+}
 main().then(() => {
     console.log("Connected to database");
 }).catch((err) => {
-    console.log(err);
+    console.error("Database connection unavailable",err?.name||"Error");
 });
 
 async function main() {
-    await mongoose.connect(dbUrl);
+    await mongoose.connect(dbUrl,{serverSelectionTimeoutMS:10000});
 }
 
 const store = MongoStore.create({
-    mongoUrl: dbUrl,
+    mongoUrl: dbUrl, mongoOptions:{serverSelectionTimeoutMS:10000},
     crypto: {
         secret: sessionSecret,
     },
     touchAfter: 24 * 3600,
 });
 store.on("error", (err) => {
-    console.log("error in mongo store", err)
+    console.error("Session store unavailable",err?.name||"Error")
 });
 
 const sessionOptions = {
@@ -88,7 +94,7 @@ const sessionOptions = {
     },
 };
 
-app.use(session(sessionOptions));
+app.get("/healthz",(req,res)=>res.status(mongoose.connection.readyState===1?200:503).json({status:mongoose.connection.readyState===1?"ready":"unavailable"}));app.use((req,res,next)=>mongoose.connection.readyState===1?next():renderServiceUnavailable(req,res)); app.use(session(sessionOptions));
 app.use(flash())
 
 app.use(passport.initialize());
@@ -98,7 +104,7 @@ passport.use(new localStrategy(
   User.authenticate()
 ));
 
-passport.use(new GoogleStrategy({
+app.locals.googleEnabled=Boolean(process.env.CLIENT_ID&&process.env.CLIENT_SECRET&&process.env.GOOGLE_CALLBACK_URL&&process.env.CLIENT_ID!=="preview-only"&&process.env.CLIENT_SECRET!=="preview-only");if(app.locals.googleEnabled)passport.use(new GoogleStrategy({
     clientID: process.env.CLIENT_ID,
     clientSecret: process.env.CLIENT_SECRET,
     callbackURL: process.env.GOOGLE_CALLBACK_URL,
@@ -171,7 +177,11 @@ app.get("/", wrapAsync(async (req, res) => {
 app.all("*", (req, res, next) => next(new ExpressError(404, "Page not found")));
 app.use((err, req, res, next) => {
     if (res.headersSent) return next(err);
-    res.status(err.status || err.statusCode || 500).render("error.ejs", { err });
+    const info=publicError(err);
+    if(info.status>=500)console.error("Request failed",info.status,err?.name||"Error",err?.code||"");
+    if(req.get("accept")?.includes("application/json")||req.is("application/json")||req.path==="/listing/suggestions")return res.status(info.status).json({error:info.message});
+    res.locals.currentPath=req.path;res.locals.currUser=req.user||null;res.locals.success=res.locals.success||[];res.locals.error=res.locals.error||[];
+    res.status(info.status).render("error.ejs",{err:info},(renderError,html)=>{if(renderError){console.error("Recovery page failed",renderError.name);return res.type("text").send(info.message)}res.send(html)});
 });
 
 if (require.main === module && !process.env.VERCEL) {

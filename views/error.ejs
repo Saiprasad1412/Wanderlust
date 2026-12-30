@@ -1,9 +1,3 @@
-<% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('Something went wrong') + ' | '); %>
-<div class="container page-section form-page">
-  <div class="empty-state">
-    <i class="bi bi-signpost-split" aria-hidden="true"></i>
-    <h1 class="fs-2"><%= err.status === 404 ? 'Page not found' : err.status === 503 ? 'Preview setup required' : 'Something went wrong' %></h1>
-    <p><%= err.status && (err.status < 500 || err.status === 503) ? err.message : 'Please try again in a moment.' %></p>
-    <% if (err.status !== 503) { %><a href="/listing" class="btn btn-primary">Explore stays</a><% } %>
-  </div>
-</div>
+<% layout('/layouts/boilerplate.ejs'); block('pageTitle','Let’s get you back on track | '); %>
+<% const status=Number(err?.status)||500;const title=err?.title||(status===404?"This page is no longer available.":status===503?"Temporarily unavailable.":"Something went wrong.");const message=err?.title?err.message:(status>=500?"Please try again in a moment.":"Please return to your search.");const back=typeof err?.backUrl==="string"&&/^\/listing(?:\?|$)/.test(err.backUrl)?err.backUrl:"/listing"; %>
+<section class="container page-section error-page"><div class="error-recovery-card"><div class="error-recovery-icon"><i class="bi bi-<%= status===404?'geo-alt':status===503?'cloud-slash':status===403?'shield-lock':'exclamation-circle' %>" aria-hidden="true"></i></div><span class="travel-kicker"><%= status===404?'BACK ON TRACK':status>=500?'A MOMENTARY INTERRUPTION':'LET’S TRY AGAIN' %></span><h1><%= title %></h1><p><%= message %></p><div class="error-recovery-actions"><% if(status===401){ %><a href="/login" class="btn btn-primary">Sign in <i class="bi bi-arrow-right"></i></a><% }else{ %><a href="<%= back %>" class="btn btn-primary">Explore stays <i class="bi bi-arrow-right"></i></a><% } %><% if(status>=500){ %><a href="" class="btn btn-outline-primary">Try again <i class="bi bi-arrow-clockwise"></i></a><% }else{ %><a href="/" class="btn btn-outline-primary">Back home</a><% } %></div><small>Need help? <a href="/contact">Get in touch</a></small></div></section>

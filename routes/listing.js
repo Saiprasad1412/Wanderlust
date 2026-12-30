@@ -14,7 +14,7 @@ const allowed = {"image/jpeg":".jpg","image/png":".png","image/webp":".webp"};
 const localDir=path.join(__dirname,"..",".local","uploads");
 if(local)fs.mkdirSync(localDir,{recursive:true});
 const previewStorage=local?multer.diskStorage({destination:localDir,filename:(req,file,callback)=>callback(null,randomUUID()+allowed[file.mimetype])}):storage;
-const upload=multer({storage:previewStorage,limits:{files:MAX_PHOTOS,fileSize:5*1024*1024},fileFilter:(req,file,callback)=>callback(allowed[file.mimetype]?null:new Error("Only JPG, PNG and WebP photos are accepted."),Boolean(allowed[file.mimetype]))});
+const upload=multer({storage:previewStorage,limits:{files:MAX_PHOTOS,fileSize:5*1024*1024},fileFilter:(req,file,callback)=>callback(allowed[file.mimetype]?null:new (require("../utils/ExpressError"))(400,"Only JPG, PNG and WebP photos are accepted."),Boolean(allowed[file.mimetype]))});
 
 router.route("/")
     .get(wrapAsync(listingController.listing))
