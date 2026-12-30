@@ -26,9 +26,9 @@ module.exports.getReviews = async (req,res)=>{
 };
 module.exports.deleteReview = async (req, res) => {
  const {id,reviewId}=req.params;
- const removed=await Review.findOneAndDelete({_id:reviewId,listingId:id,author:req.user._id});
+ const removed=await Review.findOneAndDelete({_id:reviewId,listingId:id,author:req.user._id,isSample:{$ne:true}});
  if(!removed)throw new ExpressError(404,"Review not found");
  await Listing.findByIdAndUpdate(id,{$pull:{reviews:reviewId}});
  req.flash("success","Review deleted successfully!");
- res.redirect("/listing/"+id);
+ res.redirect(req.body?.returnTo==="myreviews"?"/listing/myreviews":"/listing/"+id);
 };

@@ -85,7 +85,7 @@ module.exports.update = async (req, res) => {
 
 module.exports.delete = async (req, res) => {
   const { id } = req.params;
-  await Listing.findByIdAndDelete(id);
+  const removed=await Listing.findOneAndDelete({_id:id,owner:req.user._id});if(!removed)throw new ExpressError(404,"Listing not found");
   req.flash("success", "Listing Deleted Sucessfully!");
   res.redirect("/listing");
 }
