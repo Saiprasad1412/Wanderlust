@@ -1,27 +1,6 @@
-<% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('About') + ' | '); %>
-<section class="container page-section">
-  <div class="row align-items-center g-4">
-    <header class="col-md-6 page-heading mb-md-0">
-      <h1>About WanderLust</h1>
-      <p>Find a place that fits the way you travel, from a quiet retreat to a city break. Hosts can share their own places with travelers looking for somewhere to stay.</p>
-      <a href="/listing" class="btn btn-primary">Explore stays</a>
-    </header>
-    <div class="col-md-6">
-      <img src="/images/valley-760.webp" class="about-photo" width="760" height="507" alt="Trees and granite cliffs reflected in a river">
-    </div>
-  </div>
-  <section class="stay-section" id="faq">
-    <h2>Frequently asked questions</h2>
-    <% const faqs = [
-      ['How do I book a stay?', 'Open a listing and choose Book this stay. Enter your dates and guest details, then review the total before you submit.'],
-      ['How do I cancel a booking?', 'Sign in and open My Bookings from your account. Select Cancel on the booking and confirm. Contact support if you have questions about a refund.'],
-      ['How do I become a host?', 'Create an account, then choose List your place. Add a photo, description, location and nightly price for your property.']
-    ]; %>
-    <div class="d-grid gap-2">
-      <% for (const [question, answer] of faqs) { %>
-        <details class="filter-panel"><summary><%= question %></summary><p class="mt-2 mb-1"><%= answer %></p></details>
-      <% } %>
-    </div>
-    <a class="btn btn-outline-primary mt-4" href="/contact">Contact support</a>
-  </section>
+<% layout('/layouts/boilerplate.ejs'); block('pageTitle','About WanderLust | '); %>
+<section class="container page-section information-page">
+ <header class="info-about-hero"><div><span class="travel-kicker"><i class="bi bi-compass"></i> ABOUT WANDERLUST</span><h1>A better way to find your next stay.</h1><p>From city breaks to quiet escapes, WanderLust brings accommodation discovery, thoughtful filters, maps and booking into one experience.</p><div class="info-hero-actions"><a href="/listing" class="btn btn-primary">Explore stays <i class="bi bi-arrow-right"></i></a><a href="/listing/create" class="btn btn-outline-primary">Become a host</a></div></div><div class="info-journey-visual"><span class="travel-kicker">YOUR NEXT ADVENTURE</span><div class="info-journey-step"><span><i class="bi bi-search"></i></span><div><strong>Discover your place</strong><small>Search by destination, type or budget.</small></div></div><div class="info-journey-step"><span><i class="bi bi-map"></i></span><div><strong>Explore the surroundings</strong><small>Compare stays and area price pins.</small></div></div><div class="info-journey-step"><span><i class="bi bi-calendar-check"></i></span><div><strong>Plan your reservation</strong><small>Review dates, rooms, guests and price.</small></div></div></div></header>
+ <section class="info-feature-section"><span class="travel-kicker">THE EXPERIENCE</span><h2>Designed for the way you travel.</h2><div class="info-support-grid"><% for(const [icon,title,copy] of [['sliders2','Find what fits','Search with destinations, nightly budget, stay types, amenities and ratings.'],['heart','Keep your favourites','Save the properties you love and return to your wishlist.'],['house-add','Share your space','Hosts can create listings, add multiple photos, and tell guests what makes a stay special.']]){ %><article class="info-support-card"><span class="info-card-icon"><i class="bi bi-<%= icon %>"></i></span><h3><%= title %></h3><p><%= copy %></p></article><% } %></div></section>
+ <section class="info-faq" id="faq"><div><span class="travel-kicker">GOOD TO KNOW</span><h2>Frequently asked questions.</h2><p>Everything you need to get started with WanderLust.</p><a href="/contact" class="btn btn-outline-primary">Get in touch <i class="bi bi-arrow-right"></i></a></div><div class="info-faq-list"><% for(const [question,answer] of [['How do I find a stay?','Search for a city, property type or budget. Refine results using amenities, price and rating filters, or explore the map.'],['How do I make a reservation?','Open a listing, choose your check-in and check-out dates, room count and guests, then review the total at checkout. Demo stays are illustrative and do not represent real availability.'],['How do I manage or cancel a booking?','Sign in and open My Bookings in your account menu. Select a booking to see its details or cancel when the option is available. Cancellation does not automatically issue a refund.'],['How do I list my property?','Sign in, open the menu and choose List your place. Complete the property details, nightly rate, photographs, amenities and house rules.'],['Can I save stays for later?','Yes. Tap the heart on any listing to add it to your wishlist. You can remove it whenever you like.']]){ %><details class="info-faq-item"><summary><%= question %><i class="bi bi-plus-lg" aria-hidden="true"></i></summary><p><%= answer %></p></details><% } %></div></section>
 </section>

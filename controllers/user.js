@@ -27,7 +27,7 @@ module.exports.loginPage = (req,res)=>{
 };
 
 module.exports.contact = async(req,res)=>{
-    res.render("./listings/contact.ejs",{ user: req.user || null });
+    const configured=String(process.env.SUPPORT_EMAIL||"").trim(); const supportEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(configured)?configured:"";res.render("./listings/contact.ejs",{user:req.user||null,supportEmail});
 };
 module.exports.about = async(req,res)=>{
     res.render("./listings/about.ejs");

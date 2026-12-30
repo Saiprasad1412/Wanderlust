@@ -1,0 +1,3 @@
+(()=>{const list=document.querySelector("[data-account-records]");if(!list)return;const buttons=[...document.querySelectorAll("[data-account-filter]")],items=[...list.querySelectorAll("[data-account-kind]")],empty=document.querySelector("[data-account-empty]");
+ for(const button of buttons)button.addEventListener("click",()=>{const key=button.dataset.accountFilter;for(const b of buttons)b.setAttribute("aria-pressed",String(b===button));let visible=0;for(const item of items){item.hidden=key!=="all"&&item.dataset.accountKind!==key;if(!item.hidden)visible++}if(empty)empty.hidden=visible>0});
+})();

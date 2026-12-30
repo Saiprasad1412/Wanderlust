@@ -120,13 +120,13 @@ module.exports.myListings = async (req, res) => {
 };
 
 module.exports.myReviews = async (req, res) => {
-  const reviews = await Review.find({ author: req.user._id })
+  const reviews = await Review.find({ author: req.user._id }).sort({created_at:-1,_id:-1})
     .populate("listingId");
   res.render("user/myReviews", { myReviews: reviews });
 };
 
 module.exports.myBookings = async (req, res) => {
-  const myBookings = await Booking.find({ user: req.user._id })
+  const myBookings = await Booking.find({ user: req.user._id }).sort({startDate:-1,_id:-1})
     .populate('listing')
     .lean();
 

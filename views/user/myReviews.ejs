@@ -1,31 +1,9 @@
-<% layout('/layouts/boilerplate.ejs'); block('pageTitle', 'My reviews | '); %>
-<section class="container page-section">
-  <header class="page-heading">
-    <h1>My reviews</h1>
-    <p>Your feedback on places you’ve visited.</p>
-  </header>
-  <% if (myReviews.length === 0) { %>
-    <div class="empty-state">
-      <i class="bi bi-chat-left-text" aria-hidden="true"></i>
-      <h2>No reviews yet</h2>
-      <a href="/listing" class="btn btn-outline-primary">Explore stays</a>
-    </div>
-  <% } %>
-  <div class="row g-3">
-    <% for (const review of myReviews) { %>
-      <div class="col-md-6 col-lg-4">
-        <article class="panel h-100">
-          <h2 class="fs-5">
-            <% if (review.listingId) { %>
-              <a href="/listing/<%= review.listingId._id %>"><%= review.listingId.title %></a>
-            <% } else { %>
-              Listing unavailable
-            <% } %>
-          </h2>
-          <p class="stay-rating"><i class="bi bi-star-fill" aria-hidden="true"></i> <%= review.rating %> out of 5</p>
-          <p class="review-copy mb-0"><%= review.comment %></p>
-        </article>
-      </div>
-    <% } %>
-  </div>
-</section>
+<% layout('/layouts/boilerplate.ejs'); block('pageTitle','My reviews | '); %>
+<% const average=myReviews.length?myReviews.reduce((sum,r)=>sum+Number(r.rating||0),0)/myReviews.length:0; const ratingCount=rating=>myReviews.filter(r=>Number(r.rating)===rating).length; %>
+<section class="container page-section account-page"><header class="account-page-heading"><div><span class="travel-kicker"><i class="bi bi-chat-heart"></i> YOUR WANDERLUST</span><h1>My reviews.</h1><p>Look back at your feedback and the places you have reviewed.</p></div><a class="btn btn-primary account-heading-action" href="/listing"><i class="bi bi-search"></i> Explore stays</a></header>
+<%- include('../includes/account-tabs',{active:'reviews'}) %>
+<div class="account-overview account-overview--two"><article><span class="account-stat-icon"><i class="bi bi-chat-square-text"></i></span><div><small>Reviews written</small><strong><%= myReviews.length %></strong></div></article><article><span class="account-stat-icon account-stat-icon--gold"><i class="bi bi-star-fill"></i></span><div><small>Average rating given</small><strong><%= myReviews.length?average.toFixed(1)+' / 5':'—' %></strong></div></article></div>
+<% if(!myReviews.length){ %><div class="account-empty"><span class="account-empty-symbol"><i class="bi bi-chat-left-heart"></i></span><h2>Your experience matters.</h2><p>Share a review on a listing and it will appear in your personal review history.</p><a class="btn btn-primary" href="/listing">Explore stays <i class="bi bi-arrow-right"></i></a></div>
+<% }else{ %><div class="account-section-head"><h2>Your feedback</h2><div class="account-filter-bar" aria-label="Filter my reviews"><button type="button" data-account-filter="all" aria-pressed="true">All <small><%= myReviews.length %></small></button><% for(let i=5;i>=1;i--){if(ratingCount(i)){ %><button type="button" data-account-filter="<%= i %>" aria-pressed="false"><%= i %> stars <small><%= ratingCount(i) %></small></button><% }} %></div></div>
+<div class="account-review-grid" data-account-records><% for(const review of myReviews){const property=review.listingId; %><article class="account-review-card" data-account-kind="<%= review.rating %>"><div class="account-review-property"><% if(property?.image?.url){ %><img src="<%= property.image.url %>" alt="" loading="lazy" width="100" height="85"><% }else{ %><span class="account-photo-placeholder"><i class="bi bi-image"></i></span><% } %><div><small><%= property?[property.location,property.country].filter(Boolean).join(', '):'Property unavailable' %></small><h3><% if(property){ %><a href="/listing/<%= property._id %>"><%= property.title %></a><% }else{ %>Listing unavailable<% } %></h3><time><%= review.created_at?new Date(review.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'Review date unavailable' %></time></div></div><div class="account-review-stars" aria-label="<%= review.rating %> out of five"><% for(let star=1;star<=5;star++){ %><i class="bi bi-star<%= star<=review.rating?'-fill':'' %>" aria-hidden="true"></i><% } %><strong><%= review.rating %> / 5</strong></div><p class="account-review-comment"><%= review.comment %></p><% if(property){ %><div class="account-review-action"><a class="btn btn-outline-primary" href="/listing/<%= property._id %>#guest-reviews">View stay & reviews <i class="bi bi-arrow-up-right"></i></a></div><% } %></article><% } %></div><p class="account-filter-empty" data-account-empty hidden>No reviews match this rating.</p><% } %>
+</section><script src="/js/account-pages.js" defer></script>

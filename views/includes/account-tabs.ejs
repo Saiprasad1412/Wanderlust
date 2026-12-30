@@ -1,0 +1,5 @@
+<nav class="account-tabs" aria-label="Your account pages">
+  <% for(const [key,label,icon,href] of [['bookings','My bookings','calendar-check','/listing/mybookings'],['wishlist','Wishlist','heart','/wishlist'],['reviews','My reviews','star','/listing/myreviews']]){ %>
+    <a href="<%= href %>" <%- active===key?'aria-current="page"':'' %>><i class="bi bi-<%= icon %>" aria-hidden="true"></i><span><%= label %></span></a>
+  <% } %>
+</nav>
