@@ -10,7 +10,7 @@ const {areaCoordinates}=require("../utils/areaCoordinates");const {amenityOption
 const {listingPhotos,uploadedPhotos,galleryRevision,editGallery}=require("../utils/listingPhotos");
 const localUploads=process.env.LOCAL_PREVIEW==="1"&&process.env.ATLAS_URL?.startsWith("mongodb://127.0.0.1:27219/");
 
-let cachedPlaces=null,placesUntil=0; async function getSearchPlaces(){if(cachedPlaces&&Date.now()<placesUntil)return cachedPlaces;cachedPlaces=await Listing.aggregate([{$match:{location:{$type:"string",$ne:""}}},{$group:{_id:{location:"$location",country:"$country"},count:{$sum:1}}},{$sort:{count:-1,"_id.location":1}},{$limit:150}]);placesUntil=Date.now()+60000;return cachedPlaces;}
+let cachedPlaces=null,placesUntil=0; async function getSearchPlaces(){if(cachedPlaces&&Date.now()<placesUntil)return cachedPlaces;cachedPlaces=await Listing.aggregate([{$match:{archivedDemo:{$ne:true},location:{$type:"string",$ne:""}}},{$group:{_id:{location:"$location",country:"$country"},count:{$sum:1}}},{$sort:{count:-1,"_id.location":1}},{$limit:150}]);placesUntil=Date.now()+60000;return cachedPlaces;}
 function ratingStages(minRating){return [{$lookup:{from:"reviews",localField:"reviews",foreignField:"_id",as:"ratingDocs",pipeline:[{$project:{rating:1,isSample:1}}]}},{$addFields:{ratingAverage:{$ifNull:[{$avg:"$ratingDocs.rating"},0]},ratingCount:{$size:"$ratingDocs"},ratingSampleCount:{$size:{$filter:{input:"$ratingDocs",as:"review",cond:{$eq:["$$review.isSample",true]}}}}}},...(minRating?[{$match:{ratingCount:{$gt:0},ratingAverage:{$gte:Number(minRating)}}}]:[])];}
 async function countMatches(filter,query){if(!query.minRating)return Listing.countDocuments(filter);const [row]=await Listing.aggregate([{$match:filter},...ratingStages(query.minRating),{$count:"total"}]);return row?.total||0;}
 module.exports.listing=async(req,res)=>{
@@ -40,9 +40,9 @@ module.exports.show = async (req, res) => {
   const { id } = req.params;
   if(!/^[a-f0-9]{24}$/i.test(id))throw unavailableStay(req.query?.from);
   const listing = await Listing.findById(id).select("-reviews").populate("owner");
-  if(!listing)throw unavailableStay(req.query?.from);
+  if(!listing||listing.archivedDemo)throw unavailableStay(req.query?.from);
   const backUrl=safeStayReturn(req.query?.from); const area=areaCoordinates(listing);let nearby=[];
-  if(area){const candidates=await Listing.find({_id:{$ne:listing._id},country:listing.country}).select("_id title price location country image").limit(250).lean();
+  if(area){const candidates=await Listing.find({_id:{$ne:listing._id},country:listing.country,archivedDemo:{$ne:true}}).select("_id title price location country image").limit(250).lean();
     const distance=(a,b)=>{const r=Math.PI/180,lat=(b[0]-a[0])*r,lon=(b[1]-a[1])*r,h=Math.sin(lat/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(lon/2)**2;return 6371*2*Math.asin(Math.sqrt(Math.min(1,h)))};
     nearby=candidates.map(s=>({id:String(s._id),title:s.title,price:s.price,city:s.location,image:s.image?.url||"",coordinates:areaCoordinates(s)})).filter(s=>s.coordinates).map(s=>({...s,distance:distance(area,s.coordinates)})).filter(s=>s.distance<=160).sort((a,b)=>a.distance-b.distance).slice(0,12);
   }

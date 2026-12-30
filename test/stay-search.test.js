@@ -13,7 +13,7 @@ test("regex input is treated as literal and malformed query shapes are ignored",
 test("bounded pagination and deterministic sorting",()=>{
  assert.equal(PAGE_SIZE,24);assert.equal(buildSearch({page:"20000"}).page,1);
  assert.equal(buildSearch({page:"2"}).page,2);
- assert.deepEqual(buildSearch({sort:"price_asc",minPrice:"500",maxPrice:"10000",category:"beach"}).filter,{category:"beach",price:{$gte:500,$lte:10000}});
+ assert.deepEqual(buildSearch({sort:"price_asc",minPrice:"500",maxPrice:"10000",category:"beach"}).filter,{archivedDemo:{$ne:true},category:"beach",price:{$gte:500,$lte:10000}});
 });
 const {searchIntent,bestCorrection,matchedTypes,relevanceExpression}=require("../utils/staySearch");
 test("natural budgets, phrases, aliases and category suggestions",()=>{

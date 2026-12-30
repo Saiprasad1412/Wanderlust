@@ -5,7 +5,7 @@ const nodemailer = require("nodemailer"); const {prefillRoomGuests}=require("../
 module.exports.checkout = async (req, res, next) => {
   try {
     const listing = await Listing.findById(req.params.listingId || req.params.id);
-    if (!listing) {
+    if (!listing||listing.archivedDemo) {
       throw unavailableStay();
     }
     res.render("bookings/checkout", { listing, error: null, testMode: process.env.RAZORPAY_LIVE !== "true", paymentConfigured: Boolean(gateway())&&liveBookingAllowed(listing),liveBookingBlocked:!liveBookingAllowed(listing), prefill: {startDate: typeof req.query.startDate === "string" && /^\d{4}-\d\d-\d\d$/.test(req.query.startDate) ? req.query.startDate : "", endDate: typeof req.query.endDate === "string" && /^\d{4}-\d\d-\d\d$/.test(req.query.endDate) ? req.query.endDate : "", ...prefillRoomGuests(req.query.adults,req.query.children,req.query.rooms)} });
@@ -38,7 +38,7 @@ module.exports.createBooking = async (req, res) => {
     return res.status(400).json({ error: "Invalid listing." });
   try {
     const listing = await Listing.findById(body.listingId);
-    if (!listing) return res.status(404).json({ error: "Listing no longer available." }); if(!liveBookingAllowed(listing))return res.status(409).json({error:"This stay is not verified for live booking. No payment was taken."});
+    if (!listing||listing.archivedDemo) return res.status(404).json({ error: "Listing no longer available." }); if(!liveBookingAllowed(listing))return res.status(409).json({error:"This stay is not verified for live booking. No payment was taken."});
     let details;
     try { details = quote(body, listing.price); }
     catch(error) { return res.status(400).json({ error: error.message || "Check dates and guest counts." }); }

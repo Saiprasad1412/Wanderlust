@@ -12,7 +12,7 @@ const listingSchema = new Schema({
       filename: String,
     },
 
-  images: [{ _id: false, url: String, filename: String }], isDemo: { type:Boolean, default:false }, demoKey:{type:String,unique:true,sparse:true},liveBookable:{type:Boolean,default:false},
+  images: [{ _id: false, url: String, filename: String }], isDemo: { type:Boolean, default:false }, archivedDemo:{type:Boolean,default:false}, demoKey:{type:String,unique:true,sparse:true},liveBookable:{type:Boolean,default:false},
   amenities: [{type:String}], houseRules: [{type:String}],
   price: { type: Number, required: true },
   location: { type: String, required: true },

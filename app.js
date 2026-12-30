@@ -61,7 +61,7 @@ if(!dbUrl||!/^mongodb(?:\+srv)?:\/\//.test(dbUrl)||!sessionSecret){
  if(require.main===module&&!process.env.VERCEL)app.listen(process.env.PORT||8080,()=>console.log("WanderLust configuration unavailable"));
  module.exports=app;return;
 }
-let catalogReady=process.env.WANDERLUST_DEMO_IMPORT!=="APPLY_LABELED_DEMO_ONLY";
+const importDemo=process.env.WANDERLUST_DEMO_IMPORT==="APPLY_LABELED_DEMO_ONLY",archiveLegacy=process.env.WANDERLUST_ARCHIVE_LEGACY_DEMO==="ARCHIVE_EXACT_SEED_ONLY"; let catalogReady=!importDemo&&!archiveLegacy;
 const initialization=main().then(() => {
     console.log("Connected to database");
 }).catch((err) => {
@@ -70,14 +70,16 @@ const initialization=main().then(() => {
 
 async function main() {
     await mongoose.connect(dbUrl,{serverSelectionTimeoutMS:10000});
-    if(!catalogReady){
+    if(importDemo){
       const {importCatalog}=require("./init/import-demo-catalog.cjs");
       const dry=await importCatalog(false);
       console.log("Labeled demo catalog dry run:",JSON.stringify(dry));
       const applied=await importCatalog(true);
       console.log("Labeled demo catalog ready:",JSON.stringify(applied));
-      catalogReady=true;
     }
+    if(archiveLegacy){const result=await require('./init/archive-legacy-demo.cjs').archiveLegacyDemo();console.log('Legacy demo archive:',JSON.stringify(result));}
+    catalogReady=true;
+
 }
 
 const store = MongoStore.create({
@@ -168,9 +170,9 @@ app.use("/bookings", bookingRoutes);
 
 app.get("/", wrapAsync(async (req, res) => {
   const [allListings,destinations] = await Promise.all([
-    Listing.find({}).sort({_id:-1}).limit(16).populate("reviews","rating isSample").lean(),
+    Listing.find({archivedDemo:{$ne:true}}).sort({_id:-1}).limit(16).populate("reviews","rating isSample").lean(),
     Listing.aggregate([
-      {$match:{location:{$type:"string",$ne:""},country:{$type:"string",$ne:""}}},
+      {$match:{archivedDemo:{$ne:true},location:{$type:"string",$ne:""},country:{$type:"string",$ne:""}}},
       {$sort:{_id:-1}},{$group:{_id:{location:"$location",country:"$country"},count:{$sum:1}}},
       {$sort:{count:-1,"_id.location":1}},{$limit:4}
     ])
@@ -196,7 +198,7 @@ app.use((err, req, res, next) => {
 if (require.main === module && !process.env.VERCEL) {
     const port = process.env.PORT || 8080;
     const listen=()=>app.listen(port,()=>console.log("App listening on port "+port));
-    if(process.env.WANDERLUST_DEMO_IMPORT==="APPLY_LABELED_DEMO_ONLY"){
+    if(importDemo||archiveLegacy){
       initialization.then(()=>{if(catalogReady)listen();else process.exit(1)});
     }else listen();
 }
