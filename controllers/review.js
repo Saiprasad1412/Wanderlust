@@ -1,20 +1,22 @@
-const Listing = require("../models/listing.js");
+const Listing = require("../models/listing.js"); const {createHash}=require("node:crypto");
 const Review = require("../models/review.js"); const mongoose=require("mongoose"),reviewPages=require("../utils/reviewPages"),ExpressError=require("../utils/ExpressError");
 
 module.exports.createReview = async (req, res) => {
   const { id } = req.params; // id of the listing being reviewed
   const listing = await Listing.findById(id);
 
-  if(!listing)throw new ExpressError(404,"Listing not found"); const newReview = new Review({
-    rating: req.body.review.rating,
-    comment: req.body.review.comment,
-    author: req.user._id,
-    listingId: listing._id 
-  });
-
-  listing.reviews.push(newReview);
-  await newReview.save();
-  await listing.save();
+  if(!listing)throw new ExpressError(404,"Listing not found");
+  const rating=Number(req.body.review.rating),comment=String(req.body.review.comment).trim();
+  const submissionKey=createHash("sha256").update(JSON.stringify([String(req.user._id),String(listing._id),rating,comment])).digest("hex");
+  await Review.init();
+  let saved;
+  try {
+    saved=await Review.findOneAndUpdate({submissionKey},{$setOnInsert:{rating,comment,author:req.user._id,listingId:listing._id}},{upsert:true,new:true,runValidators:true});
+  } catch(error) {
+    if(error.code!==11000)throw error;
+    saved=await Review.findOne({submissionKey}); if(!saved)throw error;
+  }
+  await Listing.updateOne({_id:listing._id},{$addToSet:{reviews:saved._id}});
 
   req.flash("success", "Review added!");
   res.redirect(`/listing/${id}`);

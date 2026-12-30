@@ -15,7 +15,7 @@ module.exports.checkout = async (req, res, next) => {
   }
 };
 
-const Razorpay = require("razorpay");
+const Razorpay = require("razorpay"); const {createHash}=require("node:crypto");
 const { validSignature, quote, matches } = require("../utils/payments");
 
 function liveBookingAllowed(listing){return process.env.RAZORPAY_LIVE!=="true"||(!listing.isDemo&&listing.liveBookable===true)}
@@ -44,15 +44,31 @@ module.exports.createBooking = async (req, res) => {
     catch(error) { return res.status(400).json({ error: error.message || "Check dates and guest counts." }); }
     if (body.expectedAmount !== String(details.amount))
       return res.status(409).json({ error: "Price changed. Refresh and review the new total." });
-    const booking = new Booking({ ...details, user: req.user._id, listing: listing._id,
-      listingTitle: listing.title, testMode: process.env.RAZORPAY_LIVE !== "true" });
-    const order = await api.orders.create({ amount: details.amount, currency: "INR", receipt: String(booking._id) });
-    if (!order.id || Number(order.amount) !== details.amount || order.currency !== "INR") return unavailable(res);
-    booking.orderId = order.id;
-    await booking.save();
-    res.json({ key: process.env.RAZORPAY_KEY_ID, order_id: order.id, amount: details.amount,
-      currency: "INR", name: booking.testMode ? "WanderLust TEST" : "WanderLust",
-      prefill: { name: details.fullName, email: req.user.email } });
+    const testMode=process.env.RAZORPAY_LIVE!=="true";
+    const checkoutKey=createHash("sha256").update(JSON.stringify([String(req.user._id),String(listing._id),details.startDate,details.endDate,details.rooms,details.guests,testMode])).digest("hex");
+    await Booking.init();
+    let booking, created=false;
+    try {
+      booking=await Booking.create({...details,user:req.user._id,listing:listing._id,listingTitle:listing.title,testMode,checkoutKey});
+      created=true;
+    } catch(error) {
+      if(error.code!==11000)throw error;
+      booking=await Booking.findOne({checkoutKey}); if(!booking)throw error;
+    }
+    if (!created) {
+      if(booking.status==="confirmed")return res.json({redirect:"/bookings/confirmation/"+booking._id});
+      if(booking.amount!==details.amount)return res.status(409).json({error:"An existing checkout uses a different price. Check My Bookings before retrying."});
+      if(!booking.orderId)return res.status(202).json({error:"Payment setup is still pending. No new order was created. Check My Bookings before retrying."});
+    } else {
+      // Persist the unique claim before calling the gateway. An ambiguous gateway failure
+      // must not cause a second order for the same booking intent.
+      const order=await api.orders.create({amount:details.amount,currency:"INR",receipt:String(booking._id)});
+      if(!order.id||Number(order.amount)!==details.amount||order.currency!=="INR")return unavailable(res);
+      booking.orderId=order.id;
+      await booking.save();
+    }
+    return res.json({key:process.env.RAZORPAY_KEY_ID,order_id:booking.orderId,amount:booking.amount,
+      currency:"INR",name:booking.testMode?"WanderLust TEST":"WanderLust",prefill:{name:booking.fullName,email:req.user.email}});
   } catch { return unavailable(res); }
 };
 
@@ -126,8 +142,8 @@ module.exports.confirmbooking = async (req, res) => {
 module.exports.cancelBooking = async (req, res) => {
   const booking = await Booking.findOneAndUpdate({
     _id: req.params.id, user: req.user._id,
-    $or: [{ status: "confirmed" }, { orderId: { $exists: false }, status: "pending" }]
-  }, { $set: { status: "cancelled" } });
+    $or: [{ status: "confirmed" }, { orderId: { $exists: false }, checkoutKey: {$exists:false}, status: "pending" }]
+  }, { $set: { status: "cancelled" }, $unset: {checkoutKey:1} });
   if (booking) req.flash("success", "Booking cancelled. No automatic refund was issued.");
   else req.flash("error", "This booking cannot be cancelled.");
   res.redirect("/listing/mybookings");

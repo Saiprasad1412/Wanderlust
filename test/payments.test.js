@@ -49,9 +49,9 @@ test("HTTP checkout, ownership, signed recovery, duplicate callbacks and cancell
     await mongoose.disconnect();
   });
   await Booking.init();
-  let payment = {...paid, status:"authorized", captured:false};
+  let orderCalls=0; let payment = {...paid, status:"authorized", captured:false};
   t.mock.method(Razorpay.prototype, "addResources", function () {
-    this.orders = {create: async options => ({...options, id:paid.order_id})};
+    this.orders = {create: async options => {orderCalls++;await new Promise(r=>setTimeout(r,80));return {...options,id:paid.order_id}}};
     this.payments = {fetch: async () => payment};
   });
   const owner = new mongoose.Types.ObjectId(), other = new mongoose.Types.ObjectId();
@@ -75,7 +75,13 @@ test("HTTP checkout, ownership, signed recovery, duplicate callbacks and cancell
     headers:{"content-type":"application/json", ...headers}, body:JSON.stringify(body)});
   const input = {...stay, listingId:String(listing._id), expectedAmount:"200050"};
   assert.equal((await post("checkout",{...input, expectedAmount:"1"})).status,409);
-  assert.equal((await post("checkout",input)).status,200);
+  const parallel=await Promise.all(Array.from({length:5},()=>post("checkout",input)));
+  assert.ok(parallel.every(r=>[200,202].includes(r.status)));
+  assert.ok(parallel.some(r=>r.status===200));
+  assert.equal(orderCalls,1);
+  assert.equal(await Booking.countDocuments(),1);
+  const retry=await post("checkout",input);assert.equal(retry.status,200);assert.equal((await retry.json()).order_id,paid.order_id);
+  assert.equal(orderCalls,1);
   const b = await Booking.findOne();
   const page = url+"confirmation/"+b.id;
   assert.equal((await fetch(page)).status,404);
@@ -93,7 +99,7 @@ test("HTTP checkout, ownership, signed recovery, duplicate callbacks and cancell
   assert.equal((await fetch(page,{headers:{other:"1"}})).status,404);
   assert.equal((await hook()).status,204);
   assert.ok((await (await post("verify",callback)).json()).redirect);
-  assert.equal(await Booking.countDocuments({status:"confirmed", paymentId:paid.id}),1);
+  assert.equal(await Booking.countDocuments({status:"confirmed", paymentId:paid.id}),1); const repeated=await post("checkout",input); assert.equal((await repeated.json()).redirect,"/bookings/confirmation/"+b.id);assert.equal(orderCalls,1);
   await fetch(url+b.id,{method:"DELETE",redirect:"manual"});
   assert.equal((await hook()).status,204);
   assert.equal((await Booking.findById(b.id)).status,"cancelled");

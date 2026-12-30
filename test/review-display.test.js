@@ -24,7 +24,7 @@ test("submitting actual reviews updates the rating and minimum rating filter",{
  const owner=new mongoose.Types.ObjectId(),user={_id:new mongoose.Types.ObjectId()};
  const base={price:3000,country:"India",location:"Hyderabad",description:"Test",owner,image:{url:"/example.png"}};
  const [good,low,unrated]=await Listing.create([{...base,title:"Highly rated"},{...base,title:"Lower rated"},{...base,title:"Not reviewed"}]);
- for(const [stay,rating] of [[good,5],[good,4],[low,3]])await review.createReview({params:{id:stay.id},user,body:{review:{rating,comment:"Test only"}},flash(){}},{redirect(){}});
+ for(const [stay,rating] of [[good,5],[good,4],[low,3]])await Promise.all(Array.from({length:5},()=>review.createReview({params:{id:stay.id},user,body:{review:{rating,comment:"Test only"}},flash(){}},{redirect(){}})));
  let results;
  const list=async query=>{await controller.listing({query},{render(view,data){results=data}});return results};
  const filtered=await list({search:"Hyderabad",minRating:"4.5",sort:"rating"});

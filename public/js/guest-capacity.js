@@ -1,9 +1,18 @@
-(()=>{for(const picker of document.querySelectorAll("[data-guest-picker]")){
+(()=>{
+ for(const picker of document.querySelectorAll("[data-guest-picker]")){
  const adult=picker.querySelector('[name="adults"]'),child=picker.querySelector('[name="children"]'),room=picker.querySelector('[name="rooms"]'),message=picker.querySelector("[data-guest-message]"),plus=picker.querySelector('[data-room-step="1"]'),minus=picker.querySelector('[data-room-step="-1"]');
  function valid(a,c,r){return Number.isInteger(r)&&r>=1&&r<=5&&Number.isInteger(a)&&a>=r&&Number.isInteger(c)&&c>=0&&c<=2*r&&a<=4*r-Math.ceil(c/2);}
  function options(select,min,max,value,label){select.replaceChildren();for(let n=min;n<=max;n++){const op=document.createElement("option");op.value=n;op.textContent=label(n);op.selected=n===value;select.append(op);}}
  function rebuild(r,a,c){options(adult,r,4*r,a,n=>n+" "+(n===1?"adult":"adults"));options(child,0,2*r,c,n=>n===0?"No children":n+" "+(n===1?"child":"children"));}
- function update(){const a=Number(adult.value),c=Number(child.value),r=Number(room.value),ok=valid(a,c,r);for(const o of adult.options)o.disabled=!valid(Number(o.value),c,r);for(const o of child.options)o.disabled=!valid(a,Number(o.value),r);child.setCustomValidity(ok?"":"Choose rooms and guests within per-room capacity.");plus.disabled=r>=5;minus.disabled=r<=1||!valid(a,c,r-1);minus.title=r>1&&minus.disabled?"Reduce guests before removing a room":"Remove a room";message.textContent=ok?r+" room"+(r===1?"":"s")+" · "+(a+c)+" guest"+(a+c===1?"":"s")+" selected. Per room: 4 adults, or 3 adults + 2 children.":"Please adjust rooms or guests.";picker.classList.toggle("guest-invalid",!ok);}
+ function counter(select,name,singular){
+   const group=document.createElement("div");group.className="guest-counter";group.setAttribute("role","group");group.setAttribute("aria-label",name);
+   const button=(delta)=>{const b=document.createElement("button");b.type="button";b.className="guest-counter-button";b.setAttribute("aria-label",(delta>0?"Add ":"Remove ")+singular);b.innerHTML=delta>0?'<i class="bi bi-plus-lg" aria-hidden="true"></i>':'<i class="bi bi-dash-lg" aria-hidden="true"></i>';b.onclick=()=>{const n=Number(select.value)+delta,option=[...select.options].find(o=>Number(o.value)===n&&!o.disabled);if(!option)return;select.value=String(n);select.dispatchEvent(new Event("input",{bubbles:true}));select.dispatchEvent(new Event("change",{bubbles:true}));};return b};
+   const sub=button(-1),add=button(1),value=document.createElement("output");value.className="guest-counter-value";value.setAttribute("aria-live","polite");value.setAttribute("aria-label",name+" selected");group.append(sub,value,add);select.after(group);select.hidden=true;
+   return {sync(){const n=Number(select.value);value.textContent=String(n);sub.disabled=![...select.options].some(o=>Number(o.value)===n-1&&!o.disabled);add.disabled=![...select.options].some(o=>Number(o.value)===n+1&&!o.disabled)}};
+ }
+ const adultsUI=counter(adult,"Adults","an adult"),childrenUI=counter(child,"Children","a child");
+ function update(){const a=Number(adult.value),c=Number(child.value),r=Number(room.value),ok=valid(a,c,r);for(const o of adult.options)o.disabled=!valid(Number(o.value),c,r);for(const o of child.options)o.disabled=!valid(a,Number(o.value),r);child.setCustomValidity(ok?"":"Choose rooms and guests within per-room capacity.");plus.disabled=r>=5;minus.disabled=r<=1||!valid(a,c,r-1);minus.title=r>1&&minus.disabled?"Reduce guests before removing a room":"Remove a room";message.textContent=ok?r+" room"+(r===1?"":"s")+" · "+(a+c)+" guest"+(a+c===1?"":"s")+" selected. Per room: 4 adults, or 3 adults + 2 children.":"Please adjust rooms or guests.";picker.classList.toggle("guest-invalid",!ok);adultsUI.sync();childrenUI.sync();}
  function step(delta){const next=Number(room.value)+delta,a=Number(adult.value),c=Number(child.value);const nextAdults=Math.max(a,next);if(!valid(nextAdults,c,next))return;room.value=next;rebuild(next,nextAdults,c);update();room.dispatchEvent(new Event("input",{bubbles:true}));}
  plus.addEventListener("click",()=>step(1));minus.addEventListener("click",()=>step(-1));adult.addEventListener("change",update);child.addEventListener("change",update);update();
-}})();
+ }
+})();

@@ -4,6 +4,7 @@ const Schema = mongoose.Schema;
 const reviewSchema = new Schema({
     rating: { type: Number, min: 1, max: 5, required: true },
     comment: { type: String, required: true }, isSample:{type:Boolean,default:false},sampleKey:{type:String,unique:true,sparse:true},
+    submissionKey: {type:String,unique:true,sparse:true},
     created_at: { type: Date, default: Date.now() },
     author: { type: Schema.Types.ObjectId, ref: "User", required: true },
     listingId: {
