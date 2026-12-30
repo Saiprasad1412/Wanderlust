@@ -222,3 +222,5 @@ p{line-height:1.65}
 
 /* Independent scroll rail for desktop filter controls; page/results scroll remains separate. */
 @media(min-width:901px){.browse-layout>.search-filters[open]{position:sticky;top:94px;max-height:calc(100dvh - 108px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;scrollbar-gutter:stable;align-self:start}.browse-layout>.search-filters[open]>summary{position:sticky;top:0;background:var(--surface);z-index:4;padding-block:4px 10px;border-bottom:1px solid var(--line)}}
+/* Stays discovery header: share a common centerline without moving the results rails. */
+.search-page-top .browse-copy{text-align:center;margin-inline:auto}.search-page-top .stay-search{margin-inline:auto}.browse-wrap>.category-strip{justify-content:safe center;max-width:100%;margin-inline:auto}.search-page-top .browse-copy p{max-width:650px;margin-inline:auto}.search-page-top .stay-search .search-field{text-align:left}@media(max-width:640px){.search-page-top .browse-copy{text-align:center}.browse-wrap>.category-strip{justify-content:safe center}}
