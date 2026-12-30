@@ -13,11 +13,11 @@ const money=n=>'\u20b9'+Number(n).toLocaleString('en-IN');
 function popup(g,link){const el=document.createElement('div');el.className='map-stays-popup';for(const s of g.stays){const a=document.createElement('a');a.href=link(s.id);a.className='map-stay-link';if(s.image){const img=document.createElement('img');img.src=s.image;img.alt='';a.append(img)}const text=document.createElement('span'),title=document.createElement('strong'),price=document.createElement('small');title.textContent=s.title;price.textContent=money(s.price)+' / night';text.append(title,price);a.append(text);el.append(a)}return el}
 window.createStyledWanderMap=({container,groups,linkToStay,select=()=>{},fallback=()=>{},onFailure})=>{
  if(!groups.length){fallback();return {resize(){},disengage(){}}}
- let styleGroup=new LayerGroup(),view=new View({center:fromLonLat([79,22]),zoom:5,minZoom:3,maxZoom:19}),map,alternative,failed=false,loaded=false,timer;
- function fail(){if(failed)return;failed=true;clearTimeout(timer);map?.setTarget(undefined);container.replaceChildren();alternative=onFailure?.();}
+ let styleGroup=new LayerGroup(),view=new View({center:fromLonLat([79,22]),zoom:5,minZoom:3,maxZoom:19}),map,alternative,failed=false,loaded=false,timer,wheel;
+ function fail(){if(failed)return;failed=true;clearTimeout(timer);wheel?.dispose();map?.setTarget(undefined);container.replaceChildren();alternative=onFailure?.();}
  const provider=container.parentElement.querySelector('[data-map-provider]');if(provider)provider.textContent='Loading OpenFreeMap';
  try{
- map=new Map({target:container,layers:[styleGroup],view,controls:defaultControls({rotate:false,attributionOptions:{collapsible:false}}),interactions:interactions({mouseWheelZoom:false,altShiftDragRotate:false,pinchRotate:false}).extend([new MouseWheelZoom({condition:platformModifierKeyOnly,timeout:80})])});
+ wheel=window.bindWanderMapWheel(container); map=new Map({target:container,layers:[styleGroup],view,controls:defaultControls({rotate:false,attributionOptions:{collapsible:false}}),interactions:interactions({mouseWheelZoom:false,doubleClickZoom:false,altShiftDragRotate:false,pinchRotate:false}).extend([new MouseWheelZoom({condition:e=>wheel.active||platformModifierKeyOnly(e),timeout:80})])});
  const coordinates=groups.map(g=>fromLonLat([g.coords[1],g.coords[0]])),current=groups.find(g=>g.current);
  if(current&&coordinates.length>1){view.fit(boundingExtent(coordinates),{padding:[65,65,65,65],maxZoom:10.5})}else if(current){view.setCenter(fromLonLat([current.coords[1],current.coords[0]]));view.setZoom(11)}else if(coordinates.length===1){view.setCenter(coordinates[0]);view.setZoom(11)}else view.fit(boundingExtent(coordinates),{padding:[45,45,45,45],maxZoom:9});
  let selected;
@@ -39,5 +39,5 @@ window.createStyledWanderMap=({container,groups,linkToStay,select=()=>{},fallbac
  apply(styleGroup,'https://tiles.openfreemap.org/styles/'+style).then(()=>{if(failed)return;loaded=true;clearTimeout(timer);if(provider)provider.textContent='OpenFreeMap';map.updateSize()}).catch(fail);
  timer=setTimeout(()=>{if(!loaded)fail()},10000);
  }catch{fail()}
- return {resize(){if(failed)alternative?.resize();else map?.updateSize()},disengage(){if(failed)alternative?.disengage?.();}};
+ return {resize(){if(failed)alternative?.resize();else map?.updateSize()},disengage(){if(failed)alternative?.disengage?.();else wheel?.disengage();}};
 };

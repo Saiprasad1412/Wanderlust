@@ -49,7 +49,7 @@
         <span class="visually-hidden" data-map-provider role="status">Loading map</span><div id="map" class="stay-map" data-id="<%= listing._id %>" data-title="<%= listing.title %>" data-image="<%= listing.image?.url || "" %>" data-price="<%= listing.price %>" data-nearby="<%= JSON.stringify(nearby||[]) %>" data-location="<%= listing.location %>, <%= listing.country %>" data-area="<%= JSON.stringify(area) %>" aria-label="Map of the surrounding area">
           <p class="map-status" id="mapStatus" role="status">Loading area map...</p>
         </div>
-        <a id="directions-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=<%= encodeURIComponent(listing.location + ', ' + listing.country) %>" target="_blank" rel="noopener" class="btn btn-outline-primary mt-3">Directions in Google Maps <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        <p class="map-wheel-hint" data-map-wheel-hint>Click the map to enable mouse-wheel zoom.</p><a id="directions-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=<%= encodeURIComponent(listing.location + ', ' + listing.country) %>" target="_blank" rel="noopener" class="btn btn-outline-primary mt-3">Directions in Google Maps <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
       </section>
       <section id="guest-reviews">
         <span class="detail-eyebrow">THE GUEST EXPERIENCE</span><h2>Guest reviews</h2><%- include("../includes/review-score",{reviews}) %>
