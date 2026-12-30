@@ -1,18 +1,18 @@
 window.bindWanderMapWheel=(container,onChange=()=>{})=>{
- let active=false;
+ let active=false;const hoverMode=container.id==="resultsMap";
  const hint=container.parentElement.querySelector('[data-map-wheel-hint]');
- const set=value=>{active=value;container.dataset.wheelZoom=value?'active':'idle';if(hint)hint.textContent=value?'Scroll to zoom. Double-click or press Esc to exit.':'Click the map to enable mouse-wheel zoom.';onChange(value)};
+ const set=value=>{active=value;container.dataset.wheelZoom=value?'active':'idle';if(hint)hint.textContent=value?'Scroll to zoom. Double-click or press Esc to exit.':(hoverMode?'Scroll over the map to zoom.':'Click the map to enable mouse-wheel zoom.');onChange(value)};
  const activate=e=>{if(e.pointerType!=='touch'&&e.button===0)set(true)};
- const exit=()=>set(false);
+ const enter=e=>{if(hoverMode&&e.pointerType!=="touch")set(true)}; const exit=()=>set(false);
  const doubleClick=e=>{e.preventDefault();e.stopPropagation();exit()};
  const keyboard=e=>{if(e.key==='Escape')exit()};
  container.addEventListener('pointerdown',activate,{capture:true});
  container.addEventListener('dblclick',doubleClick,{capture:true});
- container.addEventListener('pointerleave',exit);
+ container.addEventListener('pointerenter',enter);container.addEventListener('pointerleave',exit);
  document.addEventListener('keydown',keyboard);
  window.addEventListener('blur',exit);
  set(false);
- return {get active(){return active},disengage:exit,dispose(){container.removeEventListener('pointerdown',activate,{capture:true});container.removeEventListener('dblclick',doubleClick,{capture:true});container.removeEventListener('pointerleave',exit);document.removeEventListener('keydown',keyboard);window.removeEventListener('blur',exit);exit()}};
+ return {get active(){return active},disengage:exit,dispose(){container.removeEventListener('pointerdown',activate,{capture:true});container.removeEventListener('dblclick',doubleClick,{capture:true});container.removeEventListener('pointerenter',enter);container.removeEventListener('pointerleave',exit);document.removeEventListener('keydown',keyboard);window.removeEventListener('blur',exit);exit()}};
 };
 (()=>{const money=n=>"\u20b9"+Number(n).toLocaleString("en-IN");
 function popup(group,linkToStay){const el=document.createElement("div");el.className="map-stays-popup";for(const s of group.stays){const a=document.createElement("a");a.className="map-stay-link";a.href=linkToStay(s.id);if(s.image){const img=document.createElement("img");img.src=s.image;img.alt="";img.loading="lazy";a.append(img)}const copy=document.createElement("span"),name=document.createElement("strong"),price=document.createElement("small");name.textContent=s.title;price.textContent=money(s.price)+" / night";copy.append(name,price);a.append(copy);el.append(a)}return el;}
@@ -27,4 +27,4 @@ window.createFallbackWanderMap=({container,groups,linkToStay,select=()=>{},fallb
  try{if(!window.maplibregl)throw Error("MapLibre unavailable");engine="vector";map=new maplibregl.Map({container,style:"https://tiles.openfreemap.org/styles/liberty",center:[79,22],zoom:5,cooperativeGestures:true,doubleClickZoom:false,attributionControl:true});map.addControl(new maplibregl.NavigationControl({showCompass:true}),"top-left");map.on("load",()=>{settled=true;clearTimeout(timer);if(status)status.textContent="OpenFreeMap";fit()});timer=setTimeout(()=>{if(!settled)raster()},8000);for(const g of groups){const pin=document.createElement("button");pin.type="button";pin.className="vector-price-pin";pin.title=g.city;pin.setAttribute("aria-label",g.city+" from "+money(Math.min(...g.stays.map(s=>s.price))));pin.textContent=money(Math.min(...g.stays.map(s=>s.price)))+(g.stays.length>1?"+":"");const p=new maplibregl.Popup({offset:18,closeButton:true,maxWidth:"290px"}).setDOMContent(popup(g,linkToStay));p.on("open",()=>{pin.classList.add("selected");select(g)});p.on("close",()=>{pin.classList.remove("selected");select(null)});new maplibregl.Marker({element:pin,anchor:"center"}).setLngLat([g.coords[1],g.coords[0]]).setPopup(p).addTo(map);}update(false);fit();}catch{raster()}
  return {resize(){if(engine==="vector")map?.resize();else map?.invalidateSize();},disengage(){wheel.disengage()}};
 };
-window.createWanderMap=options=>window.createStyledWanderMap?window.createStyledWanderMap({...options,onFailure:()=>window.createFallbackWanderMap(options)}):window.createFallbackWanderMap(options);})();
+window.createWanderMap=options=>{if(window.createStyledWanderMap)return window.createStyledWanderMap(options);options.fallback?.();return {resize(){},disengage(){}}};})();
