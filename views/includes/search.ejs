@@ -1,11 +1,11 @@
 <form class="stay-search" action="/listing" method="GET" role="search" data-stay-search>
   <div class="search-field destination-field">
     <i class="bi bi-geo-alt" aria-hidden="true"></i>
-    <div><label for="searchInput">Destination</label><input id="searchInput" name="search" type="search" value="<%= query.search || '' %>" placeholder="City, neighborhood or property" autocomplete="off" aria-describedby="searchStatus"></div>
+    <div><label for="searchInput">Destination</label><input id="searchInput" name="search" type="search" value="<%= query.search || '' %>" placeholder="City, stay type, property or budget" autocomplete="off" aria-describedby="searchStatus" aria-controls="searchSuggestions" aria-expanded="false"></div>
   </div>
-  <div class="search-field search-budget"><i class="bi bi-wallet2" aria-hidden="true"></i><div><label for="searchBudget">Budget per night</label><input id="searchBudget" name="maxPrice" type="number" min="0" max="9999999" step="1" value="<%= query.maxPrice || '' %>" placeholder="Any price (₹)"></div></div>
-  <% for(const key of ['category','sort','minPrice']){if(query[key] && query[key]!=='recommended'){ %><input type="hidden" name="<%= key %>" value="<%= query[key] %>"><% }} %>
+  <div class="search-field search-budget"><i class="bi bi-wallet2" aria-hidden="true"></i><div><label for="searchBudget">Budget per night</label><input id="searchBudget" name="maxPrice" type="number" min="0" max="9999999" step="1" value="<%= query.maxPrice || '' %>" placeholder="Any price (&#8377;)"></div></div>
+  <% for(const key of ['category','sort','minPrice','amenities','minRating','view']){if(query[key] && query[key]!=='recommended'){ %><input type="hidden" name="<%= key %>" value="<%= query[key] %>"><% }} %>
   <button class="btn btn-primary" type="submit"><i class="bi bi-search" aria-hidden="true"></i> Find stays</button>
   <span class="visually-hidden" id="searchStatus" role="status"></span>
-  <ul class="search-suggestions" hidden aria-label="Suggested destinations and stays"></ul>
+  <ul id="searchSuggestions" class="search-suggestions" hidden aria-label="Suggested destinations and stays"></ul>
 </form>

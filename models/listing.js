@@ -12,7 +12,8 @@ const listingSchema = new Schema({
       filename: String,
     },
 
-  images: [{ _id: false, url: String, filename: String }],
+  images: [{ _id: false, url: String, filename: String }], isDemo: { type:Boolean, default:false },
+  amenities: [{type:String}], houseRules: [{type:String}],
   price: { type: Number, required: true },
   location: { type: String, required: true },
   country: { type: String, required: true  },

@@ -11,13 +11,9 @@
   let busy = false;
   function refresh() {
     const nights = Math.max(0, (fields.endDate.valueAsNumber - fields.startDate.valueAsNumber) / 86400000 || 0);
-    const breakfast = document.getElementById("breakfast").checked ? 200 * nights : 0;
-    const pickup = document.getElementById("pickup").checked ? 500 : 0;
-    const amount = rate * nights + (breakfast + pickup) * 100;
+    const amount = rate * nights;
     fields.expectedAmount.value = String(amount);
     document.getElementById("nightsCount").textContent=String(nights); const roomCost=document.getElementById("roomCost");if(roomCost)roomCost.textContent=currency.format(rate*nights/100);
-    document.getElementById("breakfastCost").textContent=currency.format(breakfast);
-    document.getElementById("pickupCost").textContent=currency.format(pickup);
     document.getElementById("totalPriceLabel").value=currency.format(amount/100);
     fields.startDate.setCustomValidity(fields.startDate.value&&fields.startDate.value<today?"Choose a current or future check-in date.":"");fields.endDate.min=fields.startDate.value?new Date(fields.startDate.valueAsNumber+86400000).toISOString().slice(0,10):today;fields.endDate.setCustomValidity(fields.startDate.value && fields.endDate.value && !nights ? "Choose a checkout date after check-in." : "");
     button.disabled = busy || !window.Razorpay || !configured;
@@ -28,7 +24,7 @@
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (busy || !window.Razorpay || !configured || !form.reportValidity()) return;
-    busy = true; refresh(); message.textContent = "Preparing payment…";
+    busy = true; refresh(); message.textContent = "Preparing paymentΓÇª";
     let verifying = false;
     try {
       const response = await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)) });
@@ -39,7 +35,7 @@
         ...order,
         modal: { ondismiss() { if (verifying) return; message.textContent = "Checkout closed. " + pending; busy = false; refresh(); } },
         handler: async result => {
-          verifying = true; message.textContent = "Verifying payment…";
+          verifying = true; message.textContent = "Verifying paymentΓÇª";
           try {
             const check = await fetch("/bookings/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(result) });
             const data = await check.json();

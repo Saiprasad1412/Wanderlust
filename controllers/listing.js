@@ -5,32 +5,22 @@ const ExpressError = require("../utils/ExpressError.js");
 
 const addRatings = require("../utils/addRatings.js");
 
-const {buildSearch,PAGE_SIZE,cleanText,escapeRegex}=require("../utils/staySearch");
-const {areaCoordinates}=require("../utils/areaCoordinates");
+const {buildSearch,PAGE_SIZE,cleanText,searchIntent,matchedTypes,bestCorrection,relevanceExpression}=require("../utils/staySearch");
+const {areaCoordinates}=require("../utils/areaCoordinates");const {amenityOptions,ruleOptions,normalizeKeys}=require("../utils/propertyFeatures");
 const {listingPhotos,uploadedPhotos,galleryRevision,editGallery}=require("../utils/listingPhotos");
 const localUploads=process.env.LOCAL_PREVIEW==="1"&&process.env.ATLAS_URL?.startsWith("mongodb://127.0.0.1:27219/");
 
-module.exports.listing = async (req, res) => {
-  const {filter,query,page:requested,sortSpec}=buildSearch(req.query);
-  const total=await Listing.countDocuments(filter);
-  const pages=Math.max(1,Math.ceil(total/PAGE_SIZE)),page=Math.min(requested,pages);
-  let allListings;
-  if(query.sort==="rating"){
-    allListings=await Listing.aggregate([
-      {$match:filter},
-      {$lookup:{from:"reviews",localField:"reviews",foreignField:"_id",as:"ratingDocs",pipeline:[{$project:{rating:1}}]}},
-      {$addFields:{ratingAverage:{$ifNull:[{$avg:"$ratingDocs.rating"},0]},ratingCount:{$size:"$ratingDocs"}}},
-      {$sort:{ratingAverage:-1,ratingCount:-1,_id:1}},{$skip:(page-1)*PAGE_SIZE},{$limit:PAGE_SIZE},
-      {$project:{ratingDocs:0,reviews:0}}
-    ]);
-  } else {
-    allListings=await Listing.find(filter).sort(sortSpec).skip((page-1)*PAGE_SIZE).limit(PAGE_SIZE).populate("reviews","rating").lean();
-    allListings.forEach(addRatings);
-  }
-  allListings.forEach(stay=>{stay.area=areaCoordinates(stay)});
-  res.render("listings/listing.ejs",{allListings,query,total,page,pages,pageSize:PAGE_SIZE,mapOpen:req.query.view==="map"});
+let cachedPlaces=null,placesUntil=0; async function getSearchPlaces(){if(cachedPlaces&&Date.now()<placesUntil)return cachedPlaces;cachedPlaces=await Listing.aggregate([{$match:{location:{$type:"string",$ne:""}}},{$group:{_id:{location:"$location",country:"$country"},count:{$sum:1}}},{$sort:{count:-1,"_id.location":1}},{$limit:150}]);placesUntil=Date.now()+60000;return cachedPlaces;}
+function ratingStages(minRating){return [{$lookup:{from:"reviews",localField:"reviews",foreignField:"_id",as:"ratingDocs",pipeline:[{$project:{rating:1}}]}},{$addFields:{ratingAverage:{$ifNull:[{$avg:"$ratingDocs.rating"},0]},ratingCount:{$size:"$ratingDocs"}}},...(minRating?[{$match:{ratingCount:{$gt:0},ratingAverage:{$gte:Number(minRating)}}}]:[])];}
+async function countMatches(filter,query){if(!query.minRating)return Listing.countDocuments(filter);const [row]=await Listing.aggregate([{$match:filter},...ratingStages(query.minRating),{$count:"total"}]);return row?.total||0;}
+module.exports.listing=async(req,res)=>{
+ let {filter,query,page:requested,sortSpec,terms}=buildSearch(req.query),total=await countMatches(filter,query),correctedFrom="";
+ if(!total&&terms.length===1&&query.search===terms[0]){const locations=await getSearchPlaces(),corrected=bestCorrection(query.search,locations.map(x=>x._id.location));if(corrected){const retry=buildSearch({...req.query,search:corrected});const count=await countMatches(retry.filter,retry.query);if(count){correctedFrom=query.search;({filter,query,terms,sortSpec}=retry);total=count;}}}
+ const pages=Math.max(1,Math.ceil(total/PAGE_SIZE)),page=Math.min(requested,pages),ratingNeeded=query.sort==="rating"||query.minRating,scoreNeeded=query.sort==="recommended"&&terms.length;let allListings;
+ if(ratingNeeded||scoreNeeded){allListings=await Listing.aggregate([{$match:filter},...(ratingNeeded?ratingStages(query.minRating):[]),...(scoreNeeded?[{$addFields:{searchScore:relevanceExpression(terms)}}]:[]),{$sort:query.sort==="rating"?{ratingAverage:-1,ratingCount:-1,_id:1}:scoreNeeded?{searchScore:-1,_id:-1}:sortSpec},{$skip:(page-1)*PAGE_SIZE},{$limit:PAGE_SIZE},{$project:{ratingDocs:0,searchScore:0}}]);if(!ratingNeeded){await Listing.populate(allListings,{path:"reviews",select:"rating"});allListings.forEach(addRatings);}}
+ else {allListings=await Listing.find(filter).sort(sortSpec).skip((page-1)*PAGE_SIZE).limit(PAGE_SIZE).populate("reviews","rating").lean();allListings.forEach(addRatings);}
+ allListings.forEach(stay=>stay.area=areaCoordinates(stay));res.render("listings/listing.ejs",{allListings,query,total,page,pages,pageSize:PAGE_SIZE,correctedFrom,mapOpen:query.view==="map"});
 };
-
 module.exports.create = async (req, res) => {
   res.render("./listings/new.ejs");
 }
@@ -39,7 +29,7 @@ module.exports.addListing = async (req, res) => {
   if (!req.files?.length) throw new ExpressError(400, "Upload at least one property photo."); const photos=uploadedPhotos(req.files,localUploads);
   const { category, image, images, ...fields } = req.body;
   const newListing = new Listing({ ...fields, category: category || undefined });
-  newListing.owner = req.user._id;
+  newListing.owner = req.user._id;newListing.amenities=normalizeKeys(req.body.amenities,amenityOptions);newListing.houseRules=normalizeKeys(req.body.houseRules,ruleOptions);
   newListing.image=photos[0]; newListing.images=photos;
   await newListing.save();
   req.flash("success", "New Listing Created!");
@@ -55,7 +45,12 @@ module.exports.show = async (req, res) => {
     req.flash("error", "Listing you requested for doesn't exist!");
     return res.redirect("/listing");
   }
-  const backUrl=typeof req.query.from==="string"&&(/^\/listing(?:\?|$)/.test(req.query.from))&&!/[\r\n\\]/.test(req.query.from)?req.query.from:"/listing";res.render("./listings/show.ejs", { listing, photos:listingPhotos(listing), area: areaCoordinates(listing), backUrl });
+  const backUrl=typeof req.query.from==="string"&&(/^\/listing(?:\?|$)/.test(req.query.from))&&!/[\\]/.test(req.query.from)?req.query.from:"/listing";const area=areaCoordinates(listing);let nearby=[];
+  if(area){const candidates=await Listing.find({_id:{$ne:listing._id},country:listing.country}).select("_id title price location country image").limit(250).lean();
+    const distance=(a,b)=>{const r=Math.PI/180,lat=(b[0]-a[0])*r,lon=(b[1]-a[1])*r,h=Math.sin(lat/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(lon/2)**2;return 6371*2*Math.asin(Math.sqrt(Math.min(1,h)))};
+    nearby=candidates.map(s=>({id:String(s._id),title:s.title,price:s.price,city:s.location,image:s.image?.url||"",coordinates:areaCoordinates(s)})).filter(s=>s.coordinates).map(s=>({...s,distance:distance(area,s.coordinates)})).filter(s=>s.distance<=160).sort((a,b)=>a.distance-b.distance).slice(0,12);
+  }
+  res.render("./listings/show.ejs",{listing,photos:listingPhotos(listing),area,backUrl,nearby});
 }
 
 module.exports.edit = async (req, res) => {
@@ -70,7 +65,7 @@ module.exports.edit = async (req, res) => {
 
 module.exports.update = async (req, res) => {
   const { id } = req.params;
-  const { category, image, images, ...fields } = req.body.listing;
+  const { category, image, images, ...fields } = req.body.listing;if(req.body.featuresPresent==="yes"){fields.amenities=normalizeKeys(fields.amenities,amenityOptions);fields.houseRules=normalizeKeys(fields.houseRules,ruleOptions);}
   const existing=await Listing.findOne({_id:id,owner:req.user._id});
   if(!existing)throw new ExpressError(404,"Listing not found");
   if(req.body.photoOrder!==undefined||req.files?.length){
@@ -96,20 +91,26 @@ module.exports.delete = async (req, res) => {
 }
 
 
-module.exports.suggestions = async (req,res) => {
-  const q=cleanText(req.query.q);
-  if(q.length<2)return res.json([]);
-  try{
-    const {filter}=buildSearch({search:q});
-    const results=await Listing.find(filter).select("_id title location country category price").limit(18).lean();
-    const destinations=new Map();
-    for(const stay of results){
-      const place=[stay.location,stay.country].filter(Boolean).join(", ");
-      if(!destinations.has(place)) destinations.set(place,{type:"destination",title:place,search:stay.location,subtitle:"Explore stays in this destination"});
-    }
-    const properties=results.slice(0,5).map(stay=>({type:"property",_id:stay._id,title:stay.title,location:stay.location,subtitle:[stay.location,stay.country].filter(Boolean).join(", ")}));
-    res.json([...destinations.values()].slice(0,5).concat(properties));
-  }catch(err){console.error("Suggestion lookup failed");res.status(500).json([])}
+module.exports.suggestions = async(req,res)=>{
+ const q=cleanText(req.query.q),intent=searchIntent(q);
+ try{
+   const types=matchedTypes(q).slice(0,6).map(t=>({type:"category",title:t.title,category:t.category,subtitle:"Browse this stay type",search:intent.terms.length>1?q:""}));
+   const [results,places]=await Promise.all([
+     q.length>=2?Listing.find(buildSearch({search:q}).filter).select("_id title location country category price").limit(18).lean():Promise.resolve([]),
+     getSearchPlaces()
+   ]);
+   const destinations=new Map();
+   for(const stay of results){const name=[stay.location,stay.country].filter(Boolean).join(", "); if(!destinations.has(name))destinations.set(name,{type:"destination",title:name,search:stay.location,subtitle:"Explore stays in this destination"});}
+   if(q.length<2){for(const place of places.slice(0,4)){const name=[place._id.location,place._id.country].filter(Boolean).join(", ");destinations.set(name,{type:"destination",title:name,search:place._id.location,subtitle:place.count+" "+(place.count===1?"stay":"stays")});}}
+   const properties=results.slice(0,5).map(stay=>({type:"property",_id:stay._id,title:stay.title,subtitle:[stay.location,stay.country].filter(Boolean).join(", ")+" · ₹"+Number(stay.price).toLocaleString("en-IN")+"/night"}));
+   const other=[];
+   if(q.length>=2){if(!results.length){const corrected=bestCorrection(q,places.map(p=>p._id.location));if(corrected)other.push({type:"correction",title:"Did you mean "+corrected+"?",search:corrected,subtitle:"Try this destination or stay type"});}
+    if(intent.maxPrice||intent.minPrice)other.push({type:"budget",title:"Search within your budget",search:q,subtitle:(intent.minPrice?"From ₹"+intent.minPrice+" ":"")+(intent.maxPrice?"Up to ₹"+intent.maxPrice:"")});
+    else if(/budget|cheap|affordable/i.test(q))other.push({type:"budget",title:"Stays under ₹3,000",search:"under 3000",subtitle:"Suggested budget filter"});
+    other.push({type:"search",title:"Search for "+q,search:q,subtitle:"View matching stays"});
+   }
+   res.json([...destinations.values()].slice(0,4).concat(types.slice(0,4),properties,other));
+ }catch(error){console.error("Suggestion lookup failed",error.message);res.status(500).json([])}
 };
 
 module.exports.myListings = async (req, res) => {

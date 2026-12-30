@@ -4,16 +4,16 @@ const crypto = require("node:crypto");
 const { quote, matches, validSignature } = require("../utils/payments");
 const sign = (data, secret) => crypto.createHmac("sha256", secret).update(data).digest("hex");
 const stay = { startDate: "2090-01-01", endDate: "2090-01-03", adults: "1",
-  fullName: "Guest", addons: ["breakfast","pickup"], totalPrice: 1 };
-const paid = { id: "pay_123", order_id: "order_123", amount: 290050, currency: "INR",
+  fullName: "Guest", addons: [], totalPrice: 1 };
+const paid = { id: "pay_123", order_id: "order_123", amount: 200050, currency: "INR",
   status: "captured", captured: true, method: "upi" };
 
-test("server pricing ignores client total and includes fractional rupees and extras", () => {
-  assert.equal(quote(stay, 1000.25).amount, 290050);
+test("server pricing ignores client total and quotes fractional nightly rates without extras", () => {
+  assert.equal(quote(stay, 1000.25).amount, 200050);
 });
 test("reject invalid calendar dates, guests and extras", () => {
   for (const patch of [{endDate: stay.startDate}, {startDate:"2090-02-30"}, {adults:0},
-    {addons:["other"]}, {addons:["pickup","pickup"]}, {startDate:"2000-01-01"}])
+    {addons:["other"]}, {addons:["breakfast"]}, {addons:["pickup"]}, {addons:["pickup","pickup"]}, {startDate:"2000-01-01"}])
     assert.throws(() => quote({...stay, ...patch}, 100));
 });
 test("signature covers exact bytes and uses the appropriate secret", () => {
@@ -73,7 +73,7 @@ test("HTTP checkout, ownership, signed recovery, duplicate callbacks and cancell
   const url = "http://127.0.0.1:" + server.address().port + "/bookings/";
   const post = (path, body, headers={}) => fetch(url+path, {method:"POST",
     headers:{"content-type":"application/json", ...headers}, body:JSON.stringify(body)});
-  const input = {...stay, listingId:String(listing._id), expectedAmount:"290050"};
+  const input = {...stay, listingId:String(listing._id), expectedAmount:"200050"};
   assert.equal((await post("checkout",{...input, expectedAmount:"1"})).status,409);
   assert.equal((await post("checkout",input)).status,200);
   const b = await Booking.findOne();

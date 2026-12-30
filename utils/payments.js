@@ -7,7 +7,7 @@ function validSignature(data, signature, secret) {
 }
 
 function quote(body, price, now = new Date()) {
-  const invalid = () => { throw new RangeError("Check dates, guest counts, name and extras."); };
+  const invalid = () => { throw new RangeError("Check dates, guest counts and name. Optional extras are not supported."); };
   function date(value) {
     if (typeof value !== "string" || !/^\d{4}-\d\d-\d\d$/.test(value)) invalid();
     const d = new Date(value);
@@ -25,12 +25,11 @@ function quote(body, price, now = new Date()) {
   if (body.startDate < today || nights < 1) invalid();
   const guests = { adults: count(body.adults, 1), children: count(body.children || 0, 0) };
   const addons = [].concat(body.addons ?? []);
-  if (new Set(addons).size !== addons.length || addons.some(a => !["breakfast","pickup"].includes(a))) invalid();
+  if (addons.length) invalid();
   const fullName = typeof body.fullName === "string" && body.fullName.trim();
   if (!fullName || fullName.length > 150) invalid();
   const rate = Math.round(price * 100);
-  const amount = nights * (rate + (addons.includes("breakfast") ? 20000 : 0))
-    + (addons.includes("pickup") ? 50000 : 0);
+  const amount = nights * rate;
   if (rate <= 0 || !Number.isSafeInteger(amount)) invalid();
   return { startDate, endDate, guests, addons, fullName, amount, totalPrice: amount / 100 };
 }

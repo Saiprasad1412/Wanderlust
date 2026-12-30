@@ -5,7 +5,7 @@
     <a class="property-back" href="<%= backUrl %>"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to stays</a>
     <div class="property-title-row"><h1 class="mt-2"><%= listing.title %></h1><a class="property-map-link" href="#area-map"><i class="bi bi-map" aria-hidden="true"></i> Show on map <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a></div>
     <p><i class="bi bi-geo-alt" aria-hidden="true"></i> <%= listing.location %>, <%= listing.country %>
-      <% if (reviews.length) { %> · <a href="#guest-reviews"><i class="bi bi-star-fill" aria-hidden="true"></i> <%= (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1) %> (<%= reviews.length %> <%= reviews.length === 1 ? 'review' : 'reviews' %>)</a><% } %>
+      <% if (reviews.length) { %> &middot; <a href="#guest-reviews"><i class="bi bi-star-fill" aria-hidden="true"></i> <%= (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1) %> (<%= reviews.length %> <%= reviews.length === 1 ? 'review' : 'reviews' %>)</a><% } %>
     </p>
   </header>
   <% if (owner) { %>
@@ -22,12 +22,12 @@
   <% } %>
   <div class="property-top" id="photos"><%- include("../includes/property-photos", { listing, photos }) %>
     <aside class="panel booking-panel" aria-label="Book this stay">
-      <p class="mb-2"><strong>₹<%= listing.price.toLocaleString('en-IN') %></strong> <span class="text-muted">per night</span></p>
+      <p class="mb-2"><strong>&#8377;<%= listing.price.toLocaleString('en-IN') %></strong> <span class="text-muted">per night</span></p>
       <div class="booking-actions">
         <form class="stay-book-form" data-nightly-rate="<%= listing.price %>" action="/bookings/new/<%= listing._id %>" method="GET">
   <div class="stay-book-dates"><label>Check-in<input type="date" name="startDate" class="form-control" required></label><label>Check-out<input type="date" name="endDate" class="form-control" required></label></div>
   <label>Adults<select name="adults" class="form-select"><% for(let guests=1;guests<=8;guests++){ %><option value="<%= guests %>" <%= guests===2?'selected':'' %>><%= guests %> <%= guests===1?'adult':'adults' %></option><% } %></select></label>
-  <div class="stay-estimate" aria-live="polite" hidden><div><span id="stayNightCount"></span><strong id="stayNightTotal"></strong></div><small>Estimated room total. Optional extras shown at checkout.</small></div><button class="btn btn-primary w-100" type="submit">Reserve this stay <i class="bi bi-arrow-right"></i></button>
+  <div class="stay-estimate" aria-live="polite" hidden><div><span id="stayNightCount"></span><strong id="stayNightTotal"></strong></div><small>Estimated total for your selected dates.</small></div><button class="btn btn-primary w-100" type="submit">Reserve this stay <i class="bi bi-arrow-right"></i></button>
 </form>
 
       </div>
@@ -39,29 +39,24 @@
       <% } %>
     </aside>
   </div><div class="detail-copy property-description">
-      <section>
-        <h2>About this stay</h2>
-        <% if (listing.owner) { %><p class="text-muted">Hosted by <strong><%= listing.owner.username %></strong></p><% } %>
-        <p class="review-copy"><%= listing.description %></p>
-      </section>
-      <section>
-        <h2>Amenities and house rules</h2>
-        <p class="mb-0 text-muted">The host hasn’t provided a separate list of amenities, house rules or cancellation terms. Check the description or <a href="/contact">contact support</a> before booking.</p>
-      </section>
-      <section>
-        <h2 id="area-map">Where you’ll be</h2>
-        <p><%= listing.location %>, <%= listing.country %> · Approximate area, not the exact property address.</p>
-        <div class="map-instructions"><i class="bi bi-arrows-move" aria-hidden="true"></i> Drag to explore · scroll or pinch to zoom.</div><div id="map" class="stay-map" data-location="<%= listing.location %>, <%= listing.country %>" data-area="<%= JSON.stringify(area) %>" aria-label="Map of the surrounding area">
-          <p class="map-status" id="mapStatus" role="status">Loading area map…</p>
+      <section class="detail-section about-stay"><span class="detail-eyebrow">YOUR ACCOMMODATION</span><h2>About this stay</h2>
+      <% if(listing.owner){ %><div class="host-intro"><span class="host-avatar"><%= listing.owner.username.charAt(0).toUpperCase() %></span><div><strong>Hosted by <%= listing.owner.username %></strong><small>Property host</small></div></div><% } %>
+      <p class="review-copy"><%= listing.description %></p><% if(listing.isDemo){ %><span class="demo-catalog-note">Demo accommodation · illustrative photos and prices</span><% } %></section>
+      <section class="detail-section"><span class="detail-eyebrow">COMFORTS & CONVENIENCES</span><h2>What this stay offers</h2><% const availableAmenities=amenityOptions.filter(a=>listing.amenities?.includes(a.key));if(availableAmenities.length){ %><div class="property-features"><% for(const a of availableAmenities){ %><div class="property-feature"><span><i class="bi bi-<%= a.icon %>"></i></span><strong><%= a.label %></strong></div><% } %></div><% }else{ %><p class="text-muted">The host hasn't listed amenities yet.</p><% } %></section>
+      <section class="detail-section"><span class="detail-eyebrow">GOOD TO KNOW</span><h2>House rules</h2><% const rules=ruleOptions.filter(a=>listing.houseRules?.includes(a.key));if(rules.length){ %><ul class="property-rules"><% for(const a of rules){ %><li><i class="bi bi-<%= a.icon %>"></i><span><%= a.label %></span></li><% } %></ul><% }else{ %><p class="text-muted">The host hasn't specified house rules yet.</p><% } %></section>      <section>
+        <h2 id="area-map">Where you'll be</h2>
+        <p><%= listing.location %>, <%= listing.country %> &middot; Approximate area, not the exact property address.</p>
+        <span class="visually-hidden" data-map-provider role="status">Loading map</span><div id="map" class="stay-map" data-id="<%= listing._id %>" data-title="<%= listing.title %>" data-image="<%= listing.image?.url || "" %>" data-price="<%= listing.price %>" data-nearby="<%= JSON.stringify(nearby||[]) %>" data-location="<%= listing.location %>, <%= listing.country %>" data-area="<%= JSON.stringify(area) %>" aria-label="Map of the surrounding area">
+          <p class="map-status" id="mapStatus" role="status">Loading area map...</p>
         </div>
         <a id="directions-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=<%= encodeURIComponent(listing.location + ', ' + listing.country) %>" target="_blank" rel="noopener" class="btn btn-outline-primary mt-3">Directions in Google Maps <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
       </section>
       <section id="guest-reviews">
-        <h2>Guest reviews</h2>
+        <span class="detail-eyebrow">THE GUEST EXPERIENCE</span><h2>Guest reviews</h2><% if(reviews.length){ %><div class="review-overview"><strong><i class="bi bi-star-fill"></i> <%= (reviews.reduce((sum,r)=>sum+r.rating,0)/reviews.length).toFixed(1) %></strong><span>Based on <%= reviews.length %> guest <%= reviews.length===1?"review":"reviews" %></span></div><% } %>
         <% if (!reviews.length) { %><p class="text-muted">No reviews yet.</p><% } %>
         <div class="d-grid gap-3" id="reviewList">
           <% reviews.forEach((review, index) => { %>
-            <article class="panel" <%- index >= 8 ? 'data-more-item' : '' %>>
+            <article class="panel guest-review-card" <%- index >= 8 ? 'data-more-item' : '' %>>
               <h3 class="h6"><%= review.author?.username || 'Former member' %></h3>
               <p class="stay-rating"><i class="bi bi-star-fill" aria-hidden="true"></i> <%= review.rating %> out of 5</p>
               <p class="review-copy mb-2"><%= review.comment %></p>
@@ -92,6 +87,6 @@
       </section>
     </div>
 </div>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css"><script defer src="/vendor/maplibre/maplibre-gl.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-<script src="/js/map.js" defer></script><script src="/js/stay-book.js" defer></script>
+<link rel="stylesheet" href="/js/openmap-bundle.css"><script src="/js/openmap-bundle.js" defer></script><script src="/js/map-engine.js" defer></script><script src="/js/map.js" defer></script><script src="/js/stay-book.js" defer></script>

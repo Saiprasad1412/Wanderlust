@@ -1,19 +1,23 @@
-const CATEGORIES=new Set(["beach","mountain","city","heritage","adventure","forest"]);
+const {amenityOptions,normalizeKeys}=require("./propertyFeatures");
+const TYPES=[["beach","Beach stays",["beach","coast","coastal","seaside","ocean"]],["mountain","Mountain stays",["mountain","mountains","hill","hills","hilltop","hillside"]],["city","City stays",["city","urban","apartment","apartments","serviced"]],["heritage","Heritage stays",["heritage","historic","haveli","palace"]],["adventure","Adventure stays",["adventure","camp","camping","hostel","trek"]],["forest","Forest stays",["forest","jungle","wildlife","treehouse","nature"]]].map(([category,title,words])=>({category,title,words}));
+const CATEGORIES=new Set(TYPES.map(t=>t.category));
+const SYNONYMS=[["bangalore","bengaluru"],["bombay","mumbai"],["madras","chennai"],["pondicherry","puducherry"],["trivandrum","thiruvananthapuram"],["banaras","varanasi"],["vizag","visakhapatnam"],["alleppey","alappuzha"],["cochin","kochi"],["ooty","udhagamandalam"],...TYPES.map(t=>t.words)];
 const SORTS={price_asc:{price:1,_id:1},price_desc:{price:-1,_id:1},newest:{_id:-1},recommended:{_id:-1}};
-const PAGE_SIZE=24;
-function escapeRegex(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
-function cleanText(v){return typeof v==="string"?v.trim().replace(/\s+/g," ").slice(0,100):""}
+const PAGE_SIZE=24,FILLERS=new Set("show find me in near around at for the a an stay stays accommodation accommodations hotel hotels property properties room rooms with and please".split(" "));
+function escapeRegex(s){return s.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,"\\$&")}
+function cleanText(v){return typeof v==="string"?v.normalize("NFKC").trim().replace(/\s+/g," ").slice(0,100):""}
 function price(v){return typeof v==="string"&&/^\d{1,7}$/.test(v)?v:""}
-function buildSearch(q={}){
- const search=cleanText(q.search),category=CATEGORIES.has(q.category)?q.category:"";
- const sort=typeof q.sort==="string"&&(q.sort==="rating"||Object.hasOwn(SORTS,q.sort))?q.sort:"recommended";
- const minPrice=price(q.minPrice),maxPrice=price(q.maxPrice);
- const filter={};
- const terms=search.split(" ").filter(Boolean).slice(0,6);
- if(terms.length)filter.$and=terms.map(term=>({$or:["title","location","country","category"].map(field=>({[field]:new RegExp(escapeRegex(term),"i")}))}));
- if(category)filter.category=category;
- if(minPrice||maxPrice){filter.price={};if(minPrice)filter.price.$gte=+minPrice;if(maxPrice)filter.price.$lte=+maxPrice}
- const page=typeof q.page==="string"&&/^\d{1,4}$/.test(q.page)?Math.max(1,Number(q.page)):1;
- return {filter,query:{search,category,sort,minPrice,maxPrice},page,sortSpec:SORTS[sort]||SORTS.recommended};
-}
-module.exports={buildSearch,PAGE_SIZE,cleanText,escapeRegex};
+function amount(raw,k){const n=Number(raw.replace(/,/g,""))*(k?1000:1);return Number.isSafeInteger(n)&&n>=0&&n<=9999999?String(n):""}
+function searchIntent(raw){const search=cleanText(raw);let text=search,minPrice="",maxPrice="";
+ text=text.replace(/\b(?:under|below|up to|less than|max(?:imum)?|budget(?: of)?)\s*(?:\u20b9|rs\.?|inr)?\s*(\d[\d,]*(?:\.\d+)?)\s*(k)?\b/gi,(_,n,k)=>{maxPrice=amount(n,k);return " "});
+ text=text.replace(/\b(?:above|over|at least|min(?:imum)?)\s*(?:\u20b9|rs\.?|inr)?\s*(\d[\d,]*(?:\.\d+)?)\s*(k)?\b/gi,(_,n,k)=>{minPrice=amount(n,k);return " "});
+ text=text.replace(/(?:^|\s)(?:\u20b9|rs\.?|inr)\s*(\d[\d,]*(?:\.\d+)?)\s*(k)?\b/gi,(_,n,k)=>{if(!maxPrice&&!minPrice)maxPrice=amount(n,k);return " "});
+ const terms=text.trim().split(/\s+/).filter(t=>t&&!FILLERS.has(t.toLowerCase())).slice(0,6);return {search,terms,minPrice,maxPrice};}
+function termRegex(term){const group=SYNONYMS.find(x=>x.includes(term.toLowerCase()));return new RegExp((group||[term]).map(escapeRegex).join("|"),"i")}
+function buildSearch(q={}){const intent=searchIntent(q.search),search=intent.search,category=CATEGORIES.has(q.category)?q.category:"",sort=typeof q.sort==="string"&&(q.sort==="rating"||Object.hasOwn(SORTS,q.sort))?q.sort:"recommended",minPrice=price(q.minPrice)||intent.minPrice,maxPrice=price(q.maxPrice)||intent.maxPrice,amenities=normalizeKeys(q.amenities,amenityOptions),minRating=["3","4","4.5","5"].includes(q.minRating)?q.minRating:"",view=q.view==="map"?"map":"";
+ const filter={};if(intent.terms.length)filter.$and=intent.terms.map(term=>({$or:["title","location","country","category","description"].map(field=>({[field]:termRegex(term)}))}));if(category)filter.category=category;if(amenities.length)filter.amenities={$all:amenities};if(minPrice||maxPrice){filter.price={};if(minPrice)filter.price.$gte=+minPrice;if(maxPrice)filter.price.$lte=+maxPrice}const page=typeof q.page==="string"&&/^\d{1,4}$/.test(q.page)?Math.max(1,Number(q.page)):1;return {filter,query:{search,category,sort,minPrice,maxPrice,amenities:amenities.join(","),minRating,view},page,sortSpec:SORTS[sort]||SORTS.recommended,terms:intent.terms};}
+function distance(a,b){const d=Array.from({length:a.length+1},(_,i)=>Array.from({length:b.length+1},(_,j)=>i===0?j:j===0?i:0));for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+Number(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
+function bestCorrection(query,locations){const normalized=cleanText(query).toLowerCase();if(!/^[a-z ]{3,35}$/.test(normalized))return "";const candidates=[...new Set([...locations,...TYPES.map(t=>t.category)].filter(x=>typeof x==="string"&&x.trim()))];let best="",min=Infinity;for(const value of candidates){const name=value.toLowerCase();if(name===normalized)return "";const score=distance(normalized,name);if(score<min){min=score;best=value}else if(score===min&&best!==value)best=""}return min<=(normalized.length>=6?2:1)?best:"";}
+function matchedTypes(q){const tokens=searchIntent(q).terms.map(x=>x.toLowerCase());return tokens.length?TYPES.filter(t=>tokens.some(token=>t.words.some(word=>word===token||(token.length>=2&&word.startsWith(token))))):TYPES;}
+function relevanceExpression(terms){return {$add:terms.flatMap(term=>[["title",7],["location",6],["category",3],["country",1],["description",1]].map(([field,weight])=>({$cond:[{$regexMatch:{input:{$ifNull:["$"+field,""]},regex:termRegex(term).source,options:"i"}},weight,0]})))}}
+module.exports={buildSearch,PAGE_SIZE,cleanText,escapeRegex,searchIntent,matchedTypes,bestCorrection,relevanceExpression};

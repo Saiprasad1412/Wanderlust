@@ -23,11 +23,6 @@
         <div class="checkout-section-heading"><span class="checkout-icon"><i class="bi bi-person" aria-hidden="true"></i></span><div><h2>Guest details</h2><p>Enter the primary guest's name for the booking.</p></div></div>
         <label class="form-label" for="fullName">Full name</label><input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="150" class="form-control" placeholder="Enter full name" required>
       </section>
-      <fieldset class="checkout-section extras-section">
-        <legend class="visually-hidden">Optional extras</legend><div class="checkout-section-heading"><span class="checkout-icon"><i class="bi bi-stars" aria-hidden="true"></i></span><div><h2>Make it yours</h2><p>Optional extras for your stay.</p></div></div>
-        <label class="checkout-extra" for="breakfast"><span class="extra-icon"><i class="bi bi-cup-hot" aria-hidden="true"></i></span><span class="extra-copy"><strong>Breakfast</strong><small>&#8377;200 per night</small></span><input class="form-check-input" type="checkbox" name="addons" value="breakfast" id="breakfast"></label>
-        <label class="checkout-extra" for="pickup"><span class="extra-icon"><i class="bi bi-car-front" aria-hidden="true"></i></span><span class="extra-copy"><strong>Airport pickup</strong><small>&#8377;500 one-time</small></span><input class="form-check-input" type="checkbox" name="addons" value="pickup" id="pickup"></label>
-      </fieldset>
     </div>
     <aside class="checkout-aside">
       <section class="checkout-order">
@@ -37,8 +32,8 @@
         </div>
         <div class="order-costs">
           <h2>Price details</h2>
-          <dl><div><dt>&#8377;<%= listing.price.toLocaleString('en-IN') %> × <span id="nightsCount">0</span> nights</dt><dd id="roomCost">&#8377;0</dd></div><div><dt>Breakfast</dt><dd id="breakfastCost">&#8377;0</dd></div><div><dt>Airport pickup</dt><dd id="pickupCost">&#8377;0</dd></div></dl>
-          <div class="order-total"><div><strong>Total (INR)</strong><small>Includes selected extras</small></div><output id="totalPriceLabel" for="startDate endDate breakfast pickup" aria-live="polite">&#8377;0</output></div>
+          <dl><div><dt>&#8377;<%= listing.price.toLocaleString('en-IN') %> x <span id="nightsCount">0</span> nights</dt><dd id="roomCost">&#8377;0</dd></div></dl>
+          <div class="order-total"><div><strong>Total (INR)</strong><small>For your selected dates</small></div><output id="totalPriceLabel" for="startDate endDate" aria-live="polite">&#8377;0</output></div>
         </div>
         <label class="checkout-agreement" for="agree"><input type="checkbox" id="agree" class="form-check-input" required><span>I've reviewed my trip details and total.</span></label>
         <button type="submit" class="btn btn-primary checkout-pay" disabled><i class="bi bi-lock" aria-hidden="true"></i> Continue to secure payment <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
