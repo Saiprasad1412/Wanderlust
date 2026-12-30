@@ -153,7 +153,7 @@ app.use("/bookings", bookingRoutes);
 
 app.get("/", wrapAsync(async (req, res) => {
   const [allListings,destinations] = await Promise.all([
-    Listing.find({}).sort({_id:-1}).limit(16).populate("reviews","rating").lean(),
+    Listing.find({}).sort({_id:-1}).limit(16).populate("reviews","rating isSample").lean(),
     Listing.aggregate([
       {$match:{location:{$type:"string",$ne:""},country:{$type:"string",$ne:""}}},
       {$sort:{_id:-1}},{$group:{_id:{location:"$location",country:"$country"},count:{$sum:1}}},

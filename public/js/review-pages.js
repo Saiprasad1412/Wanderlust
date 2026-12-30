@@ -6,7 +6,7 @@
  function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
  function card(r){
    const article=node("article","panel guest-review-card"),person=node("div","review-person"),avatar=node("span","review-avatar",(r.author||"Guest").charAt(0).toUpperCase()),meta=node("div"),name=node("h3","h6",r.author),date=node("small",null,r.date?new Date(r.date).toLocaleDateString("en-IN",{month:"short",year:"numeric"}):"Guest review");
-   meta.append(name,date);person.append(avatar,meta);
+   meta.append(name);if(r.isSample)meta.append(node("small","sample-rating-label","Sample review"));meta.append(date);person.append(avatar,meta);
    const rating=node("p","review-stars");rating.setAttribute("aria-label",r.rating+" out of 5");
    for(let i=1;i<=5;i++){const star=node("i","bi bi-star"+(i<=r.rating?"-fill":""));star.setAttribute("aria-hidden","true");rating.append(star)}rating.append(node("span",null,r.rating+"/5"));
    article.append(person,rating,node("p","review-copy",r.comment));

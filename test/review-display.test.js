@@ -59,3 +59,11 @@ test("large review sets are aggregated and served in bounded, filterable pages",
  assert.equal((await fetch(url.replace(stay.id,new mongoose.Types.ObjectId().toString()))).status,404);
  await assert.rejects(review.deleteReview({params:{id:stay.id,reviewId:first.reviews[0].id},user:{_id:new mongoose.Types.ObjectId()}},{}),e=>e.status===404);
 });
+test("sample seed covers each fictional stay with four or five deterministic, labeled reviews",async()=>{
+ const {samplePlan}=require("../init/demo-review-seed.cjs"),stays=Array.from({length:61},(_,i)=>({_id:"stay-"+i,category:"city"})),plan=samplePlan(stays);
+ assert.equal(plan.length,61);assert.equal(plan.flatMap(x=>x.entries).length,274);assert(plan.every(x=>x.entries.length>=4&&x.entries.length<=5));assert.equal(new Set(plan.flatMap(x=>x.entries.map(r=>r.sampleKey))).size,274);
+ const template=path.resolve(__dirname,"../views/includes/stay-card.ejs");
+ const listing={_id:"test",title:"Sample",image:{url:"/example.png"},location:"Hyderabad",country:"India",price:4200,ratingAverage:4.5,ratingCount:4,ratingSampleCount:4};
+ const html=await ejs.renderFile(template,{listing,currUser:null});
+ assert.match(html,/sample-rating-label/);assert.match(html,/Includes illustrative sample reviews/);
+});

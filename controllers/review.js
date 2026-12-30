@@ -22,7 +22,7 @@ module.exports.createReview = async (req, res) => {
 module.exports.getReviews = async (req,res)=>{
  const id=req.params.id;if(!mongoose.isValidObjectId(id)||!await Listing.exists({_id:id}))return res.status(404).json({error:"Stay not found"});
  const result=await reviewPages.readPage(new mongoose.Types.ObjectId(id),req.query);
- res.set("Cache-Control","private, no-store").json({...result,reviews:result.reviews.map(r=>({id:String(r._id),rating:r.rating,comment:r.comment,date:r.created_at,author:r.author?.username||"Former member",canDelete:!!(req.user&&r.author&&String(r.author._id)===String(req.user._id))}))});
+ res.set("Cache-Control","private, no-store").json({...result,reviews:result.reviews.map(r=>({id:String(r._id),rating:r.rating,comment:r.comment,date:r.created_at,isSample:!!r.isSample,author:r.author?.username||"Former member",canDelete:!!(!r.isSample&&req.user&&r.author&&String(r.author._id)===String(req.user._id))}))});
 };
 module.exports.deleteReview = async (req, res) => {
  const {id,reviewId}=req.params;

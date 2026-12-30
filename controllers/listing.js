@@ -11,14 +11,14 @@ const {listingPhotos,uploadedPhotos,galleryRevision,editGallery}=require("../uti
 const localUploads=process.env.LOCAL_PREVIEW==="1"&&process.env.ATLAS_URL?.startsWith("mongodb://127.0.0.1:27219/");
 
 let cachedPlaces=null,placesUntil=0; async function getSearchPlaces(){if(cachedPlaces&&Date.now()<placesUntil)return cachedPlaces;cachedPlaces=await Listing.aggregate([{$match:{location:{$type:"string",$ne:""}}},{$group:{_id:{location:"$location",country:"$country"},count:{$sum:1}}},{$sort:{count:-1,"_id.location":1}},{$limit:150}]);placesUntil=Date.now()+60000;return cachedPlaces;}
-function ratingStages(minRating){return [{$lookup:{from:"reviews",localField:"reviews",foreignField:"_id",as:"ratingDocs",pipeline:[{$project:{rating:1}}]}},{$addFields:{ratingAverage:{$ifNull:[{$avg:"$ratingDocs.rating"},0]},ratingCount:{$size:"$ratingDocs"}}},...(minRating?[{$match:{ratingCount:{$gt:0},ratingAverage:{$gte:Number(minRating)}}}]:[])];}
+function ratingStages(minRating){return [{$lookup:{from:"reviews",localField:"reviews",foreignField:"_id",as:"ratingDocs",pipeline:[{$project:{rating:1,isSample:1}}]}},{$addFields:{ratingAverage:{$ifNull:[{$avg:"$ratingDocs.rating"},0]},ratingCount:{$size:"$ratingDocs"},ratingSampleCount:{$size:{$filter:{input:"$ratingDocs",as:"review",cond:{$eq:["$$review.isSample",true]}}}}}},...(minRating?[{$match:{ratingCount:{$gt:0},ratingAverage:{$gte:Number(minRating)}}}]:[])];}
 async function countMatches(filter,query){if(!query.minRating)return Listing.countDocuments(filter);const [row]=await Listing.aggregate([{$match:filter},...ratingStages(query.minRating),{$count:"total"}]);return row?.total||0;}
 module.exports.listing=async(req,res)=>{
  let {filter,query,page:requested,sortSpec,terms}=buildSearch(req.query),total=await countMatches(filter,query),correctedFrom="";
  if(!total&&terms.length===1&&query.search===terms[0]){const locations=await getSearchPlaces(),corrected=bestCorrection(query.search,locations.map(x=>x._id.location));if(corrected){const retry=buildSearch({...req.query,search:corrected});const count=await countMatches(retry.filter,retry.query);if(count){correctedFrom=query.search;({filter,query,terms,sortSpec}=retry);total=count;}}}
  const pages=Math.max(1,Math.ceil(total/PAGE_SIZE)),page=Math.min(requested,pages),ratingNeeded=query.sort==="rating"||query.minRating,scoreNeeded=query.sort==="recommended"&&terms.length;let allListings;
- if(ratingNeeded||scoreNeeded){allListings=await Listing.aggregate([{$match:filter},...(ratingNeeded?ratingStages(query.minRating):[]),...(scoreNeeded?[{$addFields:{searchScore:relevanceExpression(terms)}}]:[]),{$sort:query.sort==="rating"?{ratingAverage:-1,ratingCount:-1,_id:1}:scoreNeeded?{searchScore:-1,_id:-1}:sortSpec},{$skip:(page-1)*PAGE_SIZE},{$limit:PAGE_SIZE},{$project:{ratingDocs:0,searchScore:0}}]);if(!ratingNeeded){await Listing.populate(allListings,{path:"reviews",select:"rating"});allListings.forEach(addRatings);}}
- else {allListings=await Listing.find(filter).sort(sortSpec).skip((page-1)*PAGE_SIZE).limit(PAGE_SIZE).populate("reviews","rating").lean();allListings.forEach(addRatings);}
+ if(ratingNeeded||scoreNeeded){allListings=await Listing.aggregate([{$match:filter},...(ratingNeeded?ratingStages(query.minRating):[]),...(scoreNeeded?[{$addFields:{searchScore:relevanceExpression(terms)}}]:[]),{$sort:query.sort==="rating"?{ratingAverage:-1,ratingCount:-1,_id:1}:scoreNeeded?{searchScore:-1,_id:-1}:sortSpec},{$skip:(page-1)*PAGE_SIZE},{$limit:PAGE_SIZE},{$project:{ratingDocs:0,searchScore:0}}]);if(!ratingNeeded){await Listing.populate(allListings,{path:"reviews",select:"rating isSample"});allListings.forEach(addRatings);}}
+ else {allListings=await Listing.find(filter).sort(sortSpec).skip((page-1)*PAGE_SIZE).limit(PAGE_SIZE).populate("reviews","rating isSample").lean();allListings.forEach(addRatings);}
  allListings.forEach(stay=>stay.area=areaCoordinates(stay));res.render("listings/listing.ejs",{allListings,query,total,page,pages,pageSize:PAGE_SIZE,correctedFrom,mapOpen:query.view==="map"});
 };
 module.exports.create = async (req, res) => {
@@ -114,7 +114,7 @@ module.exports.suggestions = async(req,res)=>{
 };
 
 module.exports.myListings = async (req, res) => {
-  const listings = await Listing.find({ owner: req.user._id }).populate("reviews", "rating").lean();
+  const listings = await Listing.find({ owner: req.user._id }).populate("reviews", "rating isSample").lean();
   listings.forEach(addRatings);
   res.render("user/myListings", { listings });
 };

@@ -1,8 +1,14 @@
-<% for (const [messages, tone, icon] of [[success, 'success', 'check-circle'], [error, 'danger', 'exclamation-circle']]) { %>
-  <% for (const message of messages || []) { %>
-    <div class="alert alert-<%= tone %> alert-dismissible fade show flash-alert" role="<%= tone === 'danger' ? 'alert' : 'status' %>">
-      <i class="bi bi-<%= icon %> me-2" aria-hidden="true"></i><%= message %>
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dismiss message"></button>
+<% if ((success||[]).length||(error||[]).length) { %>
+<div class="notice-stack" aria-label="Notifications">
+<% for (const [messages,tone,icon] of [[success,'success','check-lg'],[error,'danger','exclamation-lg']]) { %>
+  <% for (const message of messages||[]) { const greeting=tone==='success'&&/^welcome/i.test(message); %>
+    <div class="app-notice app-notice--<%= tone %>" role="<%= tone==='danger'?'alert':'status' %>" <% if(tone==='success'){ %>data-auto-dismiss="5000"<% } %>>
+      <span class="notice-symbol"><i class="bi bi-<%= greeting?'compass':icon %>" aria-hidden="true"></i></span>
+      <div class="notice-copy"><strong><%= greeting?(/^welcome to/i.test(message)?'Welcome to WanderLust':'Welcome back!'):tone==='success'?'All set':'Please check this' %></strong><p><%= greeting?(/^welcome to/i.test(message)?'Your next stay is waiting.':'Good to have you here.'):message %></p></div>
+      <button type="button" class="notice-close" aria-label="Dismiss message"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      <% if(tone==='success'){ %><span class="notice-time" aria-hidden="true"></span><% } %>
     </div>
   <% } %>
+<% } %>
+</div>
 <% } %>
