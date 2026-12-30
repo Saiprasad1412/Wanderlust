@@ -1,5 +1,5 @@
 <% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('Edit listing') + ' | '); %>
 <section class="container page-section form-page">
   <header class="page-heading"><h1>Edit listing</h1><p><%= listing.title %></p></header>
-  <%- include('../includes/listing-form', { listing }) %>
+  <%- include('../includes/listing-form', { listing, photoRevision }) %>
 </section>

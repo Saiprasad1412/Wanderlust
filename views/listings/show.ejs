@@ -24,10 +24,10 @@
     <aside class="panel booking-panel" aria-label="Book this stay">
       <p class="mb-2"><strong>₹<%= listing.price.toLocaleString('en-IN') %></strong> <span class="text-muted">per night</span></p>
       <div class="booking-actions">
-        <form class="stay-book-form" action="/bookings/new/<%= listing._id %>" method="GET">
+        <form class="stay-book-form" data-nightly-rate="<%= listing.price %>" action="/bookings/new/<%= listing._id %>" method="GET">
   <div class="stay-book-dates"><label>Check-in<input type="date" name="startDate" class="form-control" required></label><label>Check-out<input type="date" name="endDate" class="form-control" required></label></div>
   <label>Adults<select name="adults" class="form-select"><% for(let guests=1;guests<=8;guests++){ %><option value="<%= guests %>" <%= guests===2?'selected':'' %>><%= guests %> <%= guests===1?'adult':'adults' %></option><% } %></select></label>
-  <button class="btn btn-primary w-100" type="submit">Reserve this stay <i class="bi bi-arrow-right"></i></button>
+  <div class="stay-estimate" aria-live="polite" hidden><div><span id="stayNightCount"></span><strong id="stayNightTotal"></strong></div><small>Estimated room total. Optional extras shown at checkout.</small></div><button class="btn btn-primary w-100" type="submit">Reserve this stay <i class="bi bi-arrow-right"></i></button>
 </form>
         <%- include('../includes/save-stay', { listing }) %>
       </div>
@@ -94,4 +94,4 @@
 </div>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-<script src="/js/map.js" defer></script>
+<script src="/js/map.js" defer></script><script src="/js/stay-book.js" defer></script>

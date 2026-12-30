@@ -1,15 +1,12 @@
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <div>
+  <div class="container footer-inner footer-columns">
+    <div class="footer-brand">
       <a href="/" class="brand"><span class="brand-mark"><i class="bi bi-compass" aria-hidden="true"></i></span> WanderLust</a>
-      <p>Find a place to stay. Make it a trip to remember.</p>
+      <p>Your next great escape starts with the right place to stay.</p>
     </div>
-    <nav aria-label="Footer">
-      <a href="/listing">Explore stays</a><a href="/listing?view=map">Explore map</a>
-      <a href="/listing/create">Host a stay</a>
-      <a href="/about">About</a>
-      <a href="/contact">Get help</a>
-    </nav>
+    <nav aria-label="Explore"><strong>Explore</strong><a href="/listing">Find stays</a><a href="/listing?view=map">Explore the map</a><a href="/listing?category=beach">Beach stays</a><a href="/listing?category=mountain">Mountain stays</a></nav>
+    <nav aria-label="For hosts"><strong>For hosts</strong><a href="/listing/create">List your property</a><a href="/listing/mylistings">Manage listings</a></nav>
+    <nav aria-label="Support"><strong>Support</strong><a href="/about">About WanderLust</a><a href="/contact">Get help</a><a href="/listing/mybookings">My bookings</a></nav>
   </div>
-  <div class="container footer-bottom">© <%= new Date().getFullYear() %> WanderLust</div>
+  <div class="container footer-bottom"><span>&copy; <%= new Date().getFullYear() %> WanderLust</span><span>Explore India, one stay at a time.</span></div>
 </footer>

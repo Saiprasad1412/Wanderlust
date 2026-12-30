@@ -7,7 +7,7 @@ const addRatings = require("../utils/addRatings.js");
 
 const {buildSearch,PAGE_SIZE,cleanText,escapeRegex}=require("../utils/staySearch");
 const {areaCoordinates}=require("../utils/areaCoordinates");
-const {listingPhotos,uploadedPhotos}=require("../utils/listingPhotos");
+const {listingPhotos,uploadedPhotos,galleryRevision,editGallery}=require("../utils/listingPhotos");
 const localUploads=process.env.LOCAL_PREVIEW==="1"&&process.env.ATLAS_URL?.startsWith("mongodb://127.0.0.1:27219/");
 
 module.exports.listing = async (req, res) => {
@@ -65,17 +65,24 @@ module.exports.edit = async (req, res) => {
     req.flash("error", "Listing you requested for doesn't exist!");
     return res.redirect("/listing");
   }
-  res.render("./listings/edit.ejs", { listing, photos:listingPhotos(listing) });
+  const photos=listingPhotos(listing);res.render("./listings/edit.ejs", { listing, photos, photoRevision:galleryRevision(photos) });
 }
 
 module.exports.update = async (req, res) => {
   const { id } = req.params;
   const { category, image, images, ...fields } = req.body.listing;
-  if(req.files?.length){const photos=uploadedPhotos(req.files,localUploads);fields.images=photos;fields.image=photos[0];}
+  const existing=await Listing.findOne({_id:id,owner:req.user._id});
+  if(!existing)throw new ExpressError(404,"Listing not found");
+  if(req.body.photoOrder!==undefined||req.files?.length){
+    let photos;
+    try{photos=editGallery(listingPhotos(existing),uploadedPhotos(req.files||[],localUploads),req.body.photoOrder,req.body.photoRevision,req.body.coverNew);}
+    catch(error){throw new ExpressError(400,error.message);}
+    fields.images=photos;fields.image=photos[0];
+  }
   const update = { $set: fields };
   if (category) update.$set.category = category;
   if (category === "") update.$unset = { category: "" };
-  const listing = await Listing.findByIdAndUpdate(id, update);
+  const listing = await Listing.findOneAndUpdate({_id:id,owner:req.user._id}, update, {runValidators:true});
   if (!listing) throw new ExpressError(404, "Listing not found");
   req.flash("success", "Listing Updated Successfully!");
   res.redirect(`/listing/${id}`);

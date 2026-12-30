@@ -1,6 +1,6 @@
 (()=>{
  const area=document.getElementById('resultsArea'),panel=document.getElementById('resultsMapPanel'),listBtn=document.getElementById('listView'),mapBtn=document.getElementById('mapView'),close=document.getElementById('closeMap'),label=document.getElementById('mapCount'),fallback=document.getElementById('mapFallback');
- if(!area||!panel)return;
+ if(!area||!panel)return; const filters=document.querySelector(".search-filters");if(filters&&matchMedia("(max-width: 640px)").matches)filters.open=false;
  const stays=[...document.querySelectorAll('.result-item')].map(el=>({el,id:el.dataset.id,title:el.dataset.title,city:el.dataset.location,country:el.dataset.country,price:Number(el.dataset.price),coordinates:JSON.parse(el.dataset.area||'null')}));
  const groups=new Map();
  for(const s of stays){if(!Array.isArray(s.coordinates)||s.coordinates.length!==2)continue;const k=s.city.toLowerCase();if(!groups.has(k))groups.set(k,{city:s.city,coords:s.coordinates,stays:[]});groups.get(k).stays.push(s)}

@@ -27,13 +27,14 @@
       <div class="form-text" id="descriptionHint">Include amenities, accessibility details, and house rules guests should know about.</div>
     </div>
     <div class="col-12">
-      <label class="form-label" for="image"><%= editing ? 'Replace property gallery' : 'Property photos' %></label>
+      <label class="form-label" for="image"><%= editing ? 'Manage property photos' : 'Property photos' %></label>
       <% const currentPhotos=listing?.images?.length?listing.images:listing?.image?.url?[listing.image]:[]; %>
-      <% if(currentPhotos.length){ %><div class="upload-thumbs"><% currentPhotos.forEach((photo,i)=>{ %><div><img src="<%= photo.url %>" alt="Current property photo <%= i+1 %>"><small><%= i===0?'Cover':'Photo '+(i+1) %></small></div><% }); %></div><% } %>
+      <% if(editing){ %><input type="hidden" name="photoOrder" id="photoOrder" value="<%= JSON.stringify(currentPhotos.map((_,i)=>i)) %>"><input type="hidden" name="photoRevision" value="<%= photoRevision %>"><% } %>
+      <% if(currentPhotos.length){ %><div class="upload-thumbs current-gallery" id="currentGallery"><% currentPhotos.forEach((photo,i)=>{ %><div class="managed-photo" data-photo-index="<%= i %>"><img src="<%= photo.url %>" alt="Current property photo <%= i+1 %>"><small class="photo-label"><%= i===0?'Cover':'Photo '+(i+1) %></small><div class="photo-management"><button type="button" class="btn btn-outline-primary btn-sm cover-photo" aria-label="Make photo <%= i+1 %> cover">Make cover</button><button type="button" class="btn btn-outline-danger btn-sm remove-photo" aria-label="Remove photo <%= i+1 %>">Remove</button></div></div><% }); %></div><% } %>
       <div class="upload-zone"><i class="bi bi-images" aria-hidden="true"></i><strong>Choose up to 8 photos</strong><span>JPG, PNG or WebP · 5 MB each</span>
       <input class="form-control" id="image" type="file" name="<%= editing ? 'listing[image]' : 'image' %>" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photoHint" <%= editing?'':'required' %>>
-      <div id="selectedPhotos" class="upload-thumbs" aria-live="polite"></div></div>
-      <p id="photoHint" class="form-text"><%= editing?'Leave empty to keep current photos. Selecting new photos replaces the gallery.':'Choose your strongest photo first; it will appear in search results.' %></p>
+      <div id="selectedPhotos" class="upload-thumbs" aria-live="polite"></div><% if(editing){ %><label id="newCoverControl" hidden><input type="checkbox" class="form-check-input" name="coverNew" value="yes"> Use first new photo as cover</label><% } %><p id="photoCount" class="form-text" role="status"></p></div>
+      <p id="photoHint" class="form-text"><%= editing?'Existing photos stay unless you remove them. Choose Make cover to change the first photo.':'Choose your strongest photo first; it will appear in search results.' %></p>
     </div>
     <div class="col-12 d-flex flex-wrap gap-2 mt-4">
       <button type="submit" class="btn btn-primary"><%= editing ? 'Save changes' : 'Publish listing' %></button>
