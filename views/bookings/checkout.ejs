@@ -1,56 +1,53 @@
-<% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('Review your stay') + ' | '); %>
-<section class="container page-section checkout-page">
-  <header class="page-heading">
-    <a href="/listing/<%= listing._id %>"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to property</a>
-    <h1 class="mt-2">Review your stay</h1>
-    <p>Choose your dates and review your booking total.</p>
+<% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('Secure booking') + ' | '); %>
+<section class="container page-section checkout-page checkout-modern">
+  <header class="checkout-header">
+    <a class="property-back" href="/listing/<%= listing._id %>"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to property</a>
+    <div class="checkout-steps" aria-label="Booking progress"><span class="step done"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Stay selected</span><span class="step-line"></span><span class="step current"><span>2</span> Review & pay</span><span class="step-line"></span><span class="step future"><span>3</span> Confirmation</span></div>
+    <h1>Confirm your stay</h1><p>Review your trip details and total before continuing to payment.</p>
   </header>
-  <article class="card overflow-hidden mb-4">
-    <div class="row g-0 align-items-center">
-      <% if (listing.image?.url) { %><div class="col-sm-5"><img src="<%= listing.image.url %>" width="480" height="300" class="checkout-photo" alt=""></div><% } %>
-      <div class="col card-body">
-        <h2 class="fs-4"><%= listing.title %></h2>
-        <p class="text-muted"><%= listing.location %>, <%= listing.country %></p>
-        <p class="mb-0"><strong>₹<%= listing.price.toLocaleString('en-IN') %></strong> per night</p>
-      </div>
+  <form action="/bookings/checkout" method="POST" class="checkout-flow" id="bookingForm" data-price="<%= listing.price %>" data-payment-configured="<%= paymentConfigured ? 'true' : 'false' %>">
+    <input type="hidden" name="listingId" value="<%= listing._id %>"><input type="hidden" name="expectedAmount" id="expectedAmount" value="0">
+    <div class="checkout-main">
+      <section class="checkout-section">
+        <div class="checkout-section-heading"><span class="checkout-icon"><i class="bi bi-calendar2-week" aria-hidden="true"></i></span><div><h2>Your trip</h2><p>Choose the dates and guests for your reservation.</p></div></div>
+        <fieldset><legend class="visually-hidden">Travel dates</legend><div class="checkout-field-grid">
+          <div><label for="startDate" class="form-label">Check-in</label><input type="date" class="form-control" id="startDate" name="startDate" value="<%= prefill.startDate %>" required></div>
+          <div><label for="endDate" class="form-label">Check-out</label><input type="date" class="form-control" id="endDate" name="endDate" value="<%= prefill.endDate %>" required></div>
+        </div></fieldset>
+        <fieldset><legend class="visually-hidden">Guests</legend><div class="checkout-field-grid">
+          <div><label for="adults" class="form-label">Adults</label><input id="adults" type="number" name="adults" min="1" value="<%= prefill.adults %>" class="form-control" required></div>
+          <div><label for="children" class="form-label">Children</label><input id="children" type="number" name="children" min="0" value="0" class="form-control"></div>
+        </div></fieldset>
+      </section>
+      <section class="checkout-section">
+        <div class="checkout-section-heading"><span class="checkout-icon"><i class="bi bi-person" aria-hidden="true"></i></span><div><h2>Guest details</h2><p>Enter the primary guest's name for the booking.</p></div></div>
+        <label class="form-label" for="fullName">Full name</label><input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="150" class="form-control" placeholder="Enter full name" required>
+      </section>
+      <fieldset class="checkout-section extras-section">
+        <legend class="visually-hidden">Optional extras</legend><div class="checkout-section-heading"><span class="checkout-icon"><i class="bi bi-stars" aria-hidden="true"></i></span><div><h2>Make it yours</h2><p>Optional extras for your stay.</p></div></div>
+        <label class="checkout-extra" for="breakfast"><span class="extra-icon"><i class="bi bi-cup-hot" aria-hidden="true"></i></span><span class="extra-copy"><strong>Breakfast</strong><small>&#8377;200 per night</small></span><input class="form-check-input" type="checkbox" name="addons" value="breakfast" id="breakfast"></label>
+        <label class="checkout-extra" for="pickup"><span class="extra-icon"><i class="bi bi-car-front" aria-hidden="true"></i></span><span class="extra-copy"><strong>Airport pickup</strong><small>&#8377;500 one-time</small></span><input class="form-check-input" type="checkbox" name="addons" value="pickup" id="pickup"></label>
+      </fieldset>
     </div>
-  </article>
-  <form action="/bookings/checkout" method="POST" class="panel checkout-form" id="bookingForm" data-price="<%= listing.price %>" data-payment-configured="<%= paymentConfigured ? 'true' : 'false' %>">
-    <input type="hidden" name="listingId" value="<%= listing._id %>">
-    <input type="hidden" name="expectedAmount" id="expectedAmount" value="0">
-    <fieldset>
-      <legend class="fs-5">Travel dates</legend>
-      <div class="row g-3">
-        <div class="col-sm-6"><label for="startDate" class="form-label">Check-in</label><input type="date" class="form-control" id="startDate" name="startDate" value="<%= prefill.startDate %>" required></div>
-        <div class="col-sm-6"><label for="endDate" class="form-label">Check-out</label><input type="date" class="form-control" id="endDate" name="endDate" value="<%= prefill.endDate %>" required></div>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend class="fs-5">Guests</legend>
-      <div class="row g-3">
-        <div class="col-sm-6"><label for="adults" class="form-label">Adults</label><input id="adults" type="number" name="adults" min="1" value="<%= prefill.adults %>" class="form-control" required></div>
-        <div class="col-sm-6"><label for="children" class="form-label">Children</label><input id="children" type="number" name="children" min="0" value="0" class="form-control"></div>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend class="fs-5">Optional extras</legend>
-      <div class="form-check"><input class="form-check-input" type="checkbox" name="addons" value="breakfast" id="breakfast"><label class="form-check-label" for="breakfast">Breakfast (₹200 per night)</label></div>
-      <div class="form-check"><input class="form-check-input" type="checkbox" name="addons" value="pickup" id="pickup"><label class="form-check-label" for="pickup">Airport pickup (₹500 one time)</label></div>
-    </fieldset>
-    <div><label class="form-label" for="fullName">Full name</label><input type="text" id="fullName" name="fullName" autocomplete="name" class="form-control" required></div>
-    <% if (testMode) { %><div class="alert alert-info">Test checkout · No real charges or reservations.</div><% } %>
-    <p class="text-muted small">Choose your payment method securely in Razorpay. A booking is confirmed only after the payment is verified.</p>
-    <div class="checkout-summary">
-      <h2 class="fs-4">Booking summary</h2>
-      <dl class="mb-1">
-        <div><dt>Nights</dt><dd id="nightsCount">0</dd></div>
-        <div><dt>Breakfast</dt><dd id="breakfastCost">₹0</dd></div>
-        <div><dt>Airport pickup</dt><dd id="pickupCost">₹0</dd></div>
-      </dl>
-      <p class="fw-bold mb-0">Total <output id="totalPriceLabel" for="startDate endDate breakfast pickup" aria-live="polite">₹0</output></p>
-    </div>
-    <div class="form-check"><input type="checkbox" id="agree" class="form-check-input" required><label for="agree" class="form-check-label">I’ve checked my dates, guest details and total.</label></div>
-    <button type="submit" class="btn btn-primary" disabled>Pay with Razorpay</button><p id="paymentStatus" class="mt-3" role="status" aria-live="polite"></p><a href="/listing/mybookings">Check My Bookings</a><noscript>Enable JavaScript to pay.</noscript>
+    <aside class="checkout-aside">
+      <section class="checkout-order">
+        <div class="order-property">
+          <% if(listing.image?.url){ %><img src="<%= listing.image.url %>" width="180" height="140" alt="Property cover"><% }else{ %><span class="order-placeholder"><i class="bi bi-house" aria-hidden="true"></i></span><% } %>
+          <div><span class="order-kicker">YOUR STAY</span><h2><%= listing.title %></h2><p><i class="bi bi-geo-alt" aria-hidden="true"></i> <%= listing.location %>, <%= listing.country %></p><a href="/listing/<%= listing._id %>">View property <i class="bi bi-arrow-up-right"></i></a></div>
+        </div>
+        <div class="order-costs">
+          <h2>Price details</h2>
+          <dl><div><dt>&#8377;<%= listing.price.toLocaleString('en-IN') %> × <span id="nightsCount">0</span> nights</dt><dd id="roomCost">&#8377;0</dd></div><div><dt>Breakfast</dt><dd id="breakfastCost">&#8377;0</dd></div><div><dt>Airport pickup</dt><dd id="pickupCost">&#8377;0</dd></div></dl>
+          <div class="order-total"><div><strong>Total (INR)</strong><small>Includes selected extras</small></div><output id="totalPriceLabel" for="startDate endDate breakfast pickup" aria-live="polite">&#8377;0</output></div>
+        </div>
+        <label class="checkout-agreement" for="agree"><input type="checkbox" id="agree" class="form-check-input" required><span>I've reviewed my trip details and total.</span></label>
+        <button type="submit" class="btn btn-primary checkout-pay" disabled><i class="bi bi-lock" aria-hidden="true"></i> Continue to secure payment <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        <p id="paymentStatus" class="payment-status" role="status" aria-live="polite"></p>
+        <% if(testMode){ %><div class="test-payment-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Test checkout. No real charges or reservations.</div><% } %>
+        <div class="payment-info"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Payment is handled by Razorpay when available. Your reservation is confirmed only after verification.</span></div>
+        <a href="/listing/mybookings" class="order-bookings">View my bookings <i class="bi bi-arrow-up-right"></i></a><noscript>Enable JavaScript to pay.</noscript>
+      </section>
+    </aside>
   </form>
 </section>
 <% if (paymentConfigured) { %><script src="https://checkout.razorpay.com/v1/checkout.js" defer></script><% } %><script src="/js/checkout.js" defer></script>

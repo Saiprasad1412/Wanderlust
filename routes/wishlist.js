@@ -35,8 +35,8 @@ router.get("/", isLogedIn, async (req, res) => {
             path: "wishlist",
             populate: { path: "reviews", select: "rating" },
         }).lean();
-        user.wishlist.forEach(addRatings);
-        res.render("./listings/wishlist.ejs", { listings: user.wishlist });
+        const listings=(user?.wishlist||[]).filter(Boolean);listings.forEach(addRatings);
+        res.render("./listings/wishlist.ejs", { listings });
     } catch (err) {
         console.error("Error fetching wishlist:", err);
         res.redirect("/listing");

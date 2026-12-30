@@ -1,5 +1,5 @@
 <% const count=photos.length; const visible=photos.slice(0,3); %>
-<section class="property-gallery" aria-label="Property photo preview">
+<section class="property-gallery" aria-label="Property photo preview"><div class="gallery-save"><%- include("save-stay", {listing}) %></div>
   <% if(count){ %>
    <div class="photo-mosaic <%= count===1?'single-photo':count===2?'two-photos':'' %>" data-gallery-title="<%= listing.title %>" data-gallery-urls="<%= JSON.stringify(photos.map(photo=>photo.url)) %>">
      <% visible.forEach((photo,i)=>{ %>

@@ -11,7 +11,7 @@ async function loadAreaMap() {
 
     const coordinates = [location.lat, location.lon];
     mapStatus.hidden = true;
-    const map = L.map(mapElement, { scrollWheelZoom: false, dragging: !L.Browser.mobile }).setView(coordinates, 13);
+    const map = L.map(mapElement, { scrollWheelZoom: true, dragging: true, touchZoom: true, doubleClickZoom: true }).setView(coordinates, 13);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',

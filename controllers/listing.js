@@ -55,7 +55,7 @@ module.exports.show = async (req, res) => {
     req.flash("error", "Listing you requested for doesn't exist!");
     return res.redirect("/listing");
   }
-  res.render("./listings/show.ejs", { listing, photos:listingPhotos(listing), area: areaCoordinates(listing) });
+  const backUrl=typeof req.query.from==="string"&&(/^\/listing(?:\?|$)/.test(req.query.from))&&!/[\r\n\\]/.test(req.query.from)?req.query.from:"/listing";res.render("./listings/show.ejs", { listing, photos:listingPhotos(listing), area: areaCoordinates(listing), backUrl });
 }
 
 module.exports.edit = async (req, res) => {

@@ -5,7 +5,7 @@
   const button = form.querySelector('button[type="submit"]');
   const message = document.getElementById("paymentStatus");
   const rate = Math.round(Number(form.dataset.price) * 100);
-  const configured = form.dataset.paymentConfigured === "true";
+  const configured = form.dataset.paymentConfigured === "true"; const today=new Date(Date.now()+330*60000).toISOString().slice(0,10);fields.startDate.min=today;
   const currency = new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2,minimumFractionDigits:0});
   const pending = "Check My Bookings before trying again. If debited, do not pay again. Keep your payment reference and contact support if confirmation is delayed.";
   let busy = false;
@@ -15,11 +15,11 @@
     const pickup = document.getElementById("pickup").checked ? 500 : 0;
     const amount = rate * nights + (breakfast + pickup) * 100;
     fields.expectedAmount.value = String(amount);
-    document.getElementById("nightsCount").textContent=String(nights);
+    document.getElementById("nightsCount").textContent=String(nights); const roomCost=document.getElementById("roomCost");if(roomCost)roomCost.textContent=currency.format(rate*nights/100);
     document.getElementById("breakfastCost").textContent=currency.format(breakfast);
     document.getElementById("pickupCost").textContent=currency.format(pickup);
     document.getElementById("totalPriceLabel").value=currency.format(amount/100);
-    fields.endDate.setCustomValidity(fields.startDate.value && fields.endDate.value && !nights ? "Choose a checkout date after check-in." : "");
+    fields.startDate.setCustomValidity(fields.startDate.value&&fields.startDate.value<today?"Choose a current or future check-in date.":"");fields.endDate.min=fields.startDate.value?new Date(fields.startDate.valueAsNumber+86400000).toISOString().slice(0,10):today;fields.endDate.setCustomValidity(fields.startDate.value && fields.endDate.value && !nights ? "Choose a checkout date after check-in." : "");
     button.disabled = busy || !window.Razorpay || !configured;
   }
   form.addEventListener("input", refresh); refresh();
