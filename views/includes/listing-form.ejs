@@ -1,53 +1,35 @@
-<% const editing = Boolean(listing); %>
-<form method="POST" action="<%= editing ? '/listing/' + listing._id + '?_method=PUT' : '/listing' %>" enctype="multipart/form-data" class="panel">
-  <div class="row g-3">
-    <% for (const [field, label, type, placeholder] of [
-      ['title', 'Listing title', 'text', 'Cozy beach house'],
-      ['price', 'Price per night (₹)', 'number', '2500'],
-      ['location', 'Location', 'text', 'Goa'],
-      ['country', 'Country', 'text', 'India']
-    ]) { %>
-      <div class="col-sm-6">
-        <label class="form-label" for="<%= field %>"><%= label %></label>
-        <input class="form-control" id="<%= field %>" type="<%= type %>" name="<%= editing ? 'listing[' + field + ']' : field %>" value="<%= listing?.[field] ?? '' %>" placeholder="<%= placeholder %>" <%- type === 'number' ? 'min="0.01" step="any"' : '' %> required>
+<% const editing=Boolean(listing),fieldName=field=>editing?'listing['+field+']':field,currentPhotos=listing?.images?.length?listing.images:listing?.image?.url?[listing.image]:[]; %>
+<form method="POST" action="<%= editing?'/listing/'+listing._id+'?_method=PUT':'/listing' %>" enctype="multipart/form-data" class="host-editor" id="hostListingForm">
+  <div class="host-editor-main">
+    <section class="host-section" id="host-basics"><header class="host-section-heading"><span class="host-step">01</span><div><h2>Property details</h2><p>Give your stay an identity guests will remember.</p></div><i class="bi bi-card-text host-section-icon" aria-hidden="true"></i></header>
+      <div class="host-fields">
+        <div><label class="form-label" for="title">Property name <span>*</span></label><input class="form-control" id="title" name="<%= fieldName('title') %>" value="<%= listing?.title||'' %>" placeholder="e.g. The Willow House" required></div>
+        <div><label for="category" class="form-label">Stay type</label><select class="form-select" id="category" name="<%= fieldName('category') %>"><option value="">Choose a category</option><% for(const category of ['Beach','Mountain','City','Heritage','Adventure','Forest']){ %><option value="<%= category.toLowerCase() %>" <%= listing?.category===category.toLowerCase()?'selected':'' %>><%= category %></option><% } %></select></div>
+        <div class="host-field-wide"><label class="form-label" for="description">About your stay <span>*</span></label><textarea class="form-control" id="description" name="<%= fieldName('description') %>" rows="5" aria-describedby="descriptionHint" placeholder="Describe the space, surroundings and what guests can look forward to." required><%= listing?.description||'' %></textarea><div class="host-field-hint" id="descriptionHint">Be specific about the rooms, setting and experience.</div></div>
       </div>
-    <% } %>
-    <div class="col-12">
-      <label for="category" class="form-label">Category</label>
-      <select class="form-select" id="category" name="<%= editing ? 'listing[category]' : 'category' %>">
-        <option value="">No category selected</option>
-        <% for (const category of ['Beach', 'Mountain', 'City', 'Heritage', 'Adventure', 'Forest']) { %>
-          <option value="<%= category.toLowerCase() %>" <%= listing?.category === category.toLowerCase() ? 'selected' : '' %>><%= category %></option>
-        <% } %>
-      </select>
-    </div>
-    <div class="col-12">
-      <label class="form-label" for="description">Description</label>
-      <textarea class="form-control" id="description" name="<%= editing ? 'listing[description]' : 'description' %>" rows="5" aria-describedby="descriptionHint" required><%= listing?.description || '' %></textarea>
-      <div class="form-text" id="descriptionHint">Include amenities, accessibility details, and house rules guests should know about.</div>
-    </div>
-    <div class="col-12 property-feature-form">
-  <% if(editing){ %><input type="hidden" name="featuresPresent" value="yes"><% } %>
-  <h2 class="h5">Amenities</h2><p class="form-text">Select only what guests can actually use during their stay.</p>
-  <div class="feature-choice-grid"><% for(const option of amenityOptions){ %><label class="feature-choice"><i class="bi bi-<%= option.icon %>" aria-hidden="true"></i><span><%= option.label %></span><input class="form-check-input" type="checkbox" name="<%= editing?'listing[amenities][]':'amenities[]' %>" value="<%= option.key %>" <%= listing?.amenities?.includes(option.key)?'checked':'' %>></label><% } %></div>
-  <h2 class="h5 mt-4">House rules</h2><p class="form-text">Set clear expectations for your guests.</p>
-  <div class="feature-choice-grid"><% for(const option of ruleOptions){ %><label class="feature-choice"><i class="bi bi-<%= option.icon %>" aria-hidden="true"></i><span><%= option.label %></span><input class="form-check-input" type="checkbox" name="<%= editing?'listing[houseRules][]':'houseRules[]' %>" value="<%= option.key %>" <%= listing?.houseRules?.includes(option.key)?'checked':'' %>></label><% } %></div>
-</div>
-<div class="col-12">
-      <label class="form-label" for="image"><%= editing ? 'Manage property photos' : 'Property photos' %></label>
-      <% const currentPhotos=listing?.images?.length?listing.images:listing?.image?.url?[listing.image]:[]; %>
+    </section>
+    <section class="host-section" id="host-location"><header class="host-section-heading"><span class="host-step">02</span><div><h2>Location & nightly rate</h2><p>Help guests find your stay and understand the price.</p></div><i class="bi bi-geo-alt host-section-icon" aria-hidden="true"></i></header>
+      <div class="host-fields"><div><label class="form-label" for="location">City / destination <span>*</span></label><input class="form-control" id="location" name="<%= fieldName('location') %>" value="<%= listing?.location||'' %>" placeholder="Hyderabad" required></div>
+      <div><label class="form-label" for="country">Country <span>*</span></label><input class="form-control" id="country" name="<%= fieldName('country') %>" value="<%= listing?.country||'' %>" placeholder="India" required></div>
+      <div class="host-field-wide"><label class="form-label" for="price">Price per room / night <span>*</span></label><div class="host-price-input"><span aria-hidden="true">&#8377;</span><input class="form-control" id="price" name="<%= fieldName('price') %>" type="number" min="0.01" step="any" value="<%= listing?.price??'' %>" placeholder="2500" required></div><div class="host-field-hint">Enter your base nightly room price in INR.</div></div></div>
+    </section>
+    <section class="host-section" id="host-photos"><header class="host-section-heading"><span class="host-step">03</span><div><h2>Property photos</h2><p>Show the rooms, bathroom, exterior and views.</p></div><i class="bi bi-images host-section-icon" aria-hidden="true"></i></header>
       <% if(editing){ %><input type="hidden" name="photoOrder" id="photoOrder" value="<%= JSON.stringify(currentPhotos.map((_,i)=>i)) %>"><input type="hidden" name="photoRevision" value="<%= photoRevision %>"><% } %>
       <% if(currentPhotos.length){ %><div class="upload-thumbs current-gallery" id="currentGallery"><% currentPhotos.forEach((photo,i)=>{ %><div class="managed-photo" data-photo-index="<%= i %>"><img src="<%= photo.url %>" alt="Current property photo <%= i+1 %>"><small class="photo-label"><%= i===0?'Cover':'Photo '+(i+1) %></small><div class="photo-management"><button type="button" class="btn btn-outline-primary btn-sm cover-photo" aria-label="Make photo <%= i+1 %> cover">Make cover</button><button type="button" class="btn btn-outline-danger btn-sm remove-photo" aria-label="Remove photo <%= i+1 %>">Remove</button></div></div><% }); %></div><% } %>
-      <div class="upload-zone"><i class="bi bi-images" aria-hidden="true"></i><strong>Choose up to 8 photos</strong><span>JPG, PNG or WebP · 5 MB each</span>
-      <input class="form-control" id="image" type="file" name="<%= editing ? 'listing[image]' : 'image' %>" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photoHint" <%= editing?'':'required' %>>
-      <div id="selectedPhotos" class="upload-thumbs" aria-live="polite"></div><% if(editing){ %><label id="newCoverControl" hidden><input type="checkbox" class="form-check-input" name="coverNew" value="yes"> Use first new photo as cover</label><% } %><p id="photoCount" class="form-text" role="status"></p></div>
-      <p id="photoHint" class="form-text"><%= editing?'Existing photos stay unless you remove them. Choose Make cover to change the first photo.':'Choose your strongest photo first; it will appear in search results.' %></p>
-    </div>
-    <div class="col-12 d-flex flex-wrap gap-2 mt-4">
-      <button type="submit" class="btn btn-primary"><%= editing ? 'Save changes' : 'Publish listing' %></button>
-      <a class="btn btn-outline-secondary" href="<%= editing ? '/listing/' + listing._id : '/listing' %>">Cancel</a>
-    </div>
+      <div class="host-upload" id="hostUploadZone"><span class="host-upload-icon"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i></span><strong>Upload property photos</strong><p>Choose up to 8 JPG, PNG or WebP images · 5 MB each.</p><label class="btn btn-outline-primary host-upload-button" for="image"><i class="bi bi-plus-lg"></i> Choose photos</label><input class="host-photo-input" id="image" type="file" name="<%= editing?'listing[image]':'image' %>" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photoHint" <%= editing?'':'required' %>><p id="photoCount" class="host-photo-count" role="status"></p></div>
+      <div id="selectedPhotos" class="upload-thumbs host-photo-preview" aria-live="polite"></div><% if(editing){ %><label id="newCoverControl" class="host-cover-option" hidden><input type="checkbox" class="form-check-input" name="coverNew" value="yes"> Use first new photo as cover</label><% } %>
+      <p id="photoHint" class="host-field-hint"><%= editing?'Existing photos stay unless you remove them. Choose Make cover to change the first photo.':'Add your strongest photo first; it will be the cover seen in search results.' %></p>
+    </section>
+    <section class="host-section" id="host-features"><header class="host-section-heading"><span class="host-step">04</span><div><h2>Amenities & house rules</h2><p>Set clear expectations for a comfortable stay.</p></div><i class="bi bi-check2-square host-section-icon" aria-hidden="true"></i></header>
+      <% if(editing){ %><input type="hidden" name="featuresPresent" value="yes"><% } %>
+      <h3 class="host-subheading">Amenities</h3><p class="host-field-hint">Select only the facilities actually available to guests.</p>
+      <div class="feature-choice-grid host-feature-grid"><% for(const option of amenityOptions){ %><label class="feature-choice"><i class="bi bi-<%= option.icon %>" aria-hidden="true"></i><span><%= option.label %></span><input class="form-check-input" type="checkbox" name="<%= editing?'listing[amenities][]':'amenities[]' %>" value="<%= option.key %>" <%= listing?.amenities?.includes(option.key)?'checked':'' %>></label><% } %></div>
+      <h3 class="host-subheading host-rules-title">House rules</h3><p class="host-field-hint">Choose the rules guests should know before booking.</p>
+      <div class="feature-choice-grid host-feature-grid"><% for(const option of ruleOptions){ %><label class="feature-choice"><i class="bi bi-<%= option.icon %>" aria-hidden="true"></i><span><%= option.label %></span><input class="form-check-input" type="checkbox" name="<%= editing?'listing[houseRules][]':'houseRules[]' %>" value="<%= option.key %>" <%= listing?.houseRules?.includes(option.key)?'checked':'' %>></label><% } %></div>
+    </section>
   </div>
+  <aside class="host-editor-side"><section class="host-preview-card"><div class="host-preview-header"><span>LISTING PREVIEW</span><i class="bi bi-eye" aria-hidden="true"></i></div><div class="host-preview-image"><img id="hostPreviewImage" alt="Cover photo preview" hidden><div id="hostPreviewPlaceholder"><i class="bi bi-image" aria-hidden="true"></i><span>Your cover photo</span></div><span id="hostPreviewType" class="host-preview-type" hidden></span></div><div class="host-preview-copy"><span id="hostPreviewLocation">Destination, Country</span><h3 id="hostPreviewName">Your property name</h3><strong id="hostPreviewPrice">&#8377; &mdash;</strong><small> / room / night</small></div></section>
+    <section class="host-checklist"><h2>Ready to <%= editing?'save':'publish' %>?</h2><p id="hostCompletion">Complete the required sections.</p><div class="host-progress"><span id="hostProgressFill"></span></div><ul><li data-host-check="basics"><i class="bi bi-circle"></i> Property name & description</li><li data-host-check="location"><i class="bi bi-circle"></i> Location</li><li data-host-check="price"><i class="bi bi-circle"></i> Nightly price</li><li data-host-check="photos"><i class="bi bi-circle"></i> At least one photo</li></ul><button type="submit" class="btn btn-primary host-publish"><%= editing?'Save changes':'Publish listing' %> <i class="bi bi-arrow-right" aria-hidden="true"></i></button><a class="btn btn-outline-secondary host-cancel" href="<%= editing?'/listing/'+listing._id:'/listing' %>">Cancel</a></section>
+  </aside>
 </form>
-
-<script src="/js/photo-upload.js" defer></script>
+<script src="/js/photo-upload.js" defer></script><script src="/js/host-listing.js" defer></script>

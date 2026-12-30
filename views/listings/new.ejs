@@ -1,5 +1,5 @@
 <% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('List your place') + ' | '); %>
-<section class="container page-section form-page">
-  <header class="page-heading"><h1>List your place</h1><p>Tell guests what makes your place worth a visit.</p></header>
+<section class="container page-section host-page">
+  <header class="host-page-heading"><a class="property-back" href="/listing"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to stays</a><span class="travel-kicker"><i class="bi bi-house-door"></i> WANDERLUST HOSTING</span><h1>List your place.</h1><p>Share what makes your accommodation special. Add the details, set your nightly rate, and show guests what to expect.</p></header>
   <%- include('../includes/listing-form', { listing: null }) %>
 </section>

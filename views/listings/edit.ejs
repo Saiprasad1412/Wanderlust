@@ -1,5 +1,5 @@
 <% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('Edit listing') + ' | '); %>
-<section class="container page-section form-page">
-  <header class="page-heading"><h1>Edit listing</h1><p><%= listing.title %></p></header>
+<section class="container page-section host-page">
+  <header class="host-page-heading"><a class="property-back" href="/listing/<%= listing._id %>"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to listing</a><span class="travel-kicker"><i class="bi bi-house-door"></i> WANDERLUST HOSTING</span><h1>Edit your place.</h1><p>Keep <%= listing.title %> accurate and inviting for future guests.</p></header>
   <%- include('../includes/listing-form', { listing, photoRevision }) %>
 </section>
