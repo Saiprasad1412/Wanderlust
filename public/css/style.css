@@ -274,7 +274,7 @@ img { max-width: 100%; }
 .checkout-summary dd { margin-bottom: .35rem; }
 
 /* WanderLust: coastal blue hotel-booking visual system. */
-:root,[data-bs-theme=light]{--paper:#f7f9fc;--surface:#fff;--soft:#eef4f7;--ink:#14263a;--muted:#64748b;--line:#dbe4eb;--accent:#147d91;--accent-rgb:20,125,145;--accent-hover:#0b5c6e;--accent-hover-rgb:11,92,110;--accent-wash:#e2f3f4;--on-accent:#fff;--gold:#b47129;--shadow:0 12px 42px #1d40551c}
+:root,[data-bs-theme=light]{--paper:#f7f9fd;--surface:#fff;--soft:#edf2fa;--ink:#152539;--muted:#52657d;--line:#dce5f1;--accent:#0c50ed;--accent-rgb:12,80,237;--accent-hover:#1742bc;--accent-hover-rgb:23,66,188;--accent-wash:#e8efff;--on-accent:#fff;--gold:#a36d19;--shadow:0 12px 42px #1b3f7819}
 [data-bs-theme=dark]{--paper:#0d1b29;--surface:#162738;--soft:#1d3445;--ink:#edf5fa;--muted:#afc0cf;--line:#354c60;--accent:#71d1d9;--accent-rgb:113,209,217;--accent-hover:#a0e5e9;--accent-hover-rgb:160,229,233;--accent-wash:#22444f;--on-accent:#112935;--gold:#f3c474;--shadow:0 12px 40px #0005}
 :root{--font-editorial:'DM Sans',system-ui,sans-serif;--radius:1rem}
 body{line-height:1.55}.container{width:min(calc(100% - 2.5rem),88rem)}h1,h2{font-family:var(--font-ui);font-weight:750;letter-spacing:-.045em}h1{font-size:clamp(2.35rem,5vw,4.4rem)}h2{font-size:clamp(1.6rem,2vw,2.05rem)}h3{letter-spacing:-.015em}

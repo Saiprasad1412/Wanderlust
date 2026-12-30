@@ -16,7 +16,7 @@ This is a dry run and reports counts without writing. Investigate any conflicts;
 
     node init/import-demo-catalog.cjs --apply
 
-The import validates asset hashes, preserves unrelated data, and is idempotent. It creates only dedicated demo identities, fictional listings and labeled sample reviews. Existing unrelated listings, accounts and bookings are not overwritten or removed.
+Render can also perform the same guarded dry run and import on startup using its existing ATLAS_URL when WANDERLUST_DEMO_IMPORT=APPLY_LABELED_DEMO_ONLY is explicitly configured. A conflict prevents the new application from becoming ready; do not delete existing records to bypass this guard. The import validates asset hashes, preserves unrelated data, and is idempotent. It creates only dedicated demo identities, fictional listings and labeled sample reviews. Existing unrelated listings, accounts and bookings are not overwritten or removed.
 
 ## Live payment and map restrictions
 

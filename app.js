@@ -61,7 +61,8 @@ if(!dbUrl||!/^mongodb(?:\+srv)?:\/\//.test(dbUrl)||!sessionSecret){
  if(require.main===module&&!process.env.VERCEL)app.listen(process.env.PORT||8080,()=>console.log("WanderLust configuration unavailable"));
  module.exports=app;return;
 }
-main().then(() => {
+let catalogReady=process.env.WANDERLUST_DEMO_IMPORT!=="APPLY_LABELED_DEMO_ONLY";
+const initialization=main().then(() => {
     console.log("Connected to database");
 }).catch((err) => {
     console.error("Database connection unavailable",err?.name||"Error");
@@ -69,6 +70,14 @@ main().then(() => {
 
 async function main() {
     await mongoose.connect(dbUrl,{serverSelectionTimeoutMS:10000});
+    if(!catalogReady){
+      const {importCatalog}=require("./init/import-demo-catalog.cjs");
+      const dry=await importCatalog(false);
+      console.log("Labeled demo catalog dry run:",JSON.stringify(dry));
+      const applied=await importCatalog(true);
+      console.log("Labeled demo catalog ready:",JSON.stringify(applied));
+      catalogReady=true;
+    }
 }
 
 const store = MongoStore.create({
@@ -94,7 +103,7 @@ const sessionOptions = {
     },
 };
 
-app.get("/healthz",(req,res)=>res.status(mongoose.connection.readyState===1?200:503).json({status:mongoose.connection.readyState===1?"ready":"unavailable"}));app.use((req,res,next)=>mongoose.connection.readyState===1?next():renderServiceUnavailable(req,res)); app.use(session(sessionOptions));
+app.get("/healthz",(req,res)=>res.status(mongoose.connection.readyState===1&&catalogReady?200:503).json({status:mongoose.connection.readyState===1&&catalogReady?"ready":"unavailable"}));app.use((req,res,next)=>mongoose.connection.readyState===1&&catalogReady?next():renderServiceUnavailable(req,res)); app.use(session(sessionOptions));
 app.use(flash())
 
 app.use(passport.initialize());
@@ -146,7 +155,7 @@ app.use((req, res, next) => {
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
     res.locals.currUser = req.user;
-    res.locals.currentPath = req.path;
+    res.locals.currentPath = req.path; res.locals.currentMapView = req.path==="/listing" && req.query.view==="map";
     next();
 });
 
@@ -186,7 +195,10 @@ app.use((err, req, res, next) => {
 
 if (require.main === module && !process.env.VERCEL) {
     const port = process.env.PORT || 8080;
-    app.listen(port, () => console.log(`App listening on port ${port}`));
+    const listen=()=>app.listen(port,()=>console.log("App listening on port "+port));
+    if(process.env.WANDERLUST_DEMO_IMPORT==="APPLY_LABELED_DEMO_ONLY"){
+      initialization.then(()=>{if(catalogReady)listen();else process.exit(1)});
+    }else listen();
 }
 
 module.exports = app;

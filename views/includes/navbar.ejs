@@ -1,7 +1,7 @@
 <header class="site-header sticky-top">
   <nav class="container site-nav" aria-label="Primary">
-    <a class="brand" href="/"><span class="brand-mark"><i class="bi bi-compass" aria-hidden="true"></i></span> WanderLust</a>
-    <div class="nav-center"><a href="/" <%= currentPath === "/" ? 'aria-current=page' : '' %>>Home</a><a href="/listing" <%= currentPath === "/listing" ? 'aria-current=page' : '' %>>Stays</a><a href="/listing?view=map"><i class="bi bi-map"></i> Explore map</a></div>
+    <a class="brand" href="/"><span class="brand-mark"><img class="brand-logo" src="/compass-solid.png" width="30" height="30" alt="" aria-hidden="true"><i class="bi bi-compass" aria-hidden="true"></i></span> WanderLust</a>
+    <div class="nav-center"><a href="/" <%= currentPath === "/" ? 'aria-current=page' : '' %>>Home</a><a href="/listing" <%= currentPath === "/listing" && !(typeof currentMapView!=="undefined"&&currentMapView) ? 'aria-current=page' : '' %>>Stays</a><a href="/listing?view=map" <%= typeof currentMapView!=="undefined" && currentMapView ? 'aria-current=page' : '' %>><i class="bi bi-map" aria-hidden="true"></i> Explore map</a></div>
     <div class="nav-actions">
       <% if(currUser){ %><a class="icon-button nav-saved" href="/wishlist" aria-label="Wishlist"><i class="bi bi-heart"></i></a><% } %>
       <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode" hidden><i class="bi bi-moon" aria-hidden="true"></i></button>

@@ -13,3 +13,13 @@ test("demo import is dry-run by default, repeatable and preserves unrelated data
  const one=await Listing.findOne({isDemo:true});assert.equal(one.images.length,6);assert.match(one.image.url,/^\/demo-stays\//);assert.equal(one.liveBookable,false);
  const second=await importCatalog(true);assert.equal(second.toImport,0);assert.equal(await Listing.countDocuments(),62);assert.equal(await Review.countDocuments({isSample:true}),274);assert.equal((await Listing.findById(original._id)).title,"Keep this property");
 });
+test("Render startup gate imports the labeled demo catalog before readiness",{
+ skip:!process.env.TEST_MONGO_URL
+},async t=>{
+ const mongoose=require("mongoose"),{spawn}=require("node:child_process"),dbName="wanderlust_test_"+crypto.randomUUID().replaceAll("-","");
+ const mongo=new URL(process.env.TEST_MONGO_URL);mongo.pathname="/"+dbName;
+ await mongoose.connect(process.env.TEST_MONGO_URL,{dbName});
+ t.after(async()=>{if(mongoose.connection.name===dbName)await mongoose.connection.dropDatabase();await mongoose.disconnect()});
+ const child=spawn(process.execPath,["-e",'const m=require("mongoose"),app=require("./app");const server=app.listen(0,"127.0.0.1",async()=>{try{const u="http://127.0.0.1:"+server.address().port+"/healthz";let ready=false;for(let i=0;i<100;i++){const r=await fetch(u);if(r.status===200){ready=true;break}await new Promise(r=>setTimeout(r,100))}if(!ready)throw new Error("not ready");const [stays,reviews]=await Promise.all([m.model("Listing").countDocuments({isDemo:true}),m.model("Review").countDocuments({isSample:true})]);if(stays!==61||reviews!==274)throw new Error("wrong counts");console.log("Startup import verified");process.exit(0)}catch(e){console.error(e.message);process.exit(1)}})'],{cwd:require("node:path").resolve(__dirname,".."),env:{...process.env,ATLAS_URL:mongo.toString(),SECRET:"isolated-startup-test",NODE_ENV:"production",VERCEL_ENV:"",WANDERLUST_DEMO_IMPORT:"APPLY_LABELED_DEMO_ONLY",RAZORPAY_LIVE:"false"},stdio:["ignore","pipe","pipe"]});
+ let output="";child.stdout.on("data",d=>output+=d);child.stderr.on("data",d=>output+=d);t.after(()=>child.kill());const [code]=await require("node:events").once(child,"exit");assert.equal(code,0,output);assert.match(output,/Startup import verified/);
+});

@@ -1,12 +1,12 @@
-<% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('Booking details') + ' | '); %>
-<section class="container page-section form-page">
-  <div class="empty-state">
-    <i class="bi bi-calendar-check" aria-hidden="true"></i>
-    <h1 class="fs-2"><%= booking.testMode ? 'Test complete · No real reservation' : 'Booking confirmed' %></h1>
-    <p><strong><%= booking.listingTitle || 'Your stay' %></strong></p>
-    <p><%= booking.startDate.toISOString().slice(0,10) %> to <%= booking.endDate.toISOString().slice(0,10) %></p>
-    <p>₹<%= booking.totalPrice.toLocaleString('en-IN',{minimumFractionDigits:2}) %> · <%= booking.paymentMethod || 'Payment verified' %></p>
-    <p><%= booking.rooms||1 %> <%= (booking.rooms||1)===1?"room":"rooms" %> &middot; <%= booking.guests?.adults||0 %> adults &middot; <%= booking.guests?.children||0 %> children</p><p>Payment reference: <%= booking.paymentId %></p>
-    <a href="/listing/mybookings" class="btn btn-primary">View my bookings</a>
-  </div>
+<% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('Booking details') + ' | '); const money=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}); const date=new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}); %>
+<section class="container page-section confirmation-page">
+  <a href="/listing/mybookings" class="property-back"><i class="bi bi-arrow-left" aria-hidden="true"></i> My bookings</a>
+  <article class="confirmation-ticket">
+    <header class="confirmation-heading"><span class="confirmation-check"><i class="bi bi-check2-circle" aria-hidden="true"></i></span><span class="travel-kicker">PAYMENT VERIFIED</span><h1>Booking confirmed.</h1><p><%= booking.testMode?'Test payment successful. No real charge or reservation.':'Your reservation is confirmed. Your trip details are below.' %></p><% if(booking.testMode){ %><span class="account-test-label">Test booking</span><% } %></header>
+    <div class="confirmation-details"><div class="confirmation-stay"><span class="travel-kicker">YOUR STAY</span><h2><%= booking.listingTitle || 'Your stay' %></h2><p><i class="bi bi-people" aria-hidden="true"></i> <%= booking.rooms||1 %> <%= (booking.rooms||1)===1?'room':'rooms' %> &middot; <%= booking.guests?.adults||0 %> adults &middot; <%= booking.guests?.children||0 %> children</p></div>
+    <dl class="confirmation-dates"><div><dt><i class="bi bi-calendar-event" aria-hidden="true"></i> Check-in</dt><dd><%= date.format(new Date(booking.startDate)) %></dd></div><div><dt><i class="bi bi-calendar-event" aria-hidden="true"></i> Check-out</dt><dd><%= date.format(new Date(booking.endDate)) %></dd></div></dl>
+    <dl class="confirmation-payment"><div><dt>Amount verified</dt><dd class="confirmation-total"><%= money.format(booking.totalPrice??booking.amount/100) %></dd></div><div><dt>Payment method</dt><dd><%= booking.paymentMethod || 'Verified payment' %></dd></div><div><dt>Payment reference</dt><dd class="payment-reference"><%= booking.paymentId %></dd></div></dl>
+    <p class="confirmation-rule"><i class="bi bi-info-circle" aria-hidden="true"></i> Manage or cancel eligible reservations from My Bookings. Cancellation closes at 2 PM IST on check-in day.</p>
+    <div class="confirmation-actions"><a href="/listing/mybookings" class="btn btn-primary"><i class="bi bi-calendar-check" aria-hidden="true"></i> View my bookings</a><a href="/listing" class="btn btn-outline-primary">Explore more stays <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></div>
+  </article>
 </section>
