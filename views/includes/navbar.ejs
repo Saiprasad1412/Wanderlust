@@ -1,8 +1,8 @@
 <header class="site-header sticky-top">
   <nav class="container site-nav" aria-label="Primary">
     <a class="brand" href="/"><span class="brand-mark"><i class="bi bi-compass" aria-hidden="true"></i></span> WanderLust</a>
-    <div class="nav-actions">
-      <a class="nav-explore" href="/listing" <%- currentPath === '/listing' ? 'aria-current="page"' : '' %>>Explore</a>
+    <div class="nav-center"><a href="/" <%= currentPath === "/" ? 'aria-current=page' : '' %>>Home</a><a href="/listing" <%= currentPath === "/listing" ? 'aria-current=page' : '' %>>Stays</a><a href="/listing?view=map"><i class="bi bi-map"></i> Explore map</a></div><div class="nav-actions">
+      <% if(currUser){ %><a class="nav-trips" href="/listing/mybookings"><i class="bi bi-suitcase-lg"></i> Trips</a><a class="icon-button nav-saved" href="/wishlist" aria-label="Wishlist"><i class="bi bi-heart"></i></a><% } %>
       <a class="nav-host" href="/listing/create">List your place</a>
       <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode" hidden><i class="bi bi-moon" aria-hidden="true"></i></button>
       <% if (currUser) { %>
@@ -17,7 +17,7 @@
 <div class="offcanvas offcanvas-end" tabindex="-1" id="siteMenu" aria-labelledby="siteMenuLabel">
   <div class="offcanvas-header"><h2 class="offcanvas-title" id="siteMenuLabel">WanderLust</h2><button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close navigation"></button></div>
   <nav class="offcanvas-body mobile-links" aria-label="More navigation">
-    <a href="/">Home</a><a href="/listing">Explore stays</a><a href="/listing/create">List your place</a>
+    <a href="/">Home</a><a href="/listing">Explore stays</a><a href="/listing?view=map">Explore map</a><% if(currUser){ %><a href="/listing/mybookings">My bookings</a><a href="/wishlist">Saved stays</a><% } %><a href="/listing/create">List your place</a>
     <a href="/about">About</a><a href="/contact">Contact</a>
     <% if (!currUser) { %><a href="/login">Sign in</a><a href="/signup">Create an account</a><% } %>
   </nav>

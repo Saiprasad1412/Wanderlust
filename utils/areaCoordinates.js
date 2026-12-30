@@ -1,0 +1,11 @@
+// Approximate destination centers, not property GPS coordinates.
+// Exact verified coordinates can be saved separately; never invent a hotel address.
+const centers={
+"lucknow":[26.85,80.95],"nainital":[29.38,79.46],"bhubaneswar":[20.30,85.82],"pune":[18.52,73.86],"daman":[20.42,72.84],"coorg":[12.42,75.74],"jaipur":[26.91,75.79],"lansdowne":[29.84,78.68],"pench":[21.75,79.30],"patan":[23.85,72.12],"bandipur":[11.67,76.62],"bangalore":[12.97,77.59],"bengaluru":[12.97,77.59],"mandarmani":[21.65,87.70],"varkala":[8.74,76.71],"sikkim":[27.34,88.61],"mumbai":[19.08,72.88],"gokarna":[14.55,74.32],"rishikesh":[30.09,78.27],"mussoorie":[30.46,78.07],"chennai":[13.08,80.27],"wayanad":[11.69,76.13],"leh":[34.15,77.58],"munnar":[10.09,77.06],"puri":[19.81,85.83],"shimla":[31.10,77.17],"agra":[27.18,78.01],"jim corbett":[29.53,78.77],"diu":[20.71,70.99],"ahmedabad":[23.02,72.57],"tirthan valley":[31.64,77.42],"hampi":[15.33,76.46],"bhopal":[23.26,77.41],"kochi":[9.93,76.27],"goa":[15.50,73.91],"jodhpur":[26.24,73.02],"alibaug":[18.64,72.87],"ooty":[11.41,76.70],"srinagar":[34.08,74.80],"noida":[28.57,77.32],"gwalior":[26.22,78.18],"rameswaram":[9.29,79.31],"spiti valley":[32.25,78.04],"trivandrum":[8.52,76.94],"thiruvananthapuram":[8.52,76.94],"pahalgam":[34.02,75.32],"varanasi":[25.32,83.01],"nagpur":[21.15,79.09],"tawang":[27.59,91.86],"chikmagalur":[13.32,75.77],"manali":[32.24,77.19],"kanha":[22.33,80.61],"udaipur":[24.58,73.69],"kolad":[18.41,73.21],"jaisalmer":[26.92,70.91],"darjeeling":[27.04,88.26],"buxa":[26.66,89.58],"sunderbans":[22.02,88.87],"mararikulam":[9.61,76.30],"gangtok":[27.33,88.61],"chandigarh":[30.73,76.78],"pondicherry":[11.94,79.81],"puducherry":[11.94,79.81],"guwahati":[26.14,91.74],"kodaikanal":[10.24,77.49],"mahabalipuram":[12.62,80.19],"dehradun":[30.32,78.03],"hyderabad":[17.39,78.49],"delhi":[28.61,77.21],"new delhi":[28.61,77.21],"visakhapatnam":[17.69,83.22],"araku valley":[18.33,82.88]
+};
+function areaCoordinates(listing){
+ if(!listing||String(listing.country||"").trim().toLowerCase()!=="india")return null;
+ const city=String(listing.location||"").trim().toLowerCase().split(",")[0].trim();
+ return Object.hasOwn(centers,city)?centers[city]:null;
+}
+module.exports={areaCoordinates};

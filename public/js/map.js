@@ -3,10 +3,10 @@ const mapStatus = document.getElementById('mapStatus');
 
 async function loadAreaMap() {
   try {
-    const settings = new URLSearchParams({ format: 'json', q: mapElement.dataset.location, limit: '1' });
+    const area = JSON.parse(mapElement.dataset.area || "null"); let location; if (Array.isArray(area)) location={lat:area[0],lon:area[1]}; else { const settings = new URLSearchParams({ format: 'json', q: mapElement.dataset.location, limit: '1' });
     const response = await fetch('https://nominatim.openstreetmap.org/search?' + settings, { signal: AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error('Geocoding unavailable');
-    const [location] = await response.json();
+    [location] = await response.json(); }
     if (!location || !window.L) throw new Error('Map unavailable');
 
     const coordinates = [location.lat, location.lon];

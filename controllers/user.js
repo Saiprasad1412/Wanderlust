@@ -35,7 +35,7 @@ module.exports.about = async(req,res)=>{
 
 module.exports.login = async (req, res) => {
     req.flash("success", "Welcome Back To Your Account!");
-    const redirectUrl = req.session.redirectUrl || "/listing";
+    const candidate = res.locals.redirectUrl || req.session.redirectUrl; const redirectUrl = typeof candidate === "string" && candidate.startsWith("/") && !candidate.startsWith("//") && !candidate.includes("\\") ? candidate : "/listing";
     delete req.session.redirectUrl;
     res.redirect(redirectUrl);
 };
@@ -52,7 +52,7 @@ module.exports.logout = (req,res)=>{
 
 module.exports.googleAuth = async (req, res) => {
   req.flash("success", "Successfully logged in with Google!");
-  const redirectUrl = req.session.redirectUrl || "/listing";
+  const candidate = res.locals.redirectUrl || req.session.redirectUrl; const redirectUrl = typeof candidate === "string" && candidate.startsWith("/") && !candidate.startsWith("//") && !candidate.includes("\\") ? candidate : "/listing";
   delete req.session.redirectUrl;
   res.redirect(redirectUrl);
 };

@@ -5,41 +5,28 @@ const ExpressError = require("../utils/ExpressError.js");
 
 const addRatings = require("../utils/addRatings.js");
 
-const categories = new Set(["beach", "mountain", "city", "heritage", "adventure", "forest"]);
-const sortOptions = {
-  price_asc: { price: 1 },
-  price_desc: { price: -1 },
-  newest: { _id: -1 },
-};
-
-function searchPattern(value) {
-  const escaped = value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(escaped, "i");
-}
+const {buildSearch,PAGE_SIZE,cleanText,escapeRegex}=require("../utils/staySearch");
+const {areaCoordinates}=require("../utils/areaCoordinates");
 
 module.exports.listing = async (req, res) => {
-  const search = typeof req.query.search === "string" ? req.query.search.trim().slice(0, 120) : "";
-  const category = categories.has(req.query.category) ? req.query.category : "";
-  const sort = req.query.sort === "rating" || Object.hasOwn(sortOptions, req.query.sort) ? req.query.sort : "";
-  const rawPrice = req.query.maxPrice;
-  const maxPrice = typeof rawPrice === "string" && /^\d+$/.test(rawPrice) && Number.isSafeInteger(Number(rawPrice))
-    ? rawPrice : "";
-  const filter = {};
-
-  if (search) {
-    const pattern = searchPattern(search);
-    filter.$or = ["title", "location", "country", "category", "city", "tags"].map(field => ({ [field]: pattern }));
+  const {filter,query,page:requested,sortSpec}=buildSearch(req.query);
+  const total=await Listing.countDocuments(filter);
+  const pages=Math.max(1,Math.ceil(total/PAGE_SIZE)),page=Math.min(requested,pages);
+  let allListings;
+  if(query.sort==="rating"){
+    allListings=await Listing.aggregate([
+      {$match:filter},
+      {$lookup:{from:"reviews",localField:"reviews",foreignField:"_id",as:"ratingDocs",pipeline:[{$project:{rating:1}}]}},
+      {$addFields:{ratingAverage:{$ifNull:[{$avg:"$ratingDocs.rating"},0]},ratingCount:{$size:"$ratingDocs"}}},
+      {$sort:{ratingAverage:-1,ratingCount:-1,_id:1}},{$skip:(page-1)*PAGE_SIZE},{$limit:PAGE_SIZE},
+      {$project:{ratingDocs:0,reviews:0}}
+    ]);
+  } else {
+    allListings=await Listing.find(filter).sort(sortSpec).skip((page-1)*PAGE_SIZE).limit(PAGE_SIZE).populate("reviews","rating").lean();
+    allListings.forEach(addRatings);
   }
-  if (category) filter.category = category;
-  if (maxPrice) filter.price = { $lte: Number(maxPrice) };
-
-  const allListings = await Listing.find(filter).sort(sortOptions[sort] || {})
-    .populate("reviews", "rating").lean();
-  allListings.forEach(addRatings);
-  if (sort === "rating") {
-    allListings.sort((first, second) => second.ratingAverage - first.ratingAverage || second.ratingCount - first.ratingCount);
-  }
-  res.render("listings/listing.ejs", { allListings, query: { search, sort, maxPrice, category } });
+  allListings.forEach(stay=>{stay.area=areaCoordinates(stay)});
+  res.render("listings/listing.ejs",{allListings,query,total,page,pages,pageSize:PAGE_SIZE,mapOpen:req.query.view==="map"});
 };
 
 module.exports.create = async (req, res) => {
@@ -68,7 +55,7 @@ module.exports.show = async (req, res) => {
     req.flash("error", "Listing you requested for doesn't exist!");
     return res.redirect("/listing");
   }
-  res.render("./listings/show.ejs", { listing });
+  res.render("./listings/show.ejs", { listing, area: areaCoordinates(listing) });
 }
 
 module.exports.edit = async (req, res) => {
@@ -102,31 +89,20 @@ module.exports.delete = async (req, res) => {
 }
 
 
-module.exports.suggestions = async (req, res) => {
-  try {
-    const query = typeof req.query.q === "string" ? req.query.q.trim().slice(0, 120) : "";
-    if (!query || query.length < 2) {
-      return res.json([]); // Return empty array for short queries
+module.exports.suggestions = async (req,res) => {
+  const q=cleanText(req.query.q);
+  if(q.length<2)return res.json([]);
+  try{
+    const {filter}=buildSearch({search:q});
+    const results=await Listing.find(filter).select("_id title location country category price").limit(18).lean();
+    const destinations=new Map();
+    for(const stay of results){
+      const place=[stay.location,stay.country].filter(Boolean).join(", ");
+      if(!destinations.has(place)) destinations.set(place,{type:"destination",title:place,search:stay.location,subtitle:"Explore stays in this destination"});
     }
-
-    const regex = searchPattern(query);
-    const listings = await Listing.find({
-      $or: [
-        { title: regex },
-        { location: regex },
-        { country: regex },
-        { category: regex },
-        { description: regex }
-      ]
-    })
-      .select('_id title location') // limit fields
-      .limit(7); // limit results for performance
-
-    res.json(listings);
-  } catch (err) {
-    console.error('Error fetching suggestions:', err);
-    res.status(500).json({ error: 'Internal Server Error' });
-  }
+    const properties=results.slice(0,5).map(stay=>({type:"property",_id:stay._id,title:stay.title,location:stay.location,subtitle:[stay.location,stay.country].filter(Boolean).join(", ")}));
+    res.json([...destinations.values()].slice(0,5).concat(properties));
+  }catch(err){console.error("Suggestion lookup failed");res.status(500).json([])}
 };
 
 module.exports.myListings = async (req, res) => {

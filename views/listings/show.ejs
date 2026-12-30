@@ -3,7 +3,7 @@
 <div class="container page-section">
   <header class="page-heading">
     <a href="/listing"><i class="bi bi-arrow-left" aria-hidden="true"></i> Explore stays</a>
-    <h1 class="mt-2"><%= listing.title %></h1>
+    <h1 class="mt-2"><%= listing.title %></h1><a class="btn btn-outline-primary btn-sm mb-2" href="#area-map"><i class="bi bi-map"></i> Show on map</a>
     <p><i class="bi bi-geo-alt" aria-hidden="true"></i> <%= listing.location %>, <%= listing.country %>
       <% if (reviews.length) { %> · <a href="#guest-reviews"><i class="bi bi-star-fill" aria-hidden="true"></i> <%= (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1) %> (<%= reviews.length %> <%= reviews.length === 1 ? 'review' : 'reviews' %>)</a><% } %>
     </p>
@@ -38,7 +38,11 @@
     <aside class="panel booking-panel" aria-label="Book this stay">
       <p class="mb-2"><strong>₹<%= listing.price.toLocaleString('en-IN') %></strong> <span class="text-muted">per night</span></p>
       <div class="booking-actions">
-        <a href="/bookings/new/<%= listing._id %>" class="btn btn-primary">Book this stay</a>
+        <form class="stay-book-form" action="/bookings/new/<%= listing._id %>" method="GET">
+  <div class="stay-book-dates"><label>Check-in<input type="date" name="startDate" class="form-control" required></label><label>Check-out<input type="date" name="endDate" class="form-control" required></label></div>
+  <label>Adults<select name="adults" class="form-select"><% for(let guests=1;guests<=8;guests++){ %><option value="<%= guests %>" <%= guests===2?'selected':'' %>><%= guests %> <%= guests===1?'adult':'adults' %></option><% } %></select></label>
+  <button class="btn btn-primary w-100" type="submit">Review booking <i class="bi bi-arrow-right"></i></button>
+</form>
         <%- include('../includes/save-stay', { listing }) %>
       </div>
       <% if (owner) { %>
@@ -59,9 +63,9 @@
         <p class="mb-0 text-muted">The host hasn’t provided a separate list of amenities, house rules or cancellation terms. Check the description or <a href="/contact">contact support</a> before booking.</p>
       </section>
       <section>
-        <h2>Where you’ll be</h2>
-        <p><%= listing.location %>, <%= listing.country %></p>
-        <div id="map" class="stay-map" data-location="<%= listing.location %>, <%= listing.country %>" aria-label="Map of the surrounding area">
+        <h2 id="area-map">Where you’ll be</h2>
+        <p><%= listing.location %>, <%= listing.country %> · Approximate area, not the exact property address.</p>
+        <div id="map" class="stay-map" data-location="<%= listing.location %>, <%= listing.country %>" data-area="<%= JSON.stringify(area) %>" aria-label="Map of the surrounding area">
           <p class="map-status" id="mapStatus" role="status">Loading area map…</p>
         </div>
         <a id="directions-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=<%= encodeURIComponent(listing.location + ', ' + listing.country) %>" target="_blank" rel="noopener" class="btn btn-outline-primary mt-3">Directions in Google Maps <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>

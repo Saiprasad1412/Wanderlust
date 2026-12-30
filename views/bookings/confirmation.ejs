@@ -1,10 +1,12 @@
-<% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('Booking received') + ' | '); %>
+<% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('Booking details') + ' | '); %>
 <section class="container page-section form-page">
   <div class="empty-state">
     <i class="bi bi-calendar-check" aria-hidden="true"></i>
-    <h1 class="fs-2">Booking received</h1>
-    <p>Your booking for <strong><%= booking.listing?.title || 'this stay' %></strong> has been recorded.</p>
-    <p>We sent the booking details to <strong><%= booking.user.email %></strong>.</p>
+    <h1 class="fs-2"><%= booking.testMode ? 'Test complete · No real reservation' : 'Booking confirmed' %></h1>
+    <p><strong><%= booking.listingTitle || 'Your stay' %></strong></p>
+    <p><%= booking.startDate.toISOString().slice(0,10) %> to <%= booking.endDate.toISOString().slice(0,10) %></p>
+    <p>₹<%= booking.totalPrice.toLocaleString('en-IN',{minimumFractionDigits:2}) %> · <%= booking.paymentMethod || 'Payment verified' %></p>
+    <p>Payment reference: <%= booking.paymentId %></p>
     <a href="/listing/mybookings" class="btn btn-primary">View my bookings</a>
   </div>
 </section>

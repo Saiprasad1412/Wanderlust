@@ -15,20 +15,20 @@
       </div>
     </div>
   </article>
-  <form action="/bookings/checkout" method="POST" class="panel checkout-form" id="bookingForm" data-price="<%= listing.price %>">
+  <form action="/bookings/checkout" method="POST" class="panel checkout-form" id="bookingForm" data-price="<%= listing.price %>" data-payment-configured="<%= paymentConfigured ? 'true' : 'false' %>">
     <input type="hidden" name="listingId" value="<%= listing._id %>">
-    <input type="hidden" name="totalPrice" id="totalPriceInput" value="0">
+    <input type="hidden" name="expectedAmount" id="expectedAmount" value="0">
     <fieldset>
       <legend class="fs-5">Travel dates</legend>
       <div class="row g-3">
-        <div class="col-sm-6"><label for="startDate" class="form-label">Check-in</label><input type="date" class="form-control" id="startDate" name="startDate" required></div>
-        <div class="col-sm-6"><label for="endDate" class="form-label">Check-out</label><input type="date" class="form-control" id="endDate" name="endDate" required></div>
+        <div class="col-sm-6"><label for="startDate" class="form-label">Check-in</label><input type="date" class="form-control" id="startDate" name="startDate" value="<%= prefill.startDate %>" required></div>
+        <div class="col-sm-6"><label for="endDate" class="form-label">Check-out</label><input type="date" class="form-control" id="endDate" name="endDate" value="<%= prefill.endDate %>" required></div>
       </div>
     </fieldset>
     <fieldset>
       <legend class="fs-5">Guests</legend>
       <div class="row g-3">
-        <div class="col-sm-6"><label for="adults" class="form-label">Adults</label><input id="adults" type="number" name="adults" min="1" value="1" class="form-control" required></div>
+        <div class="col-sm-6"><label for="adults" class="form-label">Adults</label><input id="adults" type="number" name="adults" min="1" value="<%= prefill.adults %>" class="form-control" required></div>
         <div class="col-sm-6"><label for="children" class="form-label">Children</label><input id="children" type="number" name="children" min="0" value="0" class="form-control"></div>
       </div>
     </fieldset>
@@ -38,14 +38,8 @@
       <div class="form-check"><input class="form-check-input" type="checkbox" name="addons" value="pickup" id="pickup"><label class="form-check-label" for="pickup">Airport pickup (₹500 one time)</label></div>
     </fieldset>
     <div><label class="form-label" for="fullName">Full name</label><input type="text" id="fullName" name="fullName" autocomplete="name" class="form-control" required></div>
-    <div>
-      <label for="paymentMethod" class="form-label">Preferred payment method</label>
-      <select class="form-select" name="paymentMethod" id="paymentMethod" aria-describedby="paymentHelp" required>
-        <option value="" disabled selected>Choose a payment method</option>
-        <option value="credit_card">Credit card</option><option value="debit_card">Debit card</option><option value="upi">UPI</option>
-      </select>
-      <p class="form-text mb-0" id="paymentHelp">Checkout records your preference. Contact support for payment arrangements.</p>
-    </div>
+    <% if (testMode) { %><div class="alert alert-info">Test checkout · No real charges or reservations.</div><% } %>
+    <p class="text-muted small">Choose your payment method securely in Razorpay. A booking is confirmed only after the payment is verified.</p>
     <div class="checkout-summary">
       <h2 class="fs-4">Booking summary</h2>
       <dl class="mb-1">
@@ -56,7 +50,7 @@
       <p class="fw-bold mb-0">Total <output id="totalPriceLabel" for="startDate endDate breakfast pickup" aria-live="polite">₹0</output></p>
     </div>
     <div class="form-check"><input type="checkbox" id="agree" class="form-check-input" required><label for="agree" class="form-check-label">I’ve checked my dates, guest details and total.</label></div>
-    <button type="submit" class="btn btn-primary">Submit booking</button>
+    <button type="submit" class="btn btn-primary" disabled>Pay with Razorpay</button><p id="paymentStatus" class="mt-3" role="status" aria-live="polite"></p><a href="/listing/mybookings">Check My Bookings</a><noscript>Enable JavaScript to pay.</noscript>
   </form>
 </section>
-<script src="/js/checkout.js" defer></script>
+<% if (paymentConfigured) { %><script src="https://checkout.razorpay.com/v1/checkout.js" defer></script><% } %><script src="/js/checkout.js" defer></script>

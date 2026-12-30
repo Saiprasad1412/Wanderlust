@@ -5,7 +5,7 @@
     <% } else { %>
       <span class="photo-placeholder"><i class="bi bi-image" aria-hidden="true"></i> Photo unavailable</span>
     <% } %>
-    <%- include('save-stay', { listing }) %>
+    <% if(listing.category){ %><span class="stay-kind"><%= listing.category %></span><% } %><%- include('save-stay', { listing }) %>
   </div>
   <div class="stay-content">
     <div class="stay-meta">
@@ -15,6 +15,6 @@
       <% } %>
     </div>
     <h3><a class="stretched-link" href="/listing/<%= listing._id %>"><%= listing.title %></a></h3>
-    <p><strong>₹<%= listing.price.toLocaleString('en-IN') %></strong> <span>per night</span></p>
+    <p class="stay-price"><strong>₹<%= listing.price.toLocaleString('en-IN') %></strong> <span>per night</span></p>
   </div>
 </article>

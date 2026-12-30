@@ -1,50 +1,27 @@
-<% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn('Explore stays') + ' | '); %>
-<section class="browse-intro">
-  <div class="container">
-    <h1>Explore stays</h1>
-    <p>Find somewhere to stay by destination, property type or price.</p>
-    <%- include('../includes/search', { query }) %>
+<% layout('/layouts/boilerplate.ejs'); block('pageTitle','Explore stays | '); %>
+<% const pathFor=(changes={})=>{const p=new URLSearchParams(Object.entries({...query,...changes}).filter(([k,v])=>v&&v!=='recommended'));return '/listing'+(p.size?'?'+p:'')}; %>
+<section class="search-page-top"><div class="container"><div class="browse-copy"><span class="travel-kicker">DISCOVER STAYS</span><h1><%= query.search ? 'Stays in or near '+query.search : 'Find a place to stay' %></h1><p>Browse accommodations, compare prices and explore the area.</p></div><%- include('../includes/search',{query}) %></div></section>
+<div class="container browse-wrap">
+  <%- include('../includes/categories',{query,active:true}) %>
+  <div class="results-head"><div><h2><%= total %> <%= total===1?'stay':'stays' %> found</h2><p>Prices shown per night. Choose dates at checkout.</p></div><div class="view-switch" aria-label="Results view"><button id="listView" type="button" aria-pressed="<%= !mapOpen %>"><i class="bi bi-grid"></i> List</button><button id="mapView" type="button" aria-pressed="<%= mapOpen %>"><i class="bi bi-map"></i> Show map</button></div></div>
+  <div class="browse-layout">
+    <details class="filter-panel search-filters" open><summary><i class="bi bi-sliders"></i> Filters</summary><form class="filter-form" method="GET" action="/listing">
+      <input type="hidden" name="search" value="<%= query.search %>"><input type="hidden" name="category" value="<%= query.category %>">
+      <div><label for="sortSelect" class="form-label">Sort by</label><select id="sortSelect" name="sort" class="form-select"><% for(const [v,l] of [['recommended','Recommended'],['price_asc','Lowest price'],['price_desc','Highest price'],['rating','Top rated'],['newest','Newest']]){ %><option value="<%= v %>" <%= query.sort===v?'selected':'' %>><%= l %></option><% } %></select></div>
+      <div><label for="minPrice" class="form-label">Minimum nightly price (₹)</label><input id="minPrice" name="minPrice" type="number" min="0" max="9999999" class="form-control" placeholder="No minimum" value="<%= query.minPrice %>"></div>
+      <div><label for="maxPrice" class="form-label">Maximum nightly price (₹)</label><input id="maxPrice" name="maxPrice" type="number" min="0" max="9999999" class="form-control" placeholder="No maximum" value="<%= query.maxPrice %>"></div>
+      <button class="btn btn-primary" type="submit">Apply filters</button><a href="<%= pathFor({minPrice:'',maxPrice:'',sort:'recommended',category:'',page:''}) %>" class="btn btn-outline-primary">Reset filters</a>
+    </form></details>
+    <div id="resultsArea" class="results-area <%= mapOpen?'map-enabled':'' %>">
+      <div class="results-list">
+        <% if(!total){ %><div class="empty-state"><i class="bi bi-compass"></i><h3>No matching stays</h3><p>Try another destination or broaden your budget.</p><a class="btn btn-primary" href="/listing">Browse all stays</a></div><% } %>
+        <div class="stay-grid result-grid" id="listingContainer"><% for(const listing of allListings){ %><div class="result-item" data-id="<%= listing._id %>" data-location="<%= listing.location %>" data-country="<%= listing.country %>" data-title="<%= listing.title %>" data-price="<%= listing.price %>" data-area="<%= JSON.stringify(listing.area||null) %>"><%- include('../includes/stay-card',{listing}) %></div><% } %></div>
+        <% if(pages>1){ %><nav class="pagination-line" aria-label="Search result pages"><% if(page>1){ %><a class="btn btn-outline-primary" href="<%= pathFor({page:page-1,view:mapOpen?'map':''}) %>"><i class="bi bi-chevron-left"></i> Previous</a><% } %><span>Page <%= page %> of <%= pages %></span><% if(page<pages){ %><a class="btn btn-outline-primary" href="<%= pathFor({page:page+1,view:mapOpen?'map':''}) %>">Next <i class="bi bi-chevron-right"></i></a><% } %></nav><% } %>
+      </div>
+      <aside id="resultsMapPanel" class="results-map-panel" <%= mapOpen?'':'hidden' %>><div class="map-header"><div><strong>Explore the area</strong><small id="mapCount" aria-live="polite">Loading locations…</small></div><button id="closeMap" class="icon-button" type="button" aria-label="Close map"><i class="bi bi-x-lg"></i></button></div><div id="resultsMap" role="region" aria-label="Map of matching accommodation areas"></div><p class="map-footnote">Pins show approximate destination areas, not exact hotel addresses. Only this results page is mapped.</p><div id="mapFallback" hidden></div></aside>
+    </div>
   </div>
-</section>
-<div class="container discovery">
-  <%- include('../includes/categories', { query, active: true }) %>
-  <details class="filter-panel" <%= query.sort || query.maxPrice ? 'open' : '' %>>
-    <summary><i class="bi bi-sliders" aria-hidden="true"></i> Filters and sorting</summary>
-    <form action="/listing" method="GET" class="filter-form">
-      <input type="hidden" name="search" value="<%= query.search %>">
-      <input type="hidden" name="category" value="<%= query.category %>">
-      <div>
-        <label for="sortSelect" class="form-label">Sort by</label>
-        <select id="sortSelect" name="sort" class="form-select">
-          <% for (const [value, label] of [['', 'Recommended'], ['price_asc', 'Lowest price'], ['price_desc', 'Highest price'], ['rating', 'Highest rated'], ['newest', 'Newest']]) { %>
-            <option value="<%= value %>" <%= query.sort === value ? 'selected' : '' %>><%= label %></option>
-          <% } %>
-        </select>
-      </div>
-      <div>
-        <label for="maxPrice" class="form-label">Max price per night (₹)</label>
-        <input id="maxPrice" name="maxPrice" class="form-control" type="number" min="0" step="1" value="<%= query.maxPrice %>" placeholder="Any price">
-      </div>
-      <button class="btn btn-primary" type="submit">Apply filters</button>
-      <a class="btn btn-outline-secondary" href="/listing<%= query.search ? '?search=' + encodeURIComponent(query.search) : '' %>">Reset</a>
-    </form>
-  </details>
-  <section class="stay-section">
-    <div class="section-heading">
-      <h2><%= query.search ? 'Results for “' + query.search + '”' : 'Places to stay' %></h2>
-      <span><%= allListings.length %> <%= allListings.length === 1 ? 'stay' : 'stays' %></span>
-    </div>
-    <% if (!allListings.length) { %>
-      <div class="empty-state"><i class="bi bi-compass" aria-hidden="true"></i><h3>No stays found</h3><p>Try another destination or clear the filters.</p><a class="btn btn-outline-primary" href="/listing">Browse all stays</a></div>
-    <% } %>
-    <div class="stay-grid" id="listingContainer">
-      <% allListings.forEach((listing, index) => { %>
-        <div <%- index >= 30 ? 'data-more-item' : '' %>><%- include('../includes/stay-card', { listing }) %></div>
-      <% }); %>
-    </div>
-    <% if (allListings.length > 30) { %>
-      <div class="more-action"><button type="button" class="btn btn-outline-primary" data-show-more="listingContainer" aria-controls="listingContainer" hidden>Show more stays</button></div>
-    <% } %>
-  </section>
 </div>
-<script src="/js/searchbar.js" defer></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="/js/searchbar.js" defer></script><script src="/js/results-map.js" defer></script>

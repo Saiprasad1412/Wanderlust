@@ -25,7 +25,7 @@
                       <% if (booking.listing) { %><a href="/listing/<%= booking.listing._id %>"
                         class="text-decoration-none text-primary fw-semibold">
                         <%= booking.listing.title %>
-                      </a><% } else { %>Listing unavailable<% } %>
+                      </a><% } else { %><%= booking.listingTitle || 'Listing unavailable' %><% } %>
                     </h5>
                     <p class="card-text text-muted small mb-1">
                       <i class="bi bi-geo-alt-fill me-1"></i>
@@ -38,11 +38,17 @@
                         <%= booking.endDateFormatted %>
                     </p>
                     <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
-                      <span class="badge bg-success px-3 py-2 rounded-pill"><%= booking.status === "pending" ? "Pending" : booking.status || "Booked" %></span>
                       <div>
-                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
-                          data-bs-target="#cancelModal-<%= booking._id %>">Cancel</button>
+                        <% if (booking.testMode) { %><span class="badge text-bg-warning mb-1">TEST ONLY</span><br><% } %>
+                        <% if (booking.status === "confirmed" && booking.paymentId) { %>
+                          <a href="/bookings/confirmation/<%= booking._id %>" class="badge text-bg-success">Confirmed · Details</a>
+                        <% } else if (booking.status === "cancelled") { %><span class="badge text-bg-secondary">Cancelled</span>
+                        <% } else if (booking.orderId) { %><span class="badge text-bg-warning">Payment pending</span>
+                        <% } else { %><span class="badge text-bg-secondary">Previous booking · Payment unverified</span><% } %>
                       </div>
+                      <% if (booking.status === "confirmed" || (!booking.orderId && booking.status === "pending")) { %>
+                      <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cancelModal-<%= booking._id %>">Cancel</button>
+                      <% } %>
                     </div>
                   </div>
                 </div>
@@ -57,7 +63,7 @@
                       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                      Cancel your reservation<% if (booking.listing) { %> at <strong><%= booking.listing.title %></strong><% } %>?
+                      Cancel your reservation<% if (booking.listing) { %> at <strong><%= booking.listing.title %></strong><% } %>? Cancellation does not automatically issue a refund; contact support if needed.
                     </div>
                     <div class="modal-footer">
                       <form action="/bookings/<%= booking._id %>?_method=DELETE" method="POST">

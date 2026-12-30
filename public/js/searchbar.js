@@ -29,8 +29,8 @@ input.addEventListener('input', () => {
       for (const result of results) {
         const item = document.createElement('li');
         const link = document.createElement('a');
-        link.href = '/listing/' + encodeURIComponent(result._id);
-        link.textContent = result.title + ' — ' + result.location;
+        link.href = result.type === 'destination' ? '/listing?search=' + encodeURIComponent(result.search) : '/listing/' + encodeURIComponent(result._id);
+        link.textContent = result.title + (result.subtitle ? ' · ' + result.subtitle : '');
         item.append(link);
         suggestions.append(item);
       }
