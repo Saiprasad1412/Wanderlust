@@ -1,6 +1,6 @@
 /* Refresh only the isolated localhost preview catalog; never connect to Atlas or production. */
 const fs=require("node:fs"),path=require("node:path"),mongoose=require("mongoose");
-const Listing=require("../models/listing"),User=require("../models/user"),{demoListing}=require("./demoCatalog");
+const Listing=require("../models/listing"),User=require("../models/user"),{allocateDemoCovers}=require("./demoCatalog");
 const db="mongodb://127.0.0.1:27219/wanderlust_local_preview";
 const root=path.resolve(__dirname,".."),fixtures=path.join(root,".local","catalog-photos"),uploads=path.join(root,".local","uploads");
 (async()=>{
@@ -13,9 +13,9 @@ const root=path.resolve(__dirname,".."),fixtures=path.join(root,".local","catalo
  fs.mkdirSync(uploads,{recursive:true});
  const backup=path.join(root,".local","catalog-backup-"+Date.now()+".json");
  fs.writeFileSync(backup,JSON.stringify(listings,null,2));
- const copied=new Set(),ops=[];
+ const dataRows=allocateDemoCovers(listings),copied=new Set(),ops=[];
  for(const [i,listing] of listings.entries()){
-   const data=demoListing(listing,i);
+   const data=dataRows[i];
    const images=data.images.map(photo=>{
      const filename=photo.filename,source=path.join(fixtures,String(photo.assetIndex).padStart(2,"0")+".jpg"),target=path.join(uploads,filename);
      if(!copied.has(filename)&&fs.existsSync(source)){fs.copyFileSync(source,target);copied.add(filename);}

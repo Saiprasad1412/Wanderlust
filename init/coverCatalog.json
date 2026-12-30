@@ -1,0 +1,371 @@
+{
+  "pools": {
+    "city": [
+      123,
+      128,
+      122,
+      127,
+      49,
+      125,
+      46,
+      126,
+      120,
+      131,
+      129
+    ],
+    "mountain": [
+      44,
+      43,
+      105,
+      108,
+      104,
+      102,
+      101,
+      48,
+      106,
+      109
+    ],
+    "beach": [
+      115,
+      3,
+      5,
+      4,
+      117,
+      24,
+      21,
+      110,
+      114,
+      27,
+      113
+    ],
+    "heritage": [
+      139,
+      134,
+      137,
+      138,
+      136,
+      41,
+      50,
+      140
+    ],
+    "forest": [
+      143,
+      16,
+      12,
+      146
+    ],
+    "adventure": [
+      153,
+      151,
+      148,
+      11,
+      152
+    ]
+  },
+  "commons": {
+    "101": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Cecil_Oberoi.jpg/960px-Cecil_Oberoi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Cecil_Oberoi.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Shyamal",
+      "sourceTitle": "Cecil Oberoi.jpg"
+    },
+    "102": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Clarkes_Hotel_Shimla.jpg/960px-Clarkes_Hotel_Shimla.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Clarkes_Hotel_Shimla.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Shyamal L.",
+      "sourceTitle": "Clarkes Hotel Shimla.jpg"
+    },
+    "104": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Cottage_Simsa_Manali_Himachal_May24_A7CR_00117.jpg/960px-Cottage_Simsa_Manali_Himachal_May24_A7CR_00117.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Cottage_Simsa_Manali_Himachal_May24_A7CR_00117.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email tagooty@yahoo.com or write on my talk page , for my information. Please contact me before commercial use. Please do not upload an edited image here without consulting me. I would like to make corrections only at my own source to ensure that the changes improve the image and are preserved. Otherwise you may upload an edited image with a new name. Please use one of the templates derivative or extract .",
+      "sourceTitle": "Cottage Simsa Manali Himachal May24 A7CR 00117.jpg"
+    },
+    "105": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Cottages_Simsa_Manali_Himachal_May24_A7CR_00116.jpg/960px-Cottages_Simsa_Manali_Himachal_May24_A7CR_00116.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Cottages_Simsa_Manali_Himachal_May24_A7CR_00116.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email tagooty@yahoo.com or write on my talk page , for my information. Please contact me before commercial use. Please do not upload an edited image here without consulting me. I would like to make corrections only at my own source to ensure that the changes improve the image and are preserved. Otherwise you may upload an edited image with a new name. Please use one of the templates derivative or extract .",
+      "sourceTitle": "Cottages Simsa Manali Himachal May24 A7CR 00116.jpg"
+    },
+    "106": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Fortune_Resort_Heevan%2C_Srinagar.jpg/960px-Fortune_Resort_Heevan%2C_Srinagar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Fortune_Resort_Heevan,_Srinagar.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Slyronit",
+      "sourceTitle": "Fortune Resort Heevan, Srinagar.jpg"
+    },
+    "108": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Namkha_Resort_Padum_Zanskar_Oct22_A7C_03760.jpg/960px-Namkha_Resort_Padum_Zanskar_Oct22_A7C_03760.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Namkha_Resort_Padum_Zanskar_Oct22_A7C_03760.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "This Photo was taken by Timothy A. Gonsalves . Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email tagooty@yahoo.com or write on my talk page , for my information. Please contact me before commercial use. Please do not upload an edited image here without consulting me. I would like to make corrections only at my own source to ensure that the changes improve the image and are preserved. Otherwise you may upload an edited image with a new name. Please use one of the templates derivative or extract .",
+      "sourceTitle": "Namkha Resort Padum Zanskar Oct22 A7C 03760.jpg"
+    },
+    "109": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/The_Green_Apple_Manali.jpg/960px-The_Green_Apple_Manali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Green_Apple_Manali.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Thegreenapplemanali",
+      "sourceTitle": "The Green Apple Manali.jpg"
+    },
+    "110": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Hotel_pool_and_loungers_in_Goa.jpg/960px-Hotel_pool_and_loungers_in_Goa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Hotel_pool_and_loungers_in_Goa.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Matt01273",
+      "sourceTitle": "Hotel pool and loungers in Goa.jpg"
+    },
+    "113": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Park_Hyatt_Goa_Resort_and_Spa.jpg/960px-Park_Hyatt_Goa_Resort_and_Spa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Park_Hyatt_Goa_Resort_and_Spa.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Phdswaindia",
+      "sourceTitle": "Park Hyatt Goa Resort and Spa.jpg"
+    },
+    "114": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/India_Grand_Hyatt_Hotel_Goa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:India_Grand_Hyatt_Hotel_Goa.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Braas Monier Building Group",
+      "sourceTitle": "India Grand Hyatt Hotel Goa.jpg"
+    },
+    "115": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Daman_resort%281%29.jpg/960px-Daman_resort%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Daman_resort(1).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Ameyawiki",
+      "sourceTitle": "Daman resort(1).jpg"
+    },
+    "117": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Puri_Sterling_Resort_1.jpg/960px-Puri_Sterling_Resort_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Puri_Sterling_Resort_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Rangan Datta Wiki",
+      "sourceTitle": "Puri Sterling Resort 1.jpg"
+    },
+    "120": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Hotel_at_Porvori.jpg/960px-Hotel_at_Porvori.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Hotel_at_Porvori.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Amol Bakshi",
+      "sourceTitle": "Hotel at Porvori.jpg"
+    },
+    "121": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Guest_house_in_Salcete%2C_Goa.jpg/960px-Guest_house_in_Salcete%2C_Goa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Guest_house_in_Salcete,_Goa.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Fredericknoronha",
+      "sourceTitle": "Guest house in Salcete, Goa.jpg"
+    },
+    "122": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Four_Seasons_Hotel_Bangalore.jpg/960px-Four_Seasons_Hotel_Bangalore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Bangalore.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Manoharhd",
+      "sourceTitle": "Four Seasons Hotel Bangalore.jpg"
+    },
+    "123": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Fortune_Select_Trinity_Hotel_Whitefield_Road_Bangalore_2-25-2012_4-58-49_PM.JPG/960px-Fortune_Select_Trinity_Hotel_Whitefield_Road_Bangalore_2-25-2012_4-58-49_PM.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Fortune_Select_Trinity_Hotel_Whitefield_Road_Bangalore_2-25-2012_4-58-49_PM.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Amol.Gaitonde",
+      "sourceTitle": "Fortune Select Trinity Hotel Whitefield Road Bangalore 2-25-2012 4-58-49 PM.JPG"
+    },
+    "125": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Radha_Hotel_at_Whitefield_Road_Bangalore_2-25-2012_4-58-37_PM.JPG/960px-Radha_Hotel_at_Whitefield_Road_Bangalore_2-25-2012_4-58-37_PM.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Radha_Hotel_at_Whitefield_Road_Bangalore_2-25-2012_4-58-37_PM.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Amol.Gaitonde",
+      "sourceTitle": "Radha Hotel at Whitefield Road Bangalore 2-25-2012 4-58-37 PM.JPG"
+    },
+    "126": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Four_Seasons_Hotel_Mumbai.jpg/960px-Four_Seasons_Hotel_Mumbai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Mumbai.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Creater903a",
+      "sourceTitle": "Four Seasons Hotel Mumbai.jpg"
+    },
+    "127": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Hyatt_Regency%2C_Mumbai%2C_Maharashtra%2C_daytime%2C_front_facade.jpg/960px-Hyatt_Regency%2C_Mumbai%2C_Maharashtra%2C_daytime%2C_front_facade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Hyatt_Regency,_Mumbai,_Maharashtra,_daytime,_front_facade.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Anchal17",
+      "sourceTitle": "Hyatt Regency, Mumbai, Maharashtra, daytime, front facade.jpg"
+    },
+    "128": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Hotel_Ritz-Carlton%2C_Airport_Road%2C_Pune.jpg/960px-Hotel_Ritz-Carlton%2C_Airport_Road%2C_Pune.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Hotel_Ritz-Carlton,_Airport_Road,_Pune.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "DesiBoy101",
+      "sourceTitle": "Hotel Ritz-Carlton, Airport Road, Pune.jpg"
+    },
+    "129": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/HOTEL_HYATT_FRONT_VIEW.JPG/960px-HOTEL_HYATT_FRONT_VIEW.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:HOTEL_HYATT_FRONT_VIEW.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Nehakale",
+      "sourceTitle": "HOTEL HYATT FRONT VIEW.JPG"
+    },
+    "131": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Hotel_Studio_Estique%2C_off_Bund_Garden_Road%2C_Pune.jpg/960px-Hotel_Studio_Estique%2C_off_Bund_Garden_Road%2C_Pune.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Hotel_Studio_Estique,_off_Bund_Garden_Road,_Pune.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "DesiBoy101",
+      "sourceTitle": "Hotel Studio Estique, off Bund Garden Road, Pune.jpg"
+    },
+    "134": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Shiv_Vilas_Resorts_-_Jaipur_Full_View.jpg/960px-Shiv_Vilas_Resorts_-_Jaipur_Full_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Shiv_Vilas_Resorts_-_Jaipur_Full_View.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Shiv Vilas Resorts",
+      "sourceTitle": "Shiv Vilas Resorts - Jaipur Full View.jpg"
+    },
+    "136": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Hotel_Vivana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Hotel_Vivana.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Churiajitgarh",
+      "sourceTitle": "Hotel Vivana.jpg"
+    },
+    "137": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Piramal_Haveli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Piramal_Haveli.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Meena Kadri",
+      "sourceTitle": "Piramal Haveli.jpg"
+    },
+    "138": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Shahpura_Haveli_Front_Facade_Picture.jpg/960px-Shahpura_Haveli_Front_Facade_Picture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Shahpura_Haveli_Front_Facade_Picture.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Digrajsingh",
+      "sourceTitle": "Shahpura Haveli Front Facade Picture.jpg"
+    },
+    "139": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Sukhdham_Kothi%2C_Kota.jpg/960px-Sukhdham_Kothi%2C_Kota.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Sukhdham_Kothi,_Kota.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Shrikant Bansod",
+      "sourceTitle": "Sukhdham Kothi, Kota.jpg"
+    },
+    "140": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Bikaner-18-Hotel_Raj_Haveli-2018-gje.jpg/960px-Bikaner-18-Hotel_Raj_Haveli-2018-gje.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Bikaner-18-Hotel_Raj_Haveli-2018-gje.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Gerd Eichmann",
+      "sourceTitle": "Bikaner-18-Hotel Raj Haveli-2018-gje.jpg"
+    },
+    "143": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Cozy_Cottages.jpg/960px-Cozy_Cottages.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Cozy_Cottages.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Dallasbeachresort",
+      "sourceTitle": "Cozy Cottages.jpg"
+    },
+    "146": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Patlidun_Resort_in_Jim_Corbett.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Patlidun_Resort_in_Jim_Corbett.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Patlidun",
+      "sourceTitle": "Patlidun Resort in Jim Corbett.jpg"
+    },
+    "147": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Surya_Shibir_Resort.jpg/960px-Surya_Shibir_Resort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Surya_Shibir_Resort.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "artist": "Dhaval Surana",
+      "sourceTitle": "Surya Shibir Resort.jpg"
+    },
+    "148": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/A_camp_site_by_the_Ganga%2C_Rishikesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:A_camp_site_by_the_Ganga,_Rishikesh.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "https://www.flickr.com/photos/simplysahil5/",
+      "sourceTitle": "A camp site by the Ganga, Rishikesh.jpg"
+    },
+    "151": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Campsite_at_Gui_%2849011088343%29.jpg/960px-Campsite_at_Gui_%2849011088343%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Campsite_at_Gui_(49011088343).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "artist": "Mike Prince from Bangalore, India",
+      "sourceTitle": "Campsite at Gui (49011088343).jpg"
+    },
+    "152": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Abhay_Resort_%26_Camp.jpg/960px-Abhay_Resort_%26_Camp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Abhay_Resort_%26_Camp.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Msrathore0007",
+      "sourceTitle": "Abhay Resort & Camp.jpg"
+    },
+    "153": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Tented_camp_hotel_rooms_in_Samode_Bagh_-_panoramio.jpg/960px-Tented_camp_hotel_rooms_in_Samode_Bagh_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Tented_camp_hotel_rooms_in_Samode_Bagh_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Walter Schärer",
+      "sourceTitle": "Tented camp hotel rooms in Samode Bagh - panoramio.jpg"
+    }
+  },
+  "extra": {
+    "39": "photo-1755613708939-d572099433ab",
+    "40": "photo-1796221056963-7c162e1788c9",
+    "41": "photo-1630986431773-170e9215b8b3",
+    "42": "photo-1758911375046-349fffc2742a",
+    "43": "photo-1790929010063-dc01f26e73a8",
+    "44": "photo-1775023664015-2ec930caa002",
+    "46": "photo-1771513181348-1217661f0893",
+    "48": "photo-1755316695371-6a1dd220151d",
+    "49": "photo-1781512436292-f2687f67f605",
+    "50": "photo-1720070143795-52e5f5ed7eaf"
+  },
+  "pages": {
+    "39": "https://unsplash.com/photos/modern-hotel-room-with-city-view-through-window-pRAs34PRUuU",
+    "40": "https://unsplash.com/photos/city-skyline-view-from-hotel-room-PQDKeqb5buk",
+    "41": "https://unsplash.com/photos/brown-and-white-concrete-building-NFHKehS1RPc",
+    "42": "https://unsplash.com/photos/view-up-into-a-building-courtyard-with-balconies-and-sky-eksjDtKDzDI",
+    "43": "https://unsplash.com/photos/wooden-hotel-in-dense-pine-forest-Mo7VwYT9F3A",
+    "44": "https://unsplash.com/photos/wooden-lodge-nestled-among-tall-pine-trees-aSJ8Dbu4F8k",
+    "46": "https://unsplash.com/photos/a-modern-building-facade-with-many-small-square-windows-AMzaFuSnRK8",
+    "48": "https://unsplash.com/photos/modern-hotel-building-with-unique-pitched-roof-design-rDaiIFAZCGc",
+    "49": "https://unsplash.com/photos/modern-apartment-building-exterior-with-numerous-windows-and-balconies-lC2Atn-fmow",
+    "50": "https://unsplash.com/photos/a-large-building-with-a-lawn-in-front-of-it-TvPYUlxXa00"
+  }
+}

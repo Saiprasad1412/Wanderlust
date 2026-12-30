@@ -14,3 +14,16 @@ test("demo resort names are unique and independent of destination",()=>{
  assert.equal(demoListing({location:"Goa",category:"beach"},3).title,demoListing({location:"Chennai",category:"beach"},3).title);
  assert(names.every(s=>!s.startsWith("Goa")&&!s.startsWith("Chennai")));
 });
+test("catalog cover pool is globally unique and never reused in secondary galleries",()=>{
+ const {COVER_POOLS,galleryFor,MARINE_PHOTOS}=require("../init/demoCatalog");
+ const ids=Object.values(COVER_POOLS).flat(),coverIds=new Set(ids);
+ assert.equal(ids.length,49);assert.equal(coverIds.size,49);
+ for(const [category,choices] of Object.entries(COVER_POOLS)){
+  for(let i=0;i<choices.length;i++){
+   const gallery=galleryFor(category,i,i,category==="city"?"Goa":"Shimla");
+   assert.equal(gallery.length,6);assert.equal(gallery[0].assetIndex,choices[i]);
+   assert(gallery.slice(1).every(p=>!coverIds.has(p.assetIndex)));
+   if(category!=="beach")assert(gallery.every(p=>!MARINE_PHOTOS.has(p.assetIndex)));
+  }
+ }
+});
