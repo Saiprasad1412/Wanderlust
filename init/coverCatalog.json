@@ -11,7 +11,18 @@
       126,
       120,
       131,
-      129
+      129,
+      201,
+      202,
+      205,
+      208,
+      209,
+      210,
+      212,
+      213,
+      217,
+      219,
+      221
     ],
     "mountain": [
       44,
@@ -36,7 +47,8 @@
       110,
       114,
       27,
-      113
+      113,
+      216
     ],
     "heritage": [
       139,
@@ -342,6 +354,102 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "artist": "Walter Schärer",
       "sourceTitle": "Tented camp hotel rooms in Samode Bagh - panoramio.jpg"
+    },
+    "201": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Avasa_Hotel%2CMadhapur%2C_Hyd.jpg/960px-Avasa_Hotel%2CMadhapur%2C_Hyd.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Avasa_Hotel,Madhapur,_Hyd.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Chittichanu",
+      "sourceTitle": "Avasa Hotel,Madhapur, Hyd.jpg"
+    },
+    "202": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Ibis_Hyderabad_Hitech_City_Hotel.jpg/960px-Ibis_Hyderabad_Hitech_City_Hotel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Ibis_Hyderabad_Hitech_City_Hotel.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Syced",
+      "sourceTitle": "Ibis Hyderabad Hitech City Hotel.jpg"
+    },
+    "205": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/A_building_beside_Lemon_tree_in_Financial_district.jpg/960px-A_building_beside_Lemon_tree_in_Financial_district.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:A_building_beside_Lemon_tree_in_Financial_district.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "iMahesh",
+      "sourceTitle": "A building beside Lemon tree in Financial district.jpg"
+    },
+    "208": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Bliss_Hotel_2.jpg/960px-Bliss_Hotel_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Bliss_Hotel_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Kavali Chandrakanth KCK",
+      "sourceTitle": "Bliss Hotel 2.jpg"
+    },
+    "209": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Hotel_pic.jpg/960px-Hotel_pic.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Hotel_pic.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Hotel saptagiri",
+      "sourceTitle": "Hotel pic.jpg"
+    },
+    "210": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/25_-_Maurya_Inn_Left.JPG/960px-25_-_Maurya_Inn_Left.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:25_-_Maurya_Inn_Left.JPG",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist": "Veera.sj",
+      "sourceTitle": "25 - Maurya Inn Left.JPG"
+    },
+    "212": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Dolphin_Hotel_Visakhapatnam.jpg/960px-Dolphin_Hotel_Visakhapatnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Dolphin_Hotel_Visakhapatnam.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "రవిచంద్ర",
+      "sourceTitle": "Dolphin Hotel Visakhapatnam.jpg"
+    },
+    "213": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Welcome_Grand_Bay_Visakhapatnam_01.jpg/960px-Welcome_Grand_Bay_Visakhapatnam_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Welcome_Grand_Bay_Visakhapatnam_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "Rajasekhar1961",
+      "sourceTitle": "Welcome Grand Bay Visakhapatnam 01.jpg"
+    },
+    "216": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Novotel_Hotel_in_Visakhapatnam.jpg/960px-Novotel_Hotel_in_Visakhapatnam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Novotel_Hotel_in_Visakhapatnam.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Adityamadhav83",
+      "sourceTitle": "Novotel Hotel in Visakhapatnam.jpg"
+    },
+    "217": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Haritha_Indur_Inn.jpg/960px-Haritha_Indur_Inn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Haritha_Indur_Inn.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Rizwanmahai",
+      "sourceTitle": "Haritha Indur Inn.jpg"
+    },
+    "219": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Hotel_Nikhil_Sai_International.jpg/960px-Hotel_Nikhil_Sai_International.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Hotel_Nikhil_Sai_International.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist": "Rizwanmahai",
+      "sourceTitle": "Hotel Nikhil Sai International.jpg"
+    },
+    "221": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Sai_Towers.jpg/960px-Sai_Towers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Sai_Towers.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist": "SaiDarshan999",
+      "sourceTitle": "Sai Towers.jpg"
     }
   },
   "extra": {

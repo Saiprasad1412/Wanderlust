@@ -1,7 +1,7 @@
 const {amenityOptions,normalizeKeys}=require("./propertyFeatures");
 const TYPES=[["beach","Beach stays",["beach","coast","coastal","seaside","ocean"]],["mountain","Mountain stays",["mountain","mountains","hill","hills","hilltop","hillside"]],["city","City stays",["city","urban","apartment","apartments","serviced"]],["heritage","Heritage stays",["heritage","historic","haveli","palace"]],["adventure","Adventure stays",["adventure","camp","camping","hostel","trek"]],["forest","Forest stays",["forest","jungle","wildlife","treehouse","nature"]]].map(([category,title,words])=>({category,title,words}));
 const CATEGORIES=new Set(TYPES.map(t=>t.category));
-const SYNONYMS=[["bangalore","bengaluru"],["bombay","mumbai"],["madras","chennai"],["pondicherry","puducherry"],["trivandrum","thiruvananthapuram"],["banaras","varanasi"],["vizag","visakhapatnam"],["alleppey","alappuzha"],["cochin","kochi"],["ooty","udhagamandalam"],...TYPES.map(t=>t.words)];
+const SYNONYMS=[["bangalore","bengaluru"],["bombay","mumbai"],["madras","chennai"],["pondicherry","puducherry"],["trivandrum","thiruvananthapuram"],["banaras","varanasi"],["vizag","visakhapatnam"],["mahabubnagar","mahbubnagar","mahaboobnagar","palamoor"],["vijayawada","vijaywada","bezawada"],["alleppey","alappuzha"],["cochin","kochi"],["ooty","udhagamandalam"],...TYPES.map(t=>t.words)];
 const SORTS={price_asc:{price:1,_id:1},price_desc:{price:-1,_id:1},newest:{_id:-1},recommended:{_id:-1}};
 const PAGE_SIZE=24,FILLERS=new Set("show find me in near around at for the a an stay stays accommodation accommodations hotel hotels property properties room rooms with and please".split(" "));
 function escapeRegex(s){return s.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,"\\$&")}

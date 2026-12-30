@@ -22,12 +22,12 @@
   <% } %>
   <div class="property-top" id="photos"><%- include("../includes/property-photos", { listing, photos }) %>
     <aside class="panel booking-panel" aria-label="Book this stay">
-      <p class="mb-2"><strong>&#8377;<%= listing.price.toLocaleString('en-IN') %></strong> <span class="text-muted">per night</span></p>
+      <p class="mb-2"><strong>&#8377;<%= listing.price.toLocaleString('en-IN') %></strong> <span class="text-muted">per room / night</span></p>
       <div class="booking-actions">
         <form class="stay-book-form" data-nightly-rate="<%= listing.price %>" action="/bookings/new/<%= listing._id %>" method="GET">
   <div class="stay-book-dates"><label>Check-in<input type="date" name="startDate" class="form-control" required></label><label>Check-out<input type="date" name="endDate" class="form-control" required></label></div>
-  <%- include("../includes/guest-select",{prefix:"stay",adults:2,children:0}) %>
-  <div class="stay-estimate" aria-live="polite" hidden><div><span id="stayNightCount"></span><strong id="stayNightTotal"></strong></div><small>Estimated total for your selected dates.</small></div><button class="btn btn-primary w-100" type="submit">Reserve this stay <i class="bi bi-arrow-right"></i></button>
+  <%- include("../includes/guest-select",{prefix:"stay",rooms:1,adults:2,children:0}) %>
+  <div class="stay-estimate" aria-live="polite" hidden><div><span id="stayNightCount"></span><strong id="stayNightTotal"></strong></div><small>Estimated total for your selected dates and rooms.</small></div><button class="btn btn-primary w-100" type="submit">Reserve this stay <i class="bi bi-arrow-right"></i></button>
 </form>
 
       </div>

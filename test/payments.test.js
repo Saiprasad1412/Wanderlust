@@ -104,3 +104,9 @@ test("one room allows four adults or up to three adults and two children",()=>{
  assert.deepEqual(quote({...stay,adults:"3",children:"2"},100).guests,{adults:3,children:2});
  for(const guests of [{adults:"5",children:"0"},{adults:"4",children:"1"},{adults:"3",children:"3"},{adults:"0",children:"2"}])assert.throws(()=>quote({...stay,...guests},100));
 });
+test("multi-room capacity and payment total multiply by rooms and require one adult per room",()=>{
+ assert.equal(quote({...stay,rooms:"2",adults:"8",children:"0"},1000).amount,400000);
+ assert.equal(quote({...stay,rooms:"2",adults:"6",children:"4"},1000).rooms,2);
+ assert.equal(quote({...stay,rooms:"2",adults:"7",children:"2"},1000).totalPrice,4000);
+ for(const guest of [{rooms:"2",adults:"8",children:"1"},{rooms:"2",adults:"6",children:"5"},{rooms:"2",adults:"1",children:"0"},{rooms:"6",adults:"12",children:"0"}])assert.throws(()=>quote({...stay,...guest},1000));
+});

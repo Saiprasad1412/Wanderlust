@@ -17,7 +17,7 @@ test("demo resort names are unique and independent of destination",()=>{
 test("catalog cover pool is globally unique and never reused in secondary galleries",()=>{
  const {COVER_POOLS,galleryFor,MARINE_PHOTOS}=require("../init/demoCatalog");
  const ids=Object.values(COVER_POOLS).flat(),coverIds=new Set(ids);
- assert.equal(ids.length,49);assert.equal(coverIds.size,49);
+ assert.equal(ids.length,61);assert.equal(coverIds.size,61);
  for(const [category,choices] of Object.entries(COVER_POOLS)){
   for(let i=0;i<choices.length;i++){
    const gallery=galleryFor(category,i,i,category==="city"?"Goa":"Shimla");

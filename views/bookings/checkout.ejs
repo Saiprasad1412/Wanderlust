@@ -14,7 +14,7 @@
           <div><label for="startDate" class="form-label">Check-in</label><input type="date" class="form-control" id="startDate" name="startDate" value="<%= prefill.startDate %>" required></div>
           <div><label for="endDate" class="form-label">Check-out</label><input type="date" class="form-control" id="endDate" name="endDate" value="<%= prefill.endDate %>" required></div>
         </div></fieldset>
-        <%- include("../includes/guest-select",{prefix:"checkout",adults:prefill.adults,children:prefill.children||0}) %><% if(prefill.guestNotice){ %><p class="guest-capacity-help"><%= prefill.guestNotice %></p><% } %>
+        <%- include("../includes/guest-select",{prefix:"checkout",rooms:prefill.rooms||1,adults:prefill.adults,children:prefill.children||0}) %><% if(prefill.guestNotice){ %><p class="guest-capacity-help"><%= prefill.guestNotice %></p><% } %>
       </section>
       <section class="checkout-section">
         <div class="checkout-section-heading"><span class="checkout-icon"><i class="bi bi-person" aria-hidden="true"></i></span><div><h2>Guest details</h2><p>Enter the primary guest's name for the booking.</p></div></div>
@@ -29,8 +29,8 @@
         </div>
         <div class="order-costs">
           <h2>Price details</h2>
-          <dl><div><dt>&#8377;<%= listing.price.toLocaleString('en-IN') %> x <span id="nightsCount">0</span> nights</dt><dd id="roomCost">&#8377;0</dd></div></dl>
-          <div class="order-total"><div><strong>Total (INR)</strong><small>For your selected dates</small></div><output id="totalPriceLabel" for="startDate endDate" aria-live="polite">&#8377;0</output></div>
+          <dl><div><dt>&#8377;<%= listing.price.toLocaleString('en-IN') %> x <span id="nightsCount">0</span> nights x <span id="roomsCount"><%= prefill.rooms||1 %></span> rooms</dt><dd id="roomCost">&#8377;0</dd></div></dl>
+          <div class="order-total"><div><strong>Total (INR)</strong><small>For your selected dates and rooms</small></div><output id="totalPriceLabel" for="startDate endDate checkoutRooms" aria-live="polite">&#8377;0</output></div>
         </div>
         <label class="checkout-agreement" for="agree"><input type="checkbox" id="agree" class="form-check-input" required><span>I've reviewed my trip details and total.</span></label>
         <button type="submit" class="btn btn-primary checkout-pay" disabled><i class="bi bi-lock" aria-hidden="true"></i> Continue to secure payment <i class="bi bi-arrow-right" aria-hidden="true"></i></button>

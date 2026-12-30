@@ -11,9 +11,9 @@
   let busy = false;
   function refresh() {
     const nights = Math.max(0, (fields.endDate.valueAsNumber - fields.startDate.valueAsNumber) / 86400000 || 0);
-    const amount = rate * nights;
+    const rooms=Number(fields.rooms?.value||1); const amount = rate * nights * rooms;
     fields.expectedAmount.value = String(amount);
-    document.getElementById("nightsCount").textContent=String(nights); const roomCost=document.getElementById("roomCost");if(roomCost)roomCost.textContent=currency.format(rate*nights/100);
+    document.getElementById("nightsCount").textContent=String(nights); const roomCost=document.getElementById("roomCost");if(roomCost)roomCost.textContent=currency.format(amount/100); const rc=document.getElementById("roomsCount");if(rc)rc.textContent=String(rooms);
     document.getElementById("totalPriceLabel").value=currency.format(amount/100);
     fields.startDate.setCustomValidity(fields.startDate.value&&fields.startDate.value<today?"Choose a current or future check-in date.":"");fields.endDate.min=fields.startDate.value?new Date(fields.startDate.valueAsNumber+86400000).toISOString().slice(0,10):today;fields.endDate.setCustomValidity(fields.startDate.value && fields.endDate.value && !nights ? "Choose a checkout date after check-in." : "");
     button.disabled = busy || !window.Razorpay || !configured;

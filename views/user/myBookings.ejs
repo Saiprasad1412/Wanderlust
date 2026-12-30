@@ -35,7 +35,7 @@
                       <strong>From:</strong>
                       <%= booking.startDateFormatted %><br>
                         <strong>To:</strong>
-                        <%= booking.endDateFormatted %>
+                        <%= booking.endDateFormatted %><br><strong><%= booking.rooms||1 %> <%= (booking.rooms||1)===1?"room":"rooms" %></strong> &middot; <%= booking.guests?.adults||0 %> adults &middot; <%= booking.guests?.children||0 %> children
                     </p>
                     <div class="mt-auto d-flex justify-content-between align-items-center gap-2">
                       <div>

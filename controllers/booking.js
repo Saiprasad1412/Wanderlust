@@ -8,7 +8,7 @@ module.exports.checkout = async (req, res) => {
     if (!listing) {
       return res.status(404).send("Listing not found");
     }
-    res.render("bookings/checkout", { listing, error: null, testMode: process.env.RAZORPAY_LIVE !== "true", paymentConfigured: Boolean(gateway()), prefill: {startDate: typeof req.query.startDate === "string" && /^\d{4}-\d\d-\d\d$/.test(req.query.startDate) ? req.query.startDate : "", endDate: typeof req.query.endDate === "string" && /^\d{4}-\d\d-\d\d$/.test(req.query.endDate) ? req.query.endDate : "", ...prefillRoomGuests(req.query.adults,req.query.children)} });
+    res.render("bookings/checkout", { listing, error: null, testMode: process.env.RAZORPAY_LIVE !== "true", paymentConfigured: Boolean(gateway()), prefill: {startDate: typeof req.query.startDate === "string" && /^\d{4}-\d\d-\d\d$/.test(req.query.startDate) ? req.query.startDate : "", endDate: typeof req.query.endDate === "string" && /^\d{4}-\d\d-\d\d$/.test(req.query.endDate) ? req.query.endDate : "", ...prefillRoomGuests(req.query.adults,req.query.children,req.query.rooms)} });
   } catch (err) {
     console.error(err);
     res.status(500).send("Server error");
@@ -63,7 +63,7 @@ async function notify(booking) {
   await transport.sendMail({ from: user, to: booking.user.email,
     subject: booking.testMode ? "WanderLust test booking (simulation only)" : "WanderLust booking confirmed",
     text: [booking.testMode ? "TEST ONLY. No real reservation." : "Your booking is confirmed.",
-      booking.listingTitle, booking.startDate.toISOString().slice(0,10) + " to " + booking.endDate.toISOString().slice(0,10),
+      booking.listingTitle, (booking.rooms||1)+" room(s), "+booking.guests.adults+" adults, "+booking.guests.children+" children", booking.startDate.toISOString().slice(0,10) + " to " + booking.endDate.toISOString().slice(0,10),
       "INR " + booking.totalPrice, "Payment reference " + booking.paymentId].join("\n") });
 }
 

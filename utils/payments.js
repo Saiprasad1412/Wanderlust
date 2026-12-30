@@ -24,15 +24,15 @@ function quote(body, price, now = new Date()) {
   const nights = (endDate - startDate) / 86400000;
   if (body.startDate < today || nights < 1) invalid();
   const guests = { adults: count(body.adults, 1), children: count(body.children || 0, 0) };
-  if(!validRoomGuests(guests.adults,guests.children))throw new RangeError("One room allows up to four adults, or three adults and two children.");
+  const rooms=count(body.rooms??1,1); if(!validRoomGuests(guests.adults,guests.children,rooms))throw new RangeError("Each room requires an adult and accommodates up to four adults, or three adults and two children. Check rooms and guests.");
   const addons = [].concat(body.addons ?? []);
   if (addons.length) invalid();
   const fullName = typeof body.fullName === "string" && body.fullName.trim();
   if (!fullName || fullName.length > 150) invalid();
   const rate = Math.round(price * 100);
-  const amount = nights * rate;
+  const amount = nights * rate * rooms;
   if (rate <= 0 || !Number.isSafeInteger(amount)) invalid();
-  return { startDate, endDate, guests, addons, fullName, amount, totalPrice: amount / 100 };
+  return { startDate, endDate, guests, rooms, addons, fullName, amount, totalPrice: amount / 100 };
 }
 
 function matches(booking, payment) {

@@ -18,7 +18,7 @@ const EXAMPLES={
  forest:{names:["Canopy Forest Lodge","Greenleaf Treehouse","Woodland Retreat","Wild Grove Eco Stay"],base:1500,spread:3800,description:"A forest getaway concept surrounded by greenery, featuring cosy cabins, walking trail inspiration, quiet outdoor spaces and a nature-first atmosphere."}
 };
 const COVER_IDS=new Set(Object.values(COVER_POOLS).flat());
-const MARINE_PHOTOS=new Set([6,8,9,13,18,27,34,35,36,3,4,5,21,24,110,113,114,115,117]);
+const MARINE_PHOTOS=new Set([6,8,9,13,18,27,34,35,36,3,4,5,21,24,110,113,114,115,117,216]);
 function demoCategory(existing){
  if(String(existing._id)==="6b352aa210ed6b5f619152c7"&&String(existing.location).toLowerCase()==="goa")return "city";
  return Object.hasOwn(EXAMPLES,existing.category)?existing.category:"city";

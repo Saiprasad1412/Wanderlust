@@ -15,6 +15,7 @@ const bookingSchema = new mongoose.Schema({
     adults: Number,
     children: Number,
   },
+  rooms: {type:Number,min:1,max:5,default:1},
   addons: [String],
   fullName: String,
   paymentMethod: String,
