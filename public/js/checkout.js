@@ -45,7 +45,7 @@
         }
       });
       checkout.on("payment.failed", () => { message.textContent = "Payment attempt failed. " + pending; });
-      message.textContent = "Complete payment in Razorpay."; checkout.open();
+      message.textContent = form.dataset.testMode === "true" ? "Complete the test payment in Razorpay. For Netbanking, choose Success in the demo bank tab, then return here." : "Complete payment in Razorpay."; checkout.open();
     } catch (error) { busy = false; refresh(); message.textContent = error.message || "Could not open checkout. Please retry."; }
   });
 })();

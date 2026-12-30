@@ -5,7 +5,7 @@
     <div class="checkout-steps" aria-label="Booking progress"><span class="step done"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Stay selected</span><span class="step-line"></span><span class="step current"><span>2</span> Review & pay</span><span class="step-line"></span><span class="step future"><span>3</span> Confirmation</span></div>
     <h1>Confirm your stay</h1><p>Review your trip details and total before continuing to payment.</p>
   </header>
-  <form action="/bookings/checkout" method="POST" class="checkout-flow" id="bookingForm" data-price="<%= listing.price %>" data-payment-configured="<%= paymentConfigured ? 'true' : 'false' %>">
+  <form action="/bookings/checkout" method="POST" class="checkout-flow" id="bookingForm" data-price="<%= listing.price %>" data-payment-configured="<%= paymentConfigured ? 'true' : 'false' %>" data-test-mode="<%= testMode ? 'true' : 'false' %>">
     <input type="hidden" name="listingId" value="<%= listing._id %>"><input type="hidden" name="expectedAmount" id="expectedAmount" value="0">
     <div class="checkout-main">
       <section class="checkout-section">
@@ -35,7 +35,7 @@
         <div class="cancellation-caption"><i class="bi bi-info-circle" aria-hidden="true"></i> Cancel before 2:00 PM IST on check-in day. Cancellation does not automatically refund payments.</div><label class="checkout-agreement" for="agree"><input type="checkbox" id="agree" class="form-check-input" required><span>I've reviewed my trip details and total.</span></label>
         <button type="submit" class="btn btn-primary checkout-pay" disabled><i class="bi bi-lock" aria-hidden="true"></i> Continue to secure payment <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
         <p id="paymentStatus" class="payment-status" role="status" aria-live="polite"></p>
-        <% if(typeof liveBookingBlocked!=="undefined"&&liveBookingBlocked){ %><div class="test-payment-note"><i class="bi bi-info-circle" aria-hidden="true"></i> This stay is not verified for live booking. No payment can be taken.</div><% } %><% if(testMode){ %><div class="test-payment-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Test checkout. No real charges or reservations.</div><% } %>
+        <% if(typeof liveBookingBlocked!=="undefined"&&liveBookingBlocked){ %><div class="test-payment-note"><i class="bi bi-info-circle" aria-hidden="true"></i> This stay is not verified for live booking. No payment can be taken.</div><% } %><% if(testMode){ %><div class="test-payment-note"><i class="bi bi-info-circle" aria-hidden="true"></i><div><strong>Test checkout</strong><br>No real charges or reservations.<% if(paymentConfigured){ %><br>Choose <strong>Netbanking</strong> in Razorpay, select a bank and click <strong>Success</strong> in the demo bank tab. Return to this page for confirmation.<br>If a UPI ID field is available, use <code>success@razorpay</code>. Do not scan a real UPI QR code or enter real banking details.<% } %></div></div><% } %>
         <div class="payment-info"><i class="bi bi-shield-check" aria-hidden="true"></i><span>Payment is handled by Razorpay when available. Your reservation is confirmed only after verification.</span></div>
         <a href="/listing/mybookings" class="order-bookings">View my bookings <i class="bi bi-arrow-up-right"></i></a><noscript>Enable JavaScript to pay.</noscript>
       </section>
