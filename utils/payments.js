@@ -1,4 +1,4 @@
-const crypto = require("node:crypto");
+const crypto = require("node:crypto"); const {validRoomGuests}=require("./guestCapacity");
 
 function validSignature(data, signature, secret) {
   if (!secret || typeof signature !== "string" || !/^[a-f0-9]{64}$/i.test(signature)) return false;
@@ -24,6 +24,7 @@ function quote(body, price, now = new Date()) {
   const nights = (endDate - startDate) / 86400000;
   if (body.startDate < today || nights < 1) invalid();
   const guests = { adults: count(body.adults, 1), children: count(body.children || 0, 0) };
+  if(!validRoomGuests(guests.adults,guests.children))throw new RangeError("One room allows up to four adults, or three adults and two children.");
   const addons = [].concat(body.addons ?? []);
   if (addons.length) invalid();
   const fullName = typeof body.fullName === "string" && body.fullName.trim();

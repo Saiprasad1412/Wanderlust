@@ -1,6 +1,6 @@
 const Booking = require("../models/booking");
 const Listing = require("../models/listing");
-const nodemailer = require("nodemailer");
+const nodemailer = require("nodemailer"); const {prefillRoomGuests}=require("../utils/guestCapacity");
 
 module.exports.checkout = async (req, res) => {
   try {
@@ -8,7 +8,7 @@ module.exports.checkout = async (req, res) => {
     if (!listing) {
       return res.status(404).send("Listing not found");
     }
-    res.render("bookings/checkout", { listing, error: null, testMode: process.env.RAZORPAY_LIVE !== "true", paymentConfigured: Boolean(gateway()), prefill: {startDate: typeof req.query.startDate === "string" && /^\d{4}-\d\d-\d\d$/.test(req.query.startDate) ? req.query.startDate : "", endDate: typeof req.query.endDate === "string" && /^\d{4}-\d\d-\d\d$/.test(req.query.endDate) ? req.query.endDate : "", adults: /^\d{1,2}$/.test(req.query.adults) ? Math.max(1, Number(req.query.adults)) : 1} });
+    res.render("bookings/checkout", { listing, error: null, testMode: process.env.RAZORPAY_LIVE !== "true", paymentConfigured: Boolean(gateway()), prefill: {startDate: typeof req.query.startDate === "string" && /^\d{4}-\d\d-\d\d$/.test(req.query.startDate) ? req.query.startDate : "", endDate: typeof req.query.endDate === "string" && /^\d{4}-\d\d-\d\d$/.test(req.query.endDate) ? req.query.endDate : "", ...prefillRoomGuests(req.query.adults,req.query.children)} });
   } catch (err) {
     console.error(err);
     res.status(500).send("Server error");
@@ -40,7 +40,7 @@ module.exports.createBooking = async (req, res) => {
     if (!listing) return res.status(404).json({ error: "Listing no longer available." });
     let details;
     try { details = quote(body, listing.price); }
-    catch { return res.status(400).json({ error: "Check the dates, guest counts, name and extras." }); }
+    catch(error) { return res.status(400).json({ error: error.message || "Check dates and guest counts." }); }
     if (body.expectedAmount !== String(details.amount))
       return res.status(409).json({ error: "Price changed. Refresh and review the new total." });
     const booking = new Booking({ ...details, user: req.user._id, listing: listing._id,

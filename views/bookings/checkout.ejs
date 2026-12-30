@@ -14,10 +14,7 @@
           <div><label for="startDate" class="form-label">Check-in</label><input type="date" class="form-control" id="startDate" name="startDate" value="<%= prefill.startDate %>" required></div>
           <div><label for="endDate" class="form-label">Check-out</label><input type="date" class="form-control" id="endDate" name="endDate" value="<%= prefill.endDate %>" required></div>
         </div></fieldset>
-        <fieldset><legend class="visually-hidden">Guests</legend><div class="checkout-field-grid">
-          <div><label for="adults" class="form-label">Adults</label><input id="adults" type="number" name="adults" min="1" value="<%= prefill.adults %>" class="form-control" required></div>
-          <div><label for="children" class="form-label">Children</label><input id="children" type="number" name="children" min="0" value="0" class="form-control"></div>
-        </div></fieldset>
+        <%- include("../includes/guest-select",{prefix:"checkout",adults:prefill.adults,children:prefill.children||0}) %><% if(prefill.guestNotice){ %><p class="guest-capacity-help"><%= prefill.guestNotice %></p><% } %>
       </section>
       <section class="checkout-section">
         <div class="checkout-section-heading"><span class="checkout-icon"><i class="bi bi-person" aria-hidden="true"></i></span><div><h2>Guest details</h2><p>Enter the primary guest's name for the booking.</p></div></div>
@@ -45,4 +42,4 @@
     </aside>
   </form>
 </section>
-<% if (paymentConfigured) { %><script src="https://checkout.razorpay.com/v1/checkout.js" defer></script><% } %><script src="/js/checkout.js" defer></script>
+<% if (paymentConfigured) { %><script src="https://checkout.razorpay.com/v1/checkout.js" defer></script><% } %><script src="/js/guest-capacity.js" defer></script><script src="/js/checkout.js" defer></script>

@@ -98,3 +98,9 @@ test("HTTP checkout, ownership, signed recovery, duplicate callbacks and cancell
   assert.equal((await hook()).status,204);
   assert.equal((await Booking.findById(b.id)).status,"cancelled");
 });
+
+test("one room allows four adults or up to three adults and two children",()=>{
+ assert.deepEqual(quote({...stay,adults:"4",children:"0"},100).guests,{adults:4,children:0});
+ assert.deepEqual(quote({...stay,adults:"3",children:"2"},100).guests,{adults:3,children:2});
+ for(const guests of [{adults:"5",children:"0"},{adults:"4",children:"1"},{adults:"3",children:"3"},{adults:"0",children:"2"}])assert.throws(()=>quote({...stay,...guests},100));
+});

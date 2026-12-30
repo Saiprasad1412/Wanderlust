@@ -1,0 +1,8 @@
+<div class="guest-capacity-picker" data-guest-picker>
+  <div class="guest-capacity-heading"><i class="bi bi-people" aria-hidden="true"></i><strong>Guests &middot; 1 room</strong></div>
+  <div class="guest-capacity-fields">
+    <label for="<%= prefix %>Adults">Adults<select id="<%= prefix %>Adults" name="adults" class="form-select" required><% for(let n=1;n<=4;n++){ %><option value="<%= n %>" <%= n===adults?'selected':'' %>><%= n %> <%= n===1?'adult':'adults' %></option><% } %></select></label>
+    <label for="<%= prefix %>Children">Children<select id="<%= prefix %>Children" name="children" class="form-select" required><% for(let n=0;n<=2;n++){ %><option value="<%= n %>" <%= n===children?'selected':'' %>><%= n===0?'No children':n+' '+(n===1?'child':'children') %></option><% } %></select></label>
+  </div>
+  <p class="guest-capacity-help" data-guest-message aria-live="polite">Up to 4 adults, or 3 adults and 2 children per room.</p>
+</div>

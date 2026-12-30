@@ -1,0 +1,4 @@
+const MAX_ADULTS=4,MAX_CHILDREN=2;
+function validRoomGuests(adults,children){return Number.isInteger(adults)&&Number.isInteger(children)&&adults>=1&&adults<=MAX_ADULTS&&children>=0&&children<=MAX_CHILDREN&&!(adults===4&&children>0);}
+function prefillRoomGuests(adults,children){const a=adults===undefined?2:Number(adults),c=children===undefined?0:Number(children);if(validRoomGuests(a,c))return {adults:a,children:c,guestNotice:""};const safeChildren=Number.isInteger(c)?Math.min(2,Math.max(0,c)):0,safeAdults=Number.isInteger(a)?Math.min(safeChildren?3:4,Math.max(1,a)):2;return {adults:safeAdults,children:safeChildren,guestNotice:"One room can accommodate four adults, or up to three adults and two children. Please review your guest selection."};}
+module.exports={validRoomGuests,prefillRoomGuests};

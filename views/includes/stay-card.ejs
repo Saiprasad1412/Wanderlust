@@ -1,17 +1,14 @@
 <% const resultCard=typeof inResults!=="undefined"&&inResults; %><article class="stay-card <%= resultCard?"stay-result-card":"" %>">
-  <% const galleryPhotos=listing.images?.length?listing.images.filter(p=>p?.url):listing.image?.url?[listing.image]:[]; %><div class="stay-media" data-gallery-title="<%= listing.title %>" data-gallery-urls="<%= JSON.stringify(galleryPhotos.map(p=>p.url)) %>">
-    <% if (listing.image?.url) { %>
-      <% if(resultCard&&galleryPhotos.length>1){ %><div class="card-mosaic <%= galleryPhotos.length===2?'card-two':'' %>"><% galleryPhotos.slice(0,3).forEach((photo,i)=>{ %><button type="button" class="card-photo card-photo-<%= i %>" data-gallery-index="<%= i %>" aria-label="View property photo <%= i+1 %> of <%= galleryPhotos.length %>"><img src="<%= photo.url %>" alt="" loading="lazy" decoding="async"><% if(i===2&&galleryPhotos.length>3){ %><span class="card-more">+<%= galleryPhotos.length-3 %> photos</span><% } %></button><% }); %></div><% }else{ %><img src="<%= listing.image.url %>" alt="" width="480" height="360" loading="lazy" decoding="async"><% } %>
-    <% } else { %>
-      <span class="photo-placeholder"><i class="bi bi-image" aria-hidden="true"></i> Photo unavailable</span>
-    <% } %>
-    <% if(listing.category){ %><span class="stay-kind"><%= listing.category %></span><% } %><%- include('save-stay', { listing }) %><% if(galleryPhotos.length>1){ %><button type="button" class="card-photo-count" data-gallery-index="0" aria-label="View all <%= galleryPhotos.length %> photos of <%= listing.title %>"><i class="bi bi-images" aria-hidden="true"></i> <%= galleryPhotos.length %> photos</button><% } %>
+  <div class="stay-media">
+    <% if(listing.image?.url){ %><img src="<%= listing.image.url %>" alt="" width="480" height="360" loading="lazy" decoding="async"><% }else{ %><span class="photo-placeholder"><i class="bi bi-image" aria-hidden="true"></i> Photo unavailable</span><% } %>
+    <% if(listing.category){ %><span class="stay-kind"><%= listing.category %></span><% } %>
+    <%- include('save-stay',{listing}) %>
   </div>
   <div class="stay-content">
     <div class="stay-meta">
       <span><%= [listing.location, listing.country].filter(Boolean).join(', ') %></span>
       <% if (listing.ratingCount) { %>
-        <span class="stay-rating" aria-label="<%= listing.ratingAverage.toFixed(1) %> out of 5"><i class="bi bi-star-fill" aria-hidden="true"></i> <%= listing.ratingAverage.toFixed(1) %></span>
+        <span class="stay-rating" aria-label="<%= listing.ratingAverage.toFixed(1) %> out of 5"><i class="bi bi-star-fill" aria-hidden="true"></i> <%= listing.ratingAverage.toFixed(1) %> <small>(<%= listing.ratingCount %>)</small></span>
       <% } %>
     </div>
     <h3><a class="stretched-link" href="/listing/<%= listing._id %>"><%= listing.title %></a></h3>

@@ -26,7 +26,7 @@
       <div class="booking-actions">
         <form class="stay-book-form" data-nightly-rate="<%= listing.price %>" action="/bookings/new/<%= listing._id %>" method="GET">
   <div class="stay-book-dates"><label>Check-in<input type="date" name="startDate" class="form-control" required></label><label>Check-out<input type="date" name="endDate" class="form-control" required></label></div>
-  <label>Adults<select name="adults" class="form-select"><% for(let guests=1;guests<=8;guests++){ %><option value="<%= guests %>" <%= guests===2?'selected':'' %>><%= guests %> <%= guests===1?'adult':'adults' %></option><% } %></select></label>
+  <%- include("../includes/guest-select",{prefix:"stay",adults:2,children:0}) %>
   <div class="stay-estimate" aria-live="polite" hidden><div><span id="stayNightCount"></span><strong id="stayNightTotal"></strong></div><small>Estimated total for your selected dates.</small></div><button class="btn btn-primary w-100" type="submit">Reserve this stay <i class="bi bi-arrow-right"></i></button>
 </form>
 
@@ -52,13 +52,12 @@
         <a id="directions-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=<%= encodeURIComponent(listing.location + ', ' + listing.country) %>" target="_blank" rel="noopener" class="btn btn-outline-primary mt-3">Directions in Google Maps <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
       </section>
       <section id="guest-reviews">
-        <span class="detail-eyebrow">THE GUEST EXPERIENCE</span><h2>Guest reviews</h2><% if(reviews.length){ %><div class="review-overview"><strong><i class="bi bi-star-fill"></i> <%= (reviews.reduce((sum,r)=>sum+r.rating,0)/reviews.length).toFixed(1) %></strong><span>Based on <%= reviews.length %> guest <%= reviews.length===1?"review":"reviews" %></span></div><% } %>
-        <% if (!reviews.length) { %><p class="text-muted">No reviews yet.</p><% } %>
-        <div class="d-grid gap-3" id="reviewList">
+        <span class="detail-eyebrow">THE GUEST EXPERIENCE</span><h2>Guest reviews</h2><%- include("../includes/review-score",{reviews}) %>
+        <div class="guest-review-grid" id="reviewList">
           <% reviews.forEach((review, index) => { %>
             <article class="panel guest-review-card" <%- index >= 8 ? 'data-more-item' : '' %>>
-              <h3 class="h6"><%= review.author?.username || 'Former member' %></h3>
-              <p class="stay-rating"><i class="bi bi-star-fill" aria-hidden="true"></i> <%= review.rating %> out of 5</p>
+              <div class="review-person"><span class="review-avatar"><%= (review.author?.username||"Guest").charAt(0).toUpperCase() %></span><div><h3 class="h6"><%= review.author?.username || "Former member" %></h3><small><%= review.created_at?new Date(review.created_at).toLocaleDateString("en-IN",{month:"short",year:"numeric"}):"Guest review" %></small></div></div>
+              <p class="review-stars" aria-label="<%= review.rating %> out of 5"><% for(let star=1;star<=5;star++){ %><i class="bi bi-star<%= star<=review.rating?"-fill":"" %>" aria-hidden="true"></i><% } %> <span><%= review.rating %>/5</span></p>
               <p class="review-copy mb-2"><%= review.comment %></p>
               <% if (currUser && review.author && currUser._id.equals(review.author._id)) { %>
                 <form method="POST" action="/listing/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"><button class="btn btn-outline-danger btn-sm" type="submit">Delete review</button></form>
@@ -69,24 +68,19 @@
         <% if (reviews.length > 8) { %><div class="more-action"><button type="button" class="btn btn-outline-primary" data-show-more="reviewList" aria-controls="reviewList" hidden>Show more reviews</button></div><% } %>
       </section>
       <section>
-        <h2>Write a review</h2>
-        <form action="/listing/<%= listing._id %>/reviews" method="POST">
-          <fieldset class="mb-3">
-            <legend class="fs-6">Rating</legend>
-            <div class="rating-choices">
-              <% for (let rating = 1; rating <= 5; rating++) { %>
-                <input class="visually-hidden" type="radio" id="rate<%= rating %>" name="review[rating]" value="<%= rating %>" required>
-                <label for="rate<%= rating %>"><%= rating %> <i class="bi bi-star-fill" aria-hidden="true"></i><span class="visually-hidden"> out of 5</span></label>
-              <% } %>
-            </div>
-          </fieldset>
-          <label class="form-label" for="reviewComment">Your review</label>
-          <textarea id="reviewComment" name="review[comment]" class="form-control mb-3" rows="4" required></textarea>
-          <button class="btn btn-primary" type="submit">Post review</button>
+        <span class="detail-eyebrow">SHARE YOUR EXPERIENCE</span><h2>Write a review</h2>
+        <% if(currUser){ %>
+        <form action="/listing/<%= listing._id %>/reviews" method="POST" class="review-form-modern">
+          <fieldset><legend class="fs-6">How was your stay?</legend><div class="rating-stars" role="group" aria-label="Select 1 to 5 stars">
+              <% for(let rating=1;rating<=5;rating++){ %><span class="star-option"><input class="visually-hidden" type="radio" id="rate<%= rating %>" name="review[rating]" value="<%= rating %>" required><label for="rate<%= rating %>"><i class="bi bi-star-fill" aria-hidden="true"></i><span class="visually-hidden"><%= rating %> out of 5</span></label></span><% } %>
+          </div><output class="rating-feedback" id="ratingFeedback" aria-live="polite">Choose a star rating</output></fieldset>
+          <label class="form-label mt-3" for="reviewComment">Your review</label><textarea id="reviewComment" name="review[comment]" class="form-control mb-3" rows="4" placeholder="Tell future guests about your experience..." required></textarea>
+          <button class="btn btn-primary" type="submit"><i class="bi bi-chat-square-text"></i> Post review</button>
         </form>
+        <% }else{ %><p>Sign in to share your experience with other guests.</p><a class="btn btn-primary" href="/login">Sign in to review</a><% } %>
       </section>
     </div>
 </div>
 <link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css"><script defer src="/vendor/maplibre/maplibre-gl.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-<link rel="stylesheet" href="/js/openmap-bundle.css"><script src="/js/openmap-bundle.js" defer></script><script src="/js/map-engine.js" defer></script><script src="/js/map.js" defer></script><script src="/js/stay-book.js" defer></script>
+<link rel="stylesheet" href="/js/openmap-bundle.css"><script src="/js/openmap-bundle.js" defer></script><script src="/js/map-engine.js" defer></script><script src="/js/map.js" defer></script><script src="/js/guest-capacity.js" defer></script><script src="/js/stay-book.js" defer></script><script src="/js/review-rating.js" defer></script>
