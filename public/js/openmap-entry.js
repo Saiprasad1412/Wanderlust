@@ -10,7 +10,7 @@ import {platformModifierKeyOnly} from 'ol/events/condition.js';
 import {boundingExtent} from 'ol/extent.js';
 import 'ol/ol.css';
 const money=n=>'\u20b9'+Number(n).toLocaleString('en-IN');
-function popup(g,link){const el=document.createElement('div');el.className='map-stays-popup';const head=document.createElement('strong');head.textContent=g.city;el.append(head);for(const s of g.stays){const a=document.createElement('a');a.href=link(s.id);a.className='map-stay-link';if(s.image){const img=document.createElement('img');img.src=s.image;img.alt='';a.append(img)}const text=document.createElement('span'),title=document.createElement('strong'),price=document.createElement('small');title.textContent=s.title;price.textContent=money(s.price)+' / night';text.append(title,price);a.append(text);el.append(a)}return el}
+function popup(g,link){const el=document.createElement('div');el.className='map-stays-popup';for(const s of g.stays){const a=document.createElement('a');a.href=link(s.id);a.className='map-stay-link';if(s.image){const img=document.createElement('img');img.src=s.image;img.alt='';a.append(img)}const text=document.createElement('span'),title=document.createElement('strong'),price=document.createElement('small');title.textContent=s.title;price.textContent=money(s.price)+' / night';text.append(title,price);a.append(text);el.append(a)}return el}
 window.createStyledWanderMap=({container,groups,linkToStay,select=()=>{},fallback=()=>{},onFailure})=>{
  if(!groups.length){fallback();return {resize(){},disengage(){}}}
  let styleGroup=new LayerGroup(),view=new View({center:fromLonLat([79,22]),zoom:5,minZoom:3,maxZoom:19}),map,alternative,failed=false,loaded=false,timer;
