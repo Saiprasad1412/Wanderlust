@@ -23,7 +23,7 @@ const bookingSchema = new mongoose.Schema({
   checkoutKey: { type: String, unique: true, sparse: true },
   orderId: { type: String, unique: true, sparse: true },
   paymentId: { type: String, unique: true, sparse: true },
-  paidAt: Date,
+  paidAt: Date, cancelledAt: Date,
   testMode: Boolean,
   listingTitle: String,
   totalPrice: Number,

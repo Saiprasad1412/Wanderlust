@@ -32,7 +32,7 @@
           <dl><div><dt>&#8377;<%= listing.price.toLocaleString('en-IN') %> x <span id="nightsCount">0</span> nights x <span id="roomsCount"><%= prefill.rooms||1 %></span> rooms</dt><dd id="roomCost">&#8377;0</dd></div></dl>
           <div class="order-total"><div><strong>Total (INR)</strong><small>For your selected dates and rooms</small></div><output id="totalPriceLabel" for="startDate endDate checkoutRooms" aria-live="polite">&#8377;0</output></div>
         </div>
-        <label class="checkout-agreement" for="agree"><input type="checkbox" id="agree" class="form-check-input" required><span>I've reviewed my trip details and total.</span></label>
+        <div class="cancellation-caption"><i class="bi bi-info-circle" aria-hidden="true"></i> Cancel before 2:00 PM IST on check-in day. Cancellation does not automatically refund payments.</div><label class="checkout-agreement" for="agree"><input type="checkbox" id="agree" class="form-check-input" required><span>I've reviewed my trip details and total.</span></label>
         <button type="submit" class="btn btn-primary checkout-pay" disabled><i class="bi bi-lock" aria-hidden="true"></i> Continue to secure payment <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
         <p id="paymentStatus" class="payment-status" role="status" aria-live="polite"></p>
         <% if(typeof liveBookingBlocked!=="undefined"&&liveBookingBlocked){ %><div class="test-payment-note"><i class="bi bi-info-circle" aria-hidden="true"></i> This stay is not verified for live booking. No payment can be taken.</div><% } %><% if(testMode){ %><div class="test-payment-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Test checkout. No real charges or reservations.</div><% } %>

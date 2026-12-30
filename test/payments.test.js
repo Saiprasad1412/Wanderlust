@@ -103,6 +103,10 @@ test("HTTP checkout, ownership, signed recovery, duplicate callbacks and cancell
   await fetch(url+b.id,{method:"DELETE",redirect:"manual"});
   assert.equal((await hook()).status,204);
   assert.equal((await Booking.findById(b.id)).status,"cancelled");
+  const past=await Booking.create({user:owner,listing:listing._id,startDate:new Date("2000-01-01"),endDate:new Date("2000-01-02"),status:"confirmed",testMode:true,paymentId:"pay_past"});
+  await fetch(url+past.id,{method:"DELETE",redirect:"manual"});
+  assert.equal((await Booking.findById(past.id)).status,"confirmed");
+  assert.ok((await Booking.findById(b.id)).cancelledAt);
   // Even a configured live gateway must never take money for an unverified stay.
   process.env.RAZORPAY_LIVE="true";process.env.RAZORPAY_KEY_ID="rzp_live_example";
   const before=await Booking.countDocuments();

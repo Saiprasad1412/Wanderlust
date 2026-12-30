@@ -1,4 +1,4 @@
-const Booking = require("../models/booking"); const {unavailableStay}=require("../utils/publicErrors"); const ExpressError=require("../utils/ExpressError");
+const Booking = require("../models/booking"); const {policy,CHECK_IN_OFFSET}=require("../utils/cancellationPolicy"); const {unavailableStay}=require("../utils/publicErrors"); const ExpressError=require("../utils/ExpressError");
 const Listing = require("../models/listing");
 const nodemailer = require("nodemailer"); const {prefillRoomGuests}=require("../utils/guestCapacity");
 
@@ -140,11 +140,15 @@ module.exports.confirmbooking = async (req, res) => {
 };
 
 module.exports.cancelBooking = async (req, res) => {
-  const booking = await Booking.findOneAndUpdate({
-    _id: req.params.id, user: req.user._id,
-    $or: [{ status: "confirmed" }, { orderId: { $exists: false }, checkoutKey: {$exists:false}, status: "pending" }]
-  }, { $set: { status: "cancelled" }, $unset: {checkoutKey:1} });
-  if (booking) req.flash("success", "Booking cancelled. No automatic refund was issued.");
-  else req.flash("error", "This booking cannot be cancelled.");
+  const now=new Date();
+  const current=await Booking.findOne({_id:req.params.id,user:req.user._id});
+  if(current?.status==="cancelled"){req.flash("success","This booking is already cancelled.");return res.redirect("/listing/mybookings");}
+  if(!current||!policy(current,now).eligible){req.flash("error","This booking cannot be cancelled. Cancellation closes at 2:00 PM IST on check-in day.");return res.redirect("/listing/mybookings");}
+  const booking=await Booking.findOneAndUpdate({_id:current._id,user:req.user._id,
+    startDate:{$gt:new Date(+now-CHECK_IN_OFFSET)},
+    $or:[{status:"confirmed"},{orderId:{$exists:false},checkoutKey:{$exists:false},status:"pending"}]
+  },{$set:{status:"cancelled",cancelledAt:now},$unset:{checkoutKey:1}});
+  if(booking)req.flash("success",booking.testMode?"Test booking cancelled. No real charge or refund.":"Booking cancelled. No automatic refund was issued.");
+  else req.flash("error","Booking status changed. Please check My Bookings.");
   res.redirect("/listing/mybookings");
 };

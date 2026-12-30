@@ -1,6 +1,6 @@
 const Listing = require("../models/listing.js");
 const Review = require("../models/review.js");
-const Booking = require("../models/booking.js");
+const Booking = require("../models/booking.js"); const {policy:cancellationPolicy}=require("../utils/cancellationPolicy");
 const ExpressError = require("../utils/ExpressError.js"); const {safeStayReturn,unavailableStay}=require("../utils/publicErrors");
 
 const addRatings = require("../utils/addRatings.js"); const reviewPages=require("../utils/reviewPages");
@@ -131,6 +131,6 @@ module.exports.myBookings = async (req, res) => {
     booking.startDateFormatted = new Date(booking.startDate).toLocaleDateString('en-IN', options);
     booking.endDateFormatted = new Date(booking.endDate).toLocaleDateString('en-IN', options);
   });
-  res.render('user/myBookings', { myBookings });
+  res.render('user/myBookings', { myBookings, cancellationPolicy });
 
 };
