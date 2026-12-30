@@ -3,7 +3,7 @@ const Review = require("../models/review.js");
 const Booking = require("../models/booking.js");
 const ExpressError = require("../utils/ExpressError.js");
 
-const addRatings = require("../utils/addRatings.js");
+const addRatings = require("../utils/addRatings.js"); const reviewPages=require("../utils/reviewPages");
 
 const {buildSearch,PAGE_SIZE,cleanText,searchIntent,matchedTypes,bestCorrection,relevanceExpression}=require("../utils/staySearch");
 const {areaCoordinates}=require("../utils/areaCoordinates");const {amenityOptions,ruleOptions,normalizeKeys}=require("../utils/propertyFeatures");
@@ -39,7 +39,7 @@ module.exports.addListing = async (req, res) => {
 module.exports.show = async (req, res) => {
   const { id } = req.params;
   const listing = await Listing.findById(id)
-    .populate({ path: "reviews", populate: { path: "author" } })
+    .select("-reviews")
     .populate("owner");
   if (!listing) {
     req.flash("error", "Listing you requested for doesn't exist!");
@@ -50,7 +50,7 @@ module.exports.show = async (req, res) => {
     const distance=(a,b)=>{const r=Math.PI/180,lat=(b[0]-a[0])*r,lon=(b[1]-a[1])*r,h=Math.sin(lat/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(lon/2)**2;return 6371*2*Math.asin(Math.sqrt(Math.min(1,h)))};
     nearby=candidates.map(s=>({id:String(s._id),title:s.title,price:s.price,city:s.location,image:s.image?.url||"",coordinates:areaCoordinates(s)})).filter(s=>s.coordinates).map(s=>({...s,distance:distance(area,s.coordinates)})).filter(s=>s.distance<=160).sort((a,b)=>a.distance-b.distance).slice(0,12);
   }
-  res.render("./listings/show.ejs",{listing,photos:listingPhotos(listing),area,backUrl,nearby});
+  const [reviewSummary,preview]=await Promise.all([reviewPages.summary(listing._id),reviewPages.readPage(listing._id,{},reviewPages.PREVIEW_SIZE)]); res.render("./listings/show.ejs",{listing,photos:listingPhotos(listing),area,backUrl,nearby,reviewSummary,reviews:preview.reviews});
 }
 
 module.exports.edit = async (req, res) => {

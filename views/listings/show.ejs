@@ -1,11 +1,11 @@
 <% layout('/layouts/boilerplate.ejs'); block('pageTitle', escapeFn(listing.title) + ' | '); %>
-<% const reviews = listing.reviews.filter(Boolean); const owner = currUser && listing.owner && currUser._id.equals(listing.owner._id); %>
+<% const owner = currUser && listing.owner && currUser._id.equals(listing.owner._id); %>
 <div class="container page-section">
   <header class="page-heading">
     <a class="property-back" href="<%= backUrl %>"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to stays</a>
     <div class="property-title-row"><h1 class="mt-2"><%= listing.title %></h1><a class="property-map-link" href="#area-map"><i class="bi bi-map" aria-hidden="true"></i> Show on map <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a></div>
     <p><i class="bi bi-geo-alt" aria-hidden="true"></i> <%= listing.location %>, <%= listing.country %>
-      <% if (reviews.length) { %> &middot; <a href="#guest-reviews"><i class="bi bi-star-fill" aria-hidden="true"></i> <%= (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1) %> (<%= reviews.length %> <%= reviews.length === 1 ? 'review' : 'reviews' %>)</a><% } %>
+      <% if (reviewSummary.count) { %> &middot; <a href="#guest-reviews"><i class="bi bi-star-fill" aria-hidden="true"></i> <%= reviewSummary.average.toFixed(1) %> (<%= reviewSummary.count %> <%= reviewSummary.count === 1 ? 'review' : 'reviews' %>)</a><% } %>
     </p>
   </header>
   <% if (owner) { %>
@@ -52,20 +52,26 @@
         <p class="map-wheel-hint" data-map-wheel-hint>Click the map to enable mouse-wheel zoom.</p><a id="directions-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=<%= encodeURIComponent(listing.location + ', ' + listing.country) %>" target="_blank" rel="noopener" class="btn btn-outline-primary mt-3">Directions in Google Maps <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
       </section>
       <section id="guest-reviews">
-        <span class="detail-eyebrow">THE GUEST EXPERIENCE</span><h2>Guest reviews</h2><%- include("../includes/review-score",{reviews}) %>
+        <span class="detail-eyebrow">THE GUEST EXPERIENCE</span><h2>Guest reviews</h2><%- include("../includes/review-score",{reviews,reviewSummary}) %>
         <div class="guest-review-grid" id="reviewList">
-          <% reviews.forEach((review, index) => { %>
-            <article class="panel guest-review-card" <%- index >= 8 ? 'data-more-item' : '' %>>
+          <% reviews.forEach(review => { %>
+            <article class="panel guest-review-card">
               <div class="review-person"><span class="review-avatar"><%= (review.author?.username||"Guest").charAt(0).toUpperCase() %></span><div><h3 class="h6"><%= review.author?.username || "Former member" %></h3><small><%= review.created_at?new Date(review.created_at).toLocaleDateString("en-IN",{month:"short",year:"numeric"}):"Guest review" %></small></div></div>
               <p class="review-stars" aria-label="<%= review.rating %> out of 5"><% for(let star=1;star<=5;star++){ %><i class="bi bi-star<%= star<=review.rating?"-fill":"" %>" aria-hidden="true"></i><% } %> <span><%= review.rating %>/5</span></p>
-              <p class="review-copy mb-2"><%= review.comment %></p>
+              <% const comment=review.comment||"";if(comment.length>220){ %><details class="review-more"><summary><%= comment.slice(0,200) %>… <span>Read more</span></summary><p class="review-copy"><%= comment %></p></details><% }else{ %><p class="review-copy mb-2"><%= comment %></p><% } %>
               <% if (currUser && review.author && currUser._id.equals(review.author._id)) { %>
                 <form method="POST" action="/listing/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"><button class="btn btn-outline-danger btn-sm" type="submit">Delete review</button></form>
               <% } %>
             </article>
           <% }); %>
         </div>
-        <% if (reviews.length > 8) { %><div class="more-action"><button type="button" class="btn btn-outline-primary" data-show-more="reviewList" aria-controls="reviewList" hidden>Show more reviews</button></div><% } %>
+        <% if(reviewSummary.count>4){ %><div class="more-action"><button type="button" class="btn btn-outline-primary" id="allReviews" aria-haspopup="dialog">View all <%= reviewSummary.count %> reviews <i class="bi bi-arrow-right" aria-hidden="true"></i></button></div>
+        <dialog id="reviewDialog" class="review-dialog" aria-labelledby="reviewDialogTitle" data-reviews-url="/listing/<%= listing._id %>/reviews">
+          <div class="review-dialog-header"><div><h2 id="reviewDialogTitle">Guest reviews</h2><p><i class="bi bi-star-fill" aria-hidden="true"></i> <%= reviewSummary.average.toFixed(1) %> / 5 &middot; <%= reviewSummary.count %> reviews</p></div><button class="icon-button" type="button" id="closeReviews" aria-label="Close reviews"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>
+          <div class="review-dialog-filters"><label>Filter rating<select class="form-select" id="reviewFilter"><option value="">All ratings</option><% for(let r=5;r>=1;r--){ %><option value="<%= r %>"><%= r %> stars</option><% } %></select></label><label>Sort by<select class="form-select" id="reviewSort"><option value="recent">Most recent</option><option value="high">Highest rated</option><option value="low">Lowest rated</option><option value="oldest">Oldest first</option></select></label></div>
+          <div class="review-dialog-scroll"><p id="reviewPageStatus" role="status"></p><div id="reviewPageCards" class="guest-review-grid"></div></div>
+          <nav class="review-dialog-footer" aria-label="Review pages"><button type="button" class="btn btn-outline-primary" id="prevReviewPage">Previous</button><span id="reviewPageNumber"></span><button type="button" class="btn btn-outline-primary" id="nextReviewPage">Next</button></nav>
+        </dialog><% } %>
       </section>
       <section>
         <span class="detail-eyebrow">SHARE YOUR EXPERIENCE</span><h2>Write a review</h2>
@@ -83,4 +89,4 @@
 </div>
 <link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css"><script defer src="/vendor/maplibre/maplibre-gl.js"></script><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-<link rel="stylesheet" href="/js/openmap-bundle.css"><script src="/js/openmap-bundle.js" defer></script><script src="/js/map-engine.js" defer></script><script src="/js/map.js" defer></script><script src="/js/guest-capacity.js" defer></script><script src="/js/stay-book.js" defer></script><script src="/js/review-rating.js" defer></script>
+<link rel="stylesheet" href="/js/openmap-bundle.css"><script src="/js/openmap-bundle.js" defer></script><script src="/js/map-engine.js" defer></script><script src="/js/map.js" defer></script><script src="/js/guest-capacity.js" defer></script><script src="/js/stay-book.js" defer></script><script src="/js/review-rating.js" defer></script><script src="/js/review-pages.js" defer></script>

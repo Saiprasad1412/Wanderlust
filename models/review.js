@@ -13,5 +13,5 @@ const reviewSchema = new Schema({
     }
 });
 
-const Review = mongoose.model("Review", reviewSchema);
+reviewSchema.index({listingId:1,created_at:-1,_id:-1}); reviewSchema.index({listingId:1,rating:1,created_at:-1,_id:-1}); const Review = mongoose.model("Review", reviewSchema);
 module.exports = Review;

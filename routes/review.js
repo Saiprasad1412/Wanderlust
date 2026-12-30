@@ -5,6 +5,7 @@ const {isLogedIn,validateReview } = require("../middelware.js");
 const reviewContoller = require("../controllers/review.js");
 
 // Review Routes
+router.get("/",wrapAsync(reviewContoller.getReviews));
 router.post("/",
     isLogedIn,
     validateReview,

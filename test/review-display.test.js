@@ -32,3 +32,30 @@ test("submitting actual reviews updates the rating and minimum rating filter",{
  const all=await list({search:"Hyderabad",sort:"rating"});
  assert.equal(all.total,3);assert.deepEqual(all.allListings.map(x=>x.ratingAverage),[4.5,3,0]);
 });
+test("large review sets are aggregated and served in bounded, filterable pages",{
+ skip:!process.env.TEST_MONGO_URL
+},async t=>{
+ const mongoose=require("mongoose"),crypto=require("crypto"),express=require("express");
+ const Listing=require("../models/listing"),Review=require("../models/review"),User=require("../models/user"),reviewPages=require("../utils/reviewPages"),controller=require("../controllers/listing"),review=require("../controllers/review");
+ const dbName="wanderlust_test_"+crypto.randomUUID().replaceAll("-","");
+ await mongoose.connect(process.env.TEST_MONGO_URL,{dbName});
+ t.after(async()=>{if(mongoose.connection.name===dbName)await mongoose.connection.dropDatabase();await mongoose.disconnect()});
+ const owner=new mongoose.Types.ObjectId();
+ const stay=await Listing.create({title:"Pagination test",price:3000,country:"India",location:"Hyderabad",description:"Test only",owner,image:{url:"/example.png"}});
+ await Review.insertMany(Array.from({length:1000},(_,i)=>({listingId:stay._id,author:owner,rating:i%5+1,comment:"Test review "+i,created_at:new Date(1700000000000+i*1000)})));
+ const stats=await reviewPages.summary(stay._id);
+ assert.equal(stats.count,1000);assert.equal(stats.average,3);assert.equal(stats.distribution[5],200);
+ const preview=await reviewPages.readPage(stay._id,{},reviewPages.PREVIEW_SIZE);
+ assert.equal(preview.reviews.length,4);assert.equal(preview.reviews[0].comment,"Test review 999");
+ let detail;await controller.show({params:{id:stay.id},query:{},flash(){}},{render(view,data){detail=data}});
+ assert.equal(detail.reviews.length,4);assert.equal(detail.reviewSummary.count,1000);
+ const summaryHtml=await ejs.renderFile(path.resolve(__dirname,"../views/includes/review-score.ejs"),{reviews:detail.reviews,reviewSummary:stats});
+ assert.match(summaryHtml,/1000 guest reviews/);assert.match(summaryHtml,/3\.0/);
+ const app=express();app.get("/listing/:id/reviews",review.getReviews);const server=app.listen(0,"127.0.0.1");t.after(()=>server.close());await require("events").once(server,"listening");
+ const url="http://127.0.0.1:"+server.address().port+"/listing/"+stay.id+"/reviews";
+ const first=await(await fetch(url+"?sort=high")).json();assert.equal(first.count,1000);assert.equal(first.reviews.length,8);assert(first.reviews.every(x=>x.rating===5));assert(!("email" in first.reviews[0]));
+ const second=await(await fetch(url+"?rating=5&page=2&sort=high")).json();assert.equal(second.count,200);assert.equal(second.page,2);assert.equal(second.pages,25);assert.equal(second.reviews.length,8);assert(!first.reviews.some(a=>second.reviews.some(b=>a.id===b.id)));
+ const last=await(await fetch(url+"?rating=1&page=999")).json();assert.equal(last.page,25);assert.equal(last.reviews.length,8);assert(last.reviews.every(x=>x.rating===1));
+ assert.equal((await fetch(url.replace(stay.id,new mongoose.Types.ObjectId().toString()))).status,404);
+ await assert.rejects(review.deleteReview({params:{id:stay.id,reviewId:first.reviews[0].id},user:{_id:new mongoose.Types.ObjectId()}},{}),e=>e.status===404);
+});
