@@ -152,13 +152,19 @@ app.use("/wishlist", wishlistRoutes);
 app.use("/bookings", bookingRoutes);
 
 app.get("/", wrapAsync(async (req, res) => {
-  const allListings = await Listing.find({}).limit(24).populate("reviews", "rating").lean();
+  const [allListings,destinations] = await Promise.all([
+    Listing.find({}).sort({_id:-1}).limit(16).populate("reviews","rating").lean(),
+    Listing.aggregate([
+      {$match:{location:{$type:"string",$ne:""},country:{$type:"string",$ne:""}}},
+      {$sort:{_id:-1}},{$group:{_id:{location:"$location",country:"$country"},count:{$sum:1}}},
+      {$sort:{count:-1,"_id.location":1}},{$limit:4}
+    ])
+  ]);
   allListings.forEach(addRatings);
-  res.render("./listings/index.ejs", {
-    handpickedListings: allListings.slice(0, 8),
-    hiddenGemListings: allListings.slice(8, 16),
-    trendingListings: allListings.slice(16, 24),
-  });
+  const selected=[],categories=new Set();
+  for(const stay of allListings){if(selected.length===4)break;if(stay.category&&!categories.has(stay.category)){selected.push(stay);categories.add(stay.category)}}
+  for(const stay of allListings){if(selected.length===4)break;if(!selected.includes(stay))selected.push(stay)}
+  res.render("./listings/index.ejs",{stays:selected,destinations});
 }));
 
 // Error Handlers

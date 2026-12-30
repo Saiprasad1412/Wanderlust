@@ -1,22 +1,43 @@
-<% layout('/layouts/boilerplate.ejs'); block('pageTitle', 'Find your next hotel | '); %>
-<div class="container home-wrap">
-  <section class="travel-hero">
-    <div class="travel-hero-copy">
-      <span class="travel-kicker"><i class="bi bi-geo-alt-fill"></i> YOUR NEXT ESCAPE</span>
-      <h1>Find your next<br><span>great escape.</span></h1>
-      <p>From city hotels to quiet hideaways, discover extraordinary places to stay across India.</p>
-      <a href="/listing?view=map" class="hero-map"><i class="bi bi-map"></i> Explore stays on the map <i class="bi bi-arrow-up-right"></i></a>
+<% layout('/layouts/boilerplate.ejs'); block('pageTitle', 'Discover and book stays | '); %>
+<div class="container home-discovery">
+  <section class="discovery-hero" aria-labelledby="home-heading">
+    <div class="discovery-intro">
+      <span class="discovery-eyebrow"><span></span> ACCOMMODATION, MADE SIMPLE</span>
+      <h1 id="home-heading">Find a stay<br>you'll <em>love.</em></h1>
+      <p>Discover hotels, homestays and unique retreats across India. Choose a place that fits your trip.</p>
+      <div class="discovery-inline"><i class="bi bi-compass" aria-hidden="true"></i> Explore by destination or type of stay.</div>
     </div>
-    <div class="travel-hero-photo"><img src="/images/valley-1600.webp" srcset="/images/valley-760.webp 760w, /images/valley-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="Green mountain valley and winding river" width="1600" height="1067" fetchpriority="high"><div class="destination-caption"><i class="bi bi-compass"></i><span>Find your kind of escape<small>Mountains · city breaks · coast</small></span></div></div>
+    <div class="discovery-visual">
+      <img src="/images/resort-entry.jpg" alt="An inviting resort with a pool and warmly lit guest buildings" width="1440" height="960" fetchpriority="high">
+      <div class="discovery-image-label"><i class="bi bi-compass" aria-hidden="true"></i><div><strong>Make the trip yours</strong><small>Find your kind of accommodation</small></div></div>
+    </div>
+    <div class="discovery-search">
+      <div class="discovery-search-head"><span><i class="bi bi-search" aria-hidden="true"></i> Find your stay</span><a href="/listing?view=map"><i class="bi bi-map" aria-hidden="true"></i> Explore on map <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+      <%- include('../includes/search', {query:{}}) %>
+      <p class="search-hint"><i class="bi bi-info-circle" aria-hidden="true"></i> Choose dates and guests when you reserve a property.</p>
+    </div>
   </section>
-  <div class="hero-search-wrap"><%- include('../includes/search', { query: {} }) %><p class="search-hint"><i class="bi bi-info-circle"></i> Choose dates and guests when you book a stay.</p></div>
-  <section class="destination-categories"><div><h2>Explore by stay type</h2><p>Pick the setting that fits your trip.</p></div><%- include('../includes/categories', {query:{},active:true}) %></section>
-  <section class="stay-section home-stays">
-    <div class="section-heading"><div><span class="travel-kicker">THE STAY COLLECTION</span><h2>Somewhere worth staying.</h2><p>Find a stay that feels right, wherever you are headed.</p></div><a href="/listing" class="btn btn-outline-primary">View all stays <i class="bi bi-arrow-right"></i></a></div>
-    <% const stays=handpickedListings.concat(hiddenGemListings).slice(0,12); %>
-    <div class="stay-grid"><% for(const listing of stays){ %><%- include('../includes/stay-card',{listing}) %><% } %></div>
-    <% if(!stays.length){ %><div class="empty-state"><h2>Stays are coming soon</h2><p>Check back for new accommodation listings.</p><a class="btn btn-primary" href="/listing/create">List your place</a></div><% } %>
+  <section class="home-category-section" aria-label="Browse stay types">
+    <div class="home-small-heading"><h2>Browse by stay type</h2><span>Find the setting that suits your trip.</span></div>
+    <%- include('../includes/categories',{query:{},active:true}) %>
   </section>
-  <section class="travel-bottom-cta"><div><span class="travel-kicker">PLAN WITH CONFIDENCE</span><h2>Explore on your own terms.</h2><p>Compare stays, browse destinations on a map, and save your favourites in one place.</p></div><a href="/listing?view=map" class="btn btn-primary"><i class="bi bi-map"></i> Open map</a></section>
+  <% if(destinations.length){ %><section class="home-destinations">
+    <div class="home-section-header"><div><span class="travel-kicker">WHERE TO NEXT?</span><h2>Explore destinations</h2><p>Start with a destination, then compare available stays.</p></div><a class="home-text-link" href="/listing?view=map">Explore the map <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+    <div class="destination-grid">
+      <% for(const destination of destinations){ %><a class="destination-tile" href="/listing?search=<%= encodeURIComponent(destination._id.location) %>">
+        <span class="destination-pin" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i></span>
+        <div class="destination-info"><span><strong><%= destination._id.location %></strong><small><%= destination.count %> <%= destination.count===1?'stay':'stays' %></small></span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></div>
+      </a><% } %>
+    </div>
+  </section><% } %>
+  <section class="home-featured">
+    <div class="home-section-header"><div><span class="travel-kicker">A FEW PLACES TO START</span><h2>Stays to explore</h2><p>A small selection of places, with more waiting in the full catalogue.</p></div><a class="home-text-link" href="/listing">Browse all stays <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+    <% if(stays.length){ %><div class="stay-grid discovery-stays-grid"><% for(const listing of stays){ %><%- include('../includes/stay-card',{listing}) %><% } %></div><% }else{ %><div class="empty-state"><h2>Stays are coming soon</h2><p>Check back for new accommodations.</p><a class="btn btn-primary" href="/listing/create">List your place</a></div><% } %>
+  </section>
+  <section class="discovery-guide" aria-label="Explore WanderLust">
+    <a href="/listing?view=map"><span class="guide-icon"><i class="bi bi-map" aria-hidden="true"></i></span><div><strong>Explore by map</strong><small>Browse stays by destination and area.</small></div><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    <a href="/wishlist"><span class="guide-icon"><i class="bi bi-heart" aria-hidden="true"></i></span><div><strong>Keep your favourites</strong><small>Save your favourite stays for later.</small></div><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    <a href="/listing/create"><span class="guide-icon"><i class="bi bi-house-door" aria-hidden="true"></i></span><div><strong>Host a stay</strong><small>List your own accommodation.</small></div><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  </section>
 </div>
 <script src="/js/searchbar.js" defer></script>

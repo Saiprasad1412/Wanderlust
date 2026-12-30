@@ -57,5 +57,7 @@ search.addEventListener('keydown', event => {
 });
 
 search.addEventListener('focusout', event => {
-  if (!search.contains(event.relatedTarget)) clearSuggestions();
+  if (!search.contains(event.relatedTarget) || (event.relatedTarget !== input && !suggestions.contains(event.relatedTarget))) clearSuggestions();
 });
+
+search.addEventListener('submit',clearSuggestions);
