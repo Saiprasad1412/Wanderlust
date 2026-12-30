@@ -11,7 +11,7 @@ test("demo import is dry-run by default, repeatable and preserves unrelated data
  const dry=await importCatalog();assert.equal(dry.toImport,61);assert.equal(await Listing.countDocuments(),1);
  const result=await importCatalog(true);assert.equal(result.toImport,61);assert.equal(await Listing.countDocuments(),62);assert.equal(await Review.countDocuments({isSample:true}),274);
  const one=await Listing.findOne({isDemo:true});assert.equal(one.images.length,6);assert.match(one.image.url,/^\/demo-stays\//);assert.equal(one.liveBookable,false);
- const second=await importCatalog(true);assert.equal(second.toImport,0);assert.equal(await Listing.countDocuments(),62);assert.equal(await Review.countDocuments({isSample:true}),274);assert.equal((await Listing.findById(original._id)).title,"Keep this property");
+ const second=await importCatalog(true);assert.equal(second.toImport,0);assert.equal(second.alreadyComplete,true);assert.equal(await Listing.countDocuments(),62);assert.equal(await Review.countDocuments({isSample:true}),274);assert.equal((await Listing.findById(original._id)).title,"Keep this property");
 });
 test("Render startup gate imports the labeled demo catalog before readiness",{
  skip:!process.env.TEST_MONGO_URL

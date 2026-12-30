@@ -16,13 +16,18 @@ function validate(){
  return {listings:ids.size,assets:Object.keys(manifest.assets).length,sampleReviews:sampleKeys.size};
 }
 async function importCatalog(apply=false){
- const totals=validate(),ids=manifest.records.map(r=>new mongoose.Types.ObjectId(r.id)),existing=await Listing.find({_id:{$in:ids}}).select("_id isDemo demoKey owner").lean();
+ const totals=validate(),ids=manifest.records.map(r=>new mongoose.Types.ObjectId(r.id)),existing=await Listing.find({_id:{$in:ids}}).select("_id isDemo demoKey owner reviews").lean();
  const existingOwner=await User.findOne({email:ownerEmail}).select("_id").lean();
  const conflicts=existing.filter(r=>!r.isDemo||r.demoKey!=="wanderlust-portfolio-v2:"+r._id||!existingOwner||String(r.owner)!==String(existingOwner._id));
  const sampleCollisions=await Review.find({sampleKey:{$in:manifest.records.flatMap(r=>r.reviews.map(s=>s.sampleKey))}}).select("sampleKey listingId isSample").lean();
  const reviewConflicts=sampleCollisions.filter(r=>!r.isSample||!r.sampleKey.startsWith("portfolio-sample-v1:"+r.listingId+":"));
  if(conflicts.length||reviewConflicts.length)throw Error("Existing listing/review IDs conflict. Nothing was imported.");
- const identities=[{email:ownerEmail,username:"WanderLust Demo Host"},...Array.from({length:5},(_,i)=>({email:"portfolio-demo-guest-"+i+"@example.invalid",username:"Sample guest "+String.fromCharCode(65+i)}))];for(const identity of identities){const collision=await User.findOne({username:identity.username,email:{$ne:identity.email}}).select("_id");if(collision)throw Error("Demo account name conflicts. Nothing was imported.");} if(!apply)return {...totals,existing:existing.length,toImport:totals.listings-existing.length,applied:false}; await Promise.all([Listing.init(),Review.init(),User.init()]);
+ const identities=[{email:ownerEmail,username:"WanderLust Demo Host"},...Array.from({length:5},(_,i)=>({email:"portfolio-demo-guest-"+i+"@example.invalid",username:"Sample guest "+String.fromCharCode(65+i)}))];for(const identity of identities){const collision=await User.findOne({username:identity.username,email:{$ne:identity.email}}).select("_id");if(collision)throw Error("Demo account name conflicts. Nothing was imported.");} if(!apply)return {...totals,existing:existing.length,toImport:totals.listings-existing.length,applied:false};
+ // A fully imported catalog need not perform hundreds of remote no-op updates on every cold start.
+ const byStay=new Map(existing.map(r=>[String(r._id),new Set((r.reviews||[]).map(String))]));
+ const bySample=new Map(sampleCollisions.map(r=>[r.sampleKey,r]));
+ if(existing.length===totals.listings&&sampleCollisions.length===totals.sampleReviews&&manifest.records.every(r=>r.reviews.every(s=>{const row=bySample.get(s.sampleKey);return row&&String(row.listingId)===r.id&&byStay.get(r.id)?.has(String(row._id));})))return {...totals,existing:existing.length,toImport:0,applied:true,alreadyComplete:true};
+ await Promise.all([Listing.init(),Review.init(),User.init()]);
  const owner=existingOwner||await User.create({email:ownerEmail,username:"WanderLust Demo Host"}),authors=[];
  for(let i=0;i<5;i++)authors.push(await User.findOneAndUpdate({email:"portfolio-demo-guest-"+i+"@example.invalid"},{$setOnInsert:{email:"portfolio-demo-guest-"+i+"@example.invalid",username:"Sample guest "+String.fromCharCode(65+i)}},{upsert:true,new:true}));
  for(const r of manifest.records){
